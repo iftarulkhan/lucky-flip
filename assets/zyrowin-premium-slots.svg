@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.7"/></filter>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c0a5c"/><stop offset="0.5" stop-color="#22064a"/><stop offset="1" stop-color="#0c0320"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <linearGradient id="reel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0a34"/><stop offset="1" stop-color="#0a0115"/></linearGradient>
+    <radialGradient id="diamond" cx="35%" cy="25%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#b8e0ff"/><stop offset="0.65" stop-color="#7c9dff"/><stop offset="1" stop-color="#3040b0"/></radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="65%"><stop offset="0" stop-color="rgba(255,255,255,0.24)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="url(#body)" filter="url(#sh)"/>
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+  <!-- Stars decoration -->
+  <text x="20" y="28" font-size="12" fill="#ffd700" opacity="0.7" filter="url(#glow)">✦</text>
+  <text x="98" y="28" font-size="12" fill="#ffd700" opacity="0.7" filter="url(#glow)">✦</text>
+  <text x="20" y="108" font-size="12" fill="#ffd700" opacity="0.5">✦</text>
+  <text x="98" y="108" font-size="12" fill="#ffd700" opacity="0.5">✦</text>
+  <!-- Triple reel slots -->
+  <rect x="14" y="28" width="30" height="56" rx="7" fill="url(#reel)" stroke="#c89aff" stroke-width="2"/>
+  <rect x="49" y="28" width="30" height="56" rx="7" fill="url(#reel)" stroke="#c89aff" stroke-width="2"/>
+  <rect x="84" y="28" width="30" height="56" rx="7" fill="url(#reel)" stroke="#c89aff" stroke-width="2"/>
+  <!-- Diamond in center reels -->
+  <polygon points="29,38 38,50 29,62 20,50" fill="url(#diamond)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" filter="url(#glow)"/>
+  <polygon points="64,38 73,50 64,62 55,50" fill="url(#diamond)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" filter="url(#glow)"/>
+  <polygon points="99,38 108,50 99,62 90,50" fill="url(#diamond)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Stars below diamonds -->
+  <text x="29" y="73" text-anchor="middle" font-size="13" fill="#ffd700" filter="url(#glow)">★</text>
+  <text x="64" y="73" text-anchor="middle" font-size="13" fill="#ffd700" filter="url(#glow)">★</text>
+  <text x="99" y="73" text-anchor="middle" font-size="13" fill="#ffd700" filter="url(#glow)">★</text>
+  <!-- Payline -->
+  <line x1="14" y1="50" x2="114" y2="50" stroke="rgba(255,220,80,0.6)" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- Button -->
+  <rect x="34" y="92" width="60" height="17" rx="8.5" fill="url(#gold)"/>
+  <text x="64" y="104" text-anchor="middle" font-size="8.5" font-family="Arial,sans-serif" fill="#1a0040" font-weight="900" letter-spacing="0.5">PREMIUM</text>
+  <!-- Gloss -->
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="url(#gloss)"/>
+</svg>

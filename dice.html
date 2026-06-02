@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="title" content="ZyroWin - Premium Gaming App">
+    <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards.">
+    if (isRolling) return;
+    playButtonSound();
+
+    const bet = parseInt(document.getElementById('bet-dice').value);
+    if (!selectedBet || isNaN(bet) || bet < 15) {
+        playLoseSound();
+        return alert('Select bet & valid amount');
+    }
+
+    isRolling = true;
+    const rollBtn = document.getElementById('roll-btn');
+    const diceDisplay = document.getElementById('dice-display');
+    const res = document.getElementById('dice-res');
+    rollBtn.disabled = true;
+    disableBetButtons(true);
+    diceDisplay.classList.remove('win-glow', 'lose-glow');
+    diceDisplay.classList.add('spinning');
+    res.innerHTML = `<span style="color: #f6d88c;">Rolling...</span>`;
+    playSound('spin');
+    vibrate([40, 60, 40]);
+
+    state.gamesPlayed = (state.gamesPlayed || 0) + 1;
+
+    // Call backend for outcome and balance
+    const API_BASE = "https://lucky-flip-backend.onrender.com";
+    fetch(`${API_BASE}/spin`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bet })
+    })
+    .then(resApi => resApi.json())
+    .then(data => {
+        stopSound('spin');
+        diceDisplay.classList.remove('spinning');
+        if (data.error) {
+            alert(data.error);
+            isRolling = false;
+            rollBtn.disabled = false;
+            disableBetButtons(false);
+            return;
+        }
+        const win = Number(data.win);
+        const backendBalance = Number(data.balance);
+        const isWin = win > 0;
+        // Use backend win/loss only for UI
+        let roll = 1;
+        if (selectedBet === 'six') {
+            roll = isWin ? 6 : 1;
+        } else {
+            roll = isWin ? 4 : 1;
+        }
+        setDiceFace(roll);
+
+        if (isWin) {
+            state.totalWins++;
+            state.winStreak++;
+            showResultPopup({ type: 'win', amount: win, game: 'dice', result: `${selectedBet.toUpperCase()} ${roll}` });
+            playWinSound();
+            res.innerHTML = `<span style="color: #3dff9f;">✔ You Won! Rolled ${roll} +${win.toLocaleString()} 🪙</span>`;
+        } else {
+            state.totalLosses++;
+            state.winStreak = 0;
+            showResultPopup({ type: 'lose', amount: bet, game: 'dice', result: `ROLLED ${roll}` });
+            playLoseSound();
+            res.innerHTML = `<span style="color: #ff6f6f;">❌ Try Again. Rolled ${roll} -${bet.toLocaleString()}</span>`;
+        }
+
+        diceDisplay.classList.remove('win-glow', 'lose-glow');
+        diceDisplay.classList.add(isWin ? 'win-glow' : 'lose-glow');
+
+        // Update balance only from backend
+        state.balance = backendBalance;
+        saveState();
+        updateUI();
+
+        isRolling = false;
+        rollBtn.disabled = false;
+        disableBetButtons(false);
+    })
+    .catch(() => {
+        stopSound('spin');
+        diceDisplay.classList.remove('spinning');
+        isRolling = false;
+        rollBtn.disabled = false;
+        disableBetButtons(false);
+        alert('Network error. Please try again.');
+    });
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .btn-gold { background: var(--gold); color: black; border: none; padding: 15px; border-radius: 10px; font-weight: 800; width: 100%; cursor: pointer; box-shadow: var(--gold-glow); font-size: 1.1rem; transition: all 0.3s ease; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,175,55,0.6); }
+        .btn-gold:active { transform: scale(0.98); }
+        .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .dice-btn { width: 48%; padding: 12px; margin: 1%; border-radius: 10px; font-weight: bold; border: 2px solid #dbb445; background: linear-gradient(#FFD700, #DAA520); color: #333; transition: all 0.3s; }
+        .dice-btn:hover { box-shadow: var(--gold-glow); transform: scale(1.05); }
+        .dice-btn.selected { box-shadow: var(--gold-glow); animation: pulse 1s infinite; }
+        .dice-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        @keyframes pulse { 0%, 100% { box-shadow: var(--gold-glow); } 50% { box-shadow: 0 0 30px var(--gold-solid); } }
+
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+        .p-coin { position: absolute; color: gold; font-size: 20px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .back-btn { position: fixed; top: clamp(12px, 2.8vh, 20px); left: clamp(12px, 4vw, 20px); background: rgba(0,0,0,0.7); border: 1px solid #dbb445; color: white; padding: clamp(8px, 2.5vw, 10px) clamp(12px, 4vw, 15px); border-radius: 25px; text-decoration: none; font-weight: 600; box-shadow: var(--gold-glow); z-index: 1001; transition: 0.3s; font-size: clamp(0.75rem, 2.8vw, 0.9rem); }
+        .back-btn:hover { box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+
+        nav, .bottom-nav { display: none !important; }
+        .balance-pill-fixed { position: fixed; top: clamp(12px, 2.8vh, 20px); right: clamp(12px, 4vw, 20px); background: rgba(0,0,0,0.75); border: 1.5px solid #dbb445; color: #FFD700; padding: clamp(7px, 2vw, 10px) clamp(12px, 4vw, 16px); border-radius: 25px; font-weight: 700; font-size: clamp(0.74rem, 2.8vw, 0.95rem); box-shadow: 0 0 14px rgba(219,180,69,0.45), 0 2px 8px rgba(0,0,0,0.5); z-index: 1002; pointer-events: none; letter-spacing: 0.3px; }
+        .balance-pill-fixed.bal-up { animation: balUp 0.55s ease; }
+        .balance-pill-fixed.bal-down { animation: balDown 0.55s ease; }
+        @keyframes balUp { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 28px rgba(0,255,110,0.75); transform: scale(1.08); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); transform: scale(1); } }
+        @keyframes balDown { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 22px rgba(255,50,50,0.75); background: rgba(80,0,0,0.65); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); background: rgba(0,0,0,0.75); } }
+
+        .game-screen {
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            padding: clamp(68px, 10vh, 96px) 0 clamp(10px, 2.2vh, 16px);
+        }
+
+        input, button { max-width: 100%; }
+
+        .dice-shell {
+            width: 122px;
+            height: 122px;
+            margin: 18px auto 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(219, 180, 69, 0.6);
+            background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.35), rgba(0,0,0,0.35));
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 18px rgba(219, 180, 69, 0.35), inset 0 0 20px rgba(0,0,0,0.38);
+            transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .dice-shell:hover { transform: translateY(-1px); }
+        .dice-shell.spinning {
+            animation: diceSpin 1.7s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.85), 0 0 48px rgba(53,223,124,0.45);
+            border-color: rgba(255, 215, 0, 0.95);
+        }
+        .dice-shell.win-glow { box-shadow: 0 0 30px rgba(53,223,124,0.7), 0 0 54px rgba(53,223,124,0.32); border-color: rgba(53,223,124,0.85); }
+        .dice-shell.lose-glow { box-shadow: 0 0 30px rgba(255,90,90,0.75), 0 0 52px rgba(255,90,90,0.32); border-color: rgba(255,90,90,0.85); }
+        @keyframes diceSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            30% { transform: rotate(180deg) scale(1.18); }
+            70% { transform: rotate(360deg) scale(1.06); }
+            100% { transform: rotate(540deg) scale(1); }
+        }
+        .dice-face-img {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+        }
+        .dice-face-fallback {
+            position: absolute;
+            font-size: 3.25rem;
+            line-height: 1;
+            text-shadow: 0 0 20px gold;
+        }
+        .dice-hint { margin: 0 0 10px; font-size: 0.78rem; color: #cdb27a; }
+        #dice-display { position: relative; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        nav { 
+            position: fixed; bottom: 0; width: 100%; height: 80px; 
+            background: linear-gradient(to top, #000, rgba(0,0,0,0.9)); border-top: 3px solid #5e4d1a;
+            display: flex; justify-content: space-around; align-items: center; z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+        .nav-link { color: #888; text-decoration: none; font-size: 0.75rem; text-align: center; transition: all 0.3s; padding: 5px; border-radius: 10px; }
+        .nav-link:hover { color: var(--gold-solid); transform: translateY(-3px); }
+        .nav-link.active { color: var(--gold-solid); text-shadow: var(--gold-glow); transform: translateY(-8px); background: rgba(255,215,0,0.1); }
+        .nav-icon { font-size: 1.8rem; display: block; }
+    </style>
+</head>
+<body>
+
+<div id="particles"></div>
+<a href="index.html" class="back-btn" onclick="goHome(event)">← Back</a>
+
+<div class="balance-pill-fixed" id="balance-pill">💰 ₹<span id="bal-top" class="walletBalance">0</span></div>
+
+<div class="game-screen">
+    <div class="glass-card">
+        <h3 class="gold-text">🎲 DICE ROLL</h3>
+        <p style="color: #dbb445;">Roll high (4-6 1.5x) or hunt 6 (6x)!</p>
+        
+        <div style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; margin: 20px 0;">
+            <label style="display: block; margin-bottom: 10px; color: #aaa;">BET AMOUNT (15-300)</label>
+            <input type="number" id="bet-dice" min="15" max="300" value="15" style="width:100%; padding:15px; border-radius:10px; border:1px solid #5e4d1a; background:black; color:gold; text-align:center; font-size: 1.2rem;">
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button class="dice-btn" onclick="selectDice('high', this)">HIGH (4-6)<br>1.5x</button>
+            <button class="dice-btn" onclick="selectDice('six', this)">SIX<br>6x</button>
+        </div>
+
+        <div id="dice-display" class="dice-shell" role="button" tabindex="0" aria-label="Roll dice">
+            <img id="dice-face" class="dice-face-img" src="assets/dice-1.svg" alt="Dice face 1">
+            <span id="dice-fallback" class="dice-face-fallback" aria-hidden="true">⚀</span>
+        </div>
+        <p class="dice-hint">Tap dice or press ROLL DICE</p>
+        <button class="btn-gold" id="roll-btn" onclick="rollDice()" disabled>ROLL DICE</button>
+        <div id="dice-res" style="margin-top: 20px; font-weight: bold;"></div>
+    </div>
+</div>
+
+<script src="assets/sounds.js"></script>
+<script src="assets/resultPopup.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/wallet.js"></script>
+<script src="assets/outcome.js"></script>
+<script>
+let state = { 
+    balance: 0, 
+    username: '', 
+    vipLevel: 1, 
+    winStreak: 0,
+    totalWins: 0,
+    totalLosses: 0,
+    gamesPlayed: 0,
+    soundEnabled: true,
+    vibrateEnabled: true 
+};
+let selectedBet = null;
+let isRolling = false;
+const ROLL_DURATION = 1700;
+const DICE_FALLBACK = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+function loadState() {
+    const saved = localStorage.getItem('zyrowin_state');
+    if (saved) {
+        const loaded = JSON.parse(saved);
+        // Migrate
+        state.totalWins = loaded.totalWins || 0;
+        state.totalLosses = loaded.totalLosses || 0;
+        state.gamesPlayed = loaded.gamesPlayed || 0;
+        state.soundEnabled = loaded.soundEnabled !== false;
+        state.vibrateEnabled = loaded.vibrateEnabled !== false;
+        Object.assign(state, loaded);
+    }
+}
+
+function saveState() {
+    if (typeof window.syncStateBalanceFromWallet === "function") window.syncStateBalanceFromWallet(state);
+    localStorage.setItem('zyrowin_state', JSON.stringify(state));
+}
+
+function updateUI() {
+    const balEl = document.getElementById('bal-top');
+    if (balEl) {
+        const pill = document.getElementById('balance-pill');
+        const newBal = Math.floor(state.balance);
+        const oldBal = parseInt(balEl.dataset.prev ?? newBal);
+        balEl.textContent = `₹${newBal.toLocaleString('en-IN')}`;
+        balEl.dataset.prev = newBal;
+        if (pill && newBal !== oldBal) {
+            pill.classList.remove('bal-up', 'bal-down');
+            void pill.offsetWidth;
+            pill.classList.add(newBal > oldBal ? 'bal-up' : 'bal-down');
+            setTimeout(() => pill.classList.remove('bal-up', 'bal-down'), 600);
+        }
+    }
+}
+
+function init() {
+    loadState();
+    if (!state.username) window.location.href = 'login.html';
+    updateUI();
+}
+
+function playButtonSound() {
+  playSound('click');
+  vibrate([50]);
+}
+
+function playWinSound() {
+  playSound('win');
+  vibrate([100, 50, 100]);
+  coinRain(20);
+}
+
+function playLoseSound() {
+  playSound('lose');
+  vibrate([200]);
+}
+
+function goHome(event) {
+        if (event) event.preventDefault();
+        playButtonSound();
+        document.body.classList.add('page-exit');
+        setTimeout(() => { window.location.href = 'index.html'; }, 220);
+}
+
+function selectDice(type, buttonEl) {
+    playButtonSound();
+    if (isRolling) return;
+    selectedBet = type;
+    document.querySelectorAll('.dice-btn').forEach(btn => btn.classList.remove('selected'));
+    if (buttonEl) buttonEl.classList.add('selected');
+    document.getElementById('roll-btn').disabled = false;
+}
+
+function setDiceFace(value) {
+    const diceFace = document.getElementById('dice-face');
+    const fallback = document.getElementById('dice-fallback');
+    if (!diceFace || !fallback) return;
+
+    const face = Math.max(1, Math.min(6, Number(value) || 1));
+    fallback.textContent = DICE_FALLBACK[face - 1];
+    fallback.style.display = 'none';
+    diceFace.style.display = 'block';
+    diceFace.alt = `Dice face ${face}`;
+    diceFace.src = `assets/dice-${face}.svg`;
+}
+
+function disableBetButtons(locked) {
+    document.querySelectorAll('.dice-btn').forEach(btn => btn.disabled = locked);
+}
+
+async function rollDice() {
+    if (isRolling) return;
+    playButtonSound();
+
+    const bet = parseInt(document.getElementById('bet-dice').value);
+    if (!selectedBet || isNaN(bet) || bet > state.balance || bet < 15) {
+        playLoseSound();
+        return alert('Select bet & valid amount');
+    }
+
+    isRolling = true;
+    const rollBtn = document.getElementById('roll-btn');
+    const diceDisplay = document.getElementById('dice-display');
+    const res = document.getElementById('dice-res');
+    rollBtn.disabled = true;
+    disableBetButtons(true);
+    diceDisplay.classList.remove('win-glow', 'lose-glow');
+    diceDisplay.classList.add('spinning');
+    res.innerHTML = `<span style="color: #f6d88c;">Rolling...</span>`;
+    playSound('spin');
+    vibrate([40, 60, 40]);
+
+    state.gamesPlayed = (state.gamesPlayed || 0) + 1;
+
+    setTimeout(async () => {
+        stopSound('spin');
+        diceDisplay.classList.remove('spinning');
+
+        const outcome = window.ZyroOutcome.drawOutcome({ bet });
+        let roll = 1;
+        if (outcome.isWin) {
+            roll = selectedBet === 'six'
+                ? 6
+                : (Math.floor(Math.random() * 3) + 4);
+        } else {
+            roll = selectedBet === 'six'
+                ? (Math.floor(Math.random() * 5) + 1)
+                : (Math.floor(Math.random() * 3) + 1);
+        }
+        setDiceFace(roll);
+
+        let win = 0;
+        let isWin = false;
+        if (outcome.isWin && selectedBet === 'high' && roll >= 4) {
+            win = Number(outcome.winAmount.toFixed(2));
+            isWin = true;
+            state.totalWins++;
+            state.winStreak++;
+            if (win > 0 && window.gameWin) await window.gameWin('dice', win);
+            if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+            showResultPopup({ type: 'win', amount: win, game: 'dice', result: `HIGH ${roll}` });
+            playWinSound();
+            res.innerHTML = `<span style="color: #3dff9f;">✔ You Won! Rolled ${roll} +${win.toLocaleString()} 🪙</span>`;
+        } else if (outcome.isWin && selectedBet === 'six' && roll === 6) {
+            win = Number(outcome.winAmount.toFixed(2));
+            isWin = true;
+            state.totalWins++;
+            state.winStreak++;
+            if (win > 0 && window.gameWin) await window.gameWin('dice', win);
+            if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+            showResultPopup({ type: 'win', amount: win, game: 'dice', result: `SIX ${roll}` });
+            playWinSound();
+            res.innerHTML = `<span style="color: #3dff9f;">✔ You Won! Rolled ${roll} +${win.toLocaleString()} 🪙</span>`;
+        } else {
+            state.totalLosses++;
+            state.winStreak = 0;
+            if (window.gameBet) await window.gameBet('dice', bet);
+            if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+            showResultPopup({ type: 'lose', amount: bet, game: 'dice', result: `ROLLED ${roll}` });
+            playLoseSound();
+            res.innerHTML = `<span style="color: #ff6f6f;">❌ Try Again. Rolled ${roll} -${bet.toLocaleString()}</span>`;
+        }
+
+        diceDisplay.classList.remove('win-glow', 'lose-glow');
+        diceDisplay.classList.add(isWin ? 'win-glow' : 'lose-glow');
+
+        saveState();
+        updateUI();
+
+        isRolling = false;
+        rollBtn.disabled = !selectedBet;
+        disableBetButtons(false);
+    }, ROLL_DURATION);
+}
+
+function coinRain(count = 20) {
+    const container = document.getElementById('particles');
+    for(let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'p-coin';
+        p.textContent = '🪙';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+    }
+}
+
+function setupDiceInteractions() {
+    const diceDisplay = document.getElementById('dice-display');
+    const diceFace = document.getElementById('dice-face');
+    const fallback = document.getElementById('dice-fallback');
+
+    if (diceFace && fallback) {
+        diceFace.addEventListener('error', () => {
+            diceFace.style.display = 'none';
+            fallback.style.display = 'block';
+        });
+        diceFace.addEventListener('load', () => {
+            diceFace.style.display = 'block';
+            fallback.style.display = 'none';
+        });
+    }
+
+    setDiceFace(1);
+
+    if (diceDisplay) {
+        diceDisplay.addEventListener('click', rollDice);
+        diceDisplay.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                rollDice();
+            }
+        });
+    }
+}
+
+init();
+setupDiceInteractions();
+</script>
+
+</body>
+</html>
+

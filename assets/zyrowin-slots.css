@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+body {
+  background: radial-gradient(ellipse at 60% 40%, #1a0a1a 0%, #2a0a0a 100%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Orbitron', Arial, sans-serif;
+  color: #ffd700;
+  overflow-x: hidden;
+}
+
+#zyrowin-premium-app {
+  max-width: 520px;
+  margin: 32px auto;
+  background: linear-gradient(135deg, #18121a 80%, #3a0a0a 100%);
+  border-radius: 32px;
+  box-shadow: 0 0 60px 10px #ff0033aa, 0 0 0 8px #ffd70044, 0 8px 32px #000a;
+  border: 4px solid #ffd700;
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 2px solid #ffd70044;
+  background: linear-gradient(90deg, #2a0a0a 60%, #ffd70011 100%);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 2px 16px #ffd70022;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid gold;
+  color: gold;
+  padding: 8px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Orbitron', Arial, sans-serif;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  box-shadow: 0 0 12px #ffd70099;
+  background: #ffd70012;
+}
+
+.balance-box {
+  border: 1px solid gold;
+  padding: 8px 15px;
+  border-radius: 15px;
+  color: gold;
+  font-weight: bold;
+  background: #2a0a0a99;
+  box-shadow: 0 0 8px #ffd70044;
+}
+
+.zyro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 32px 12px 32px;
+  border-bottom: 2px solid #ffd70044;
+  background: linear-gradient(90deg, #2a0a0a 60%, #ffd70011 100%);
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 2px 16px #ffd70022;
+}
+
+.zyro-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffd700;
+  text-shadow: 0 0 12px #ff0033, 0 0 2px #fff;
+}
+
+.zyro-balance {
+  font-size: 1.1rem;
+  color: #fffbe6;
+  background: #2a0a0a99;
+  border-radius: 12px;
+  padding: 6px 18px;
+  border: 2px solid #ffd70099;
+  box-shadow: 0 0 8px #ffd70044;
+}
+
+.zyro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.zyro-main {
+  padding: 32px 16px 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.zyro-slot-frame {
+  background: linear-gradient(135deg, #2a0a0a 80%, #ffd70022 100%);
+  border-radius: 32px;
+  border: 4px solid #ffd700;
+  box-shadow: 0 0 40px #ff003355, 0 0 0 8px #ffd70033;
+  padding: 18px 8px 18px 8px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: visible;
+}
+
+.zyro-reels {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  min-width: 420px;
+  min-height: 300px;
+  position: relative;
+  z-index: 2;
+}
+
+.zyro-reel {
+  width: 90px;
+  height: 280px;
+  background: linear-gradient(180deg, #18121a 80%, #ffd70022 100%);
+  border-radius: 24px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 24px #ffd70044, 0 0 0 4px #ff003322;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  transition: box-shadow 0.2s;
+}
+
+.zyro-reel.spinning {
+  box-shadow: 0 0 40px #ffd700cc, 0 0 0 8px #ff003355;
+  animation: zyro-reel-spin 0.4s linear infinite;
+}
+
+@keyframes zyro-reel-spin {
+  0% { filter: brightness(1.1) blur(0px); }
+  50% { filter: brightness(1.3) blur(2px); }
+  100% { filter: brightness(1.1) blur(0px); }
+}
+
+.zyro-symbol-row {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.zyro-symbol {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2a0a0a 60%, #ffd70033 100%);
+  border: 2.5px solid #ffd700;
+  box-shadow: 0 0 16px #ffd70044, 0 0 0 4px #ff003322;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+  transition: box-shadow 0.2s, filter 0.2s;
+  overflow: visible;
+}
+
+.zyro-symbol.win {
+  box-shadow: 0 0 32px #fffbe6, 0 0 0 8px #ffd700cc, 0 0 24px #ff0033cc;
+  filter: brightness(1.3) drop-shadow(0 0 8px #ffd700);
+  animation: zyro-win-glow 1.2s ease-in-out;
+}
+
+@keyframes zyro-win-glow {
+  0% { filter: brightness(1.1) drop-shadow(0 0 0px #ffd700); }
+  50% { filter: brightness(1.5) drop-shadow(0 0 24px #ffd700); }
+  100% { filter: brightness(1.1) drop-shadow(0 0 0px #ffd700); }
+}
+
+.zyro-symbol[data-symbol="A"],
+.zyro-symbol[data-symbol="K"],
+.zyro-symbol[data-symbol="Q"],
+.zyro-symbol[data-symbol="J"] {
+  color: #ffd700;
+  background: linear-gradient(135deg, #3a2a0a 60%, #ffd700 100%);
+  text-shadow: 0 0 16px #ffd700, 0 0 2px #fff;
+}
+.zyro-symbol[data-symbol="diamond"] {
+  color: #fff;
+  background: linear-gradient(135deg, #2a0a0a 60%, #00eaff 100%);
+  text-shadow: 0 0 16px #00eaff, 0 0 2px #fff;
+}
+.zyro-symbol[data-symbol="heart"] {
+  color: #ff0033;
+  background: linear-gradient(135deg, #2a0a0a 60%, #ff0033 100%);
+  text-shadow: 0 0 16px #ff0033, 0 0 2px #fff;
+}
+.zyro-symbol[data-symbol="spade"] {
+  color: #fff;
+  background: linear-gradient(135deg, #2a0a0a 60%, #fff 100%);
+  text-shadow: 0 0 16px #fff, 0 0 2px #ffd700;
+}
+.zyro-symbol[data-symbol="777"] {
+  color: #ffd700;
+  background: linear-gradient(135deg, #2a0a0a 60%, #ffd700 100%);
+  text-shadow: 0 0 24px #ffd700, 0 0 2px #fff;
+  font-size: 2.5rem;
+}
+.zyro-symbol[data-symbol="chip"] {
+  color: #fffbe6;
+  background: linear-gradient(135deg, #2a0a0a 60%, #ff0033 100%);
+  text-shadow: 0 0 16px #ff0033, 0 0 2px #fff;
+}
+.zyro-symbol[data-symbol="wild"] {
+  color: #ffd700;
+  background: linear-gradient(135deg, #ffd700 60%, #fffbe6 100%);
+  border: 2.5px solid #ff0033;
+  text-shadow: 0 0 24px #ffd700, 0 0 2px #fff;
+  font-size: 1.2rem;
+}
+.zyro-symbol[data-symbol="bonus"] {
+  color: #fffbe6;
+  background: linear-gradient(135deg, #ff0033 60%, #ffd700 100%);
+  border: 2.5px solid #fffbe6;
+  text-shadow: 0 0 24px #ff0033, 0 0 2px #ffd700;
+  font-size: 1.2rem;
+}
+.zyro-symbol[data-symbol="scatter"] {
+  color: #fffbe6;
+  background: linear-gradient(135deg, #ffd700 60%, #ff0033 100%);
+  border: 2.5px solid #fffbe6;
+  text-shadow: 0 0 24px #ffd700, 0 0 2px #ff0033;
+  font-size: 1.2rem;
+}
+
+.zyro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 32px 0 0 0;
+}
+
+.zyro-bet-group {
+  display: flex;
+  align-items: center;
+  background: #2a0a0a99;
+  border-radius: 12px;
+  border: 2px solid #ffd70099;
+  box-shadow: 0 0 8px #ffd70044;
+  padding: 6px 12px;
+  gap: 8px;
+}
+.zyro-bet-btn {
+  background: linear-gradient(135deg, #ffd700 60%, #ff0033 100%);
+  color: #fffbe6;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  box-shadow: 0 0 8px #ffd70044;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.zyro-bet-btn:hover {
+  background: linear-gradient(135deg, #ff0033 60%, #ffd700 100%);
+  box-shadow: 0 0 16px #ffd70088;
+}
+.zyro-bet-label {
+  color: #ffd700;
+  font-size: 1.1rem;
+  margin: 0 4px;
+}
+.zyro-bet-value {
+  color: #fffbe6;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 4px;
+}
+.zyro-ctrl-btn {
+  background: linear-gradient(135deg, #ffd700 60%, #ff0033 100%);
+  color: #fffbe6;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 0 8px #ffd70044;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.zyro-ctrl-btn:hover {
+  background: linear-gradient(135deg, #ff0033 60%, #ffd700 100%);
+  box-shadow: 0 0 16px #ffd70088;
+}
+.zyro-spin-btn {
+  background: linear-gradient(135deg, #ffd700 60%, #ff0033 100%);
+  color: #fffbe6;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 900;
+  width: 90px;
+  height: 90px;
+  box-shadow: 0 0 32px #ffd700cc, 0 0 0 8px #ff003355;
+  cursor: pointer;
+  margin: 0 18px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+  z-index: 2;
+  position: relative;
+}
+.zyro-spin-btn:active {
+  transform: scale(0.97);
+}
+.zyro-spin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.zyro-info {
+  margin-top: 18px;
+  color: #fffbe6;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 420px;
+  gap: 16px;
+}
+#zyro-freespin-info {
+  color: #ffd700;
+  font-weight: 700;
+  margin-left: 12px;
+}
+
+@media (max-width: 600px) {
+  #zyrowin-premium-app {
+    max-width: 100vw;
+    border-radius: 0;
+    box-shadow: none;
+    border-width: 0 0 4px 0;
+  }
+  .zyro-main {
+    padding: 12px 2vw 0 2vw;
+  }
+  .zyro-reels {
+    min-width: 90vw;
+    gap: 2vw;
+  }
+  .zyro-reel {
+    width: 14vw;
+    height: 38vw;
+    min-width: 54px;
+    min-height: 120px;
+    border-radius: 12vw;
+  }
+  .zyro-symbol-row {
+    height: 12vw;
+    min-height: 40px;
+  }
+  .zyro-symbol {
+    width: 12vw;
+    height: 12vw;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 1.2rem;
+    border-radius: 4vw;
+  }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.7"/></filter>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a28"/><stop offset="1" stop-color="#04080e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <radialGradient id="red" cx="35%" cy="28%" r="65%"><stop offset="0" stop-color="#ff8080"/><stop offset="0.5" stop-color="#ee1133"/><stop offset="1" stop-color="#6a0015"/></radialGradient>
+    <radialGradient id="grn" cx="35%" cy="28%" r="65%"><stop offset="0" stop-color="#90ffb0"/><stop offset="0.5" stop-color="#00cc55"/><stop offset="1" stop-color="#004820"/></radialGradient>
+    <radialGradient id="vio" cx="35%" cy="28%" r="65%"><stop offset="0" stop-color="#c8a0ff"/><stop offset="0.5" stop-color="#8833ee"/><stop offset="1" stop-color="#280050"/></radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="60%"><stop offset="0" stop-color="rgba(255,255,255,0.2)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="url(#board)" filter="url(#sh)"/>
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <!-- Grid lines -->
+  <line x1="8" y1="45" x2="120" y2="45" stroke="rgba(255,200,80,0.18)" stroke-width="1"/>
+  <line x1="8" y1="78" x2="120" y2="78" stroke="rgba(255,200,80,0.18)" stroke-width="1"/>
+  <line x1="45" y1="8" x2="45" y2="120" stroke="rgba(255,200,80,0.18)" stroke-width="1"/>
+  <line x1="83" y1="8" x2="83" y2="120" stroke="rgba(255,200,80,0.18)" stroke-width="1"/>
+  <!-- Color trading balls 3x3 -->
+  <!-- Row 1 -->
+  <circle cx="27" cy="27" r="12" fill="url(#red)" stroke="rgba(255,100,100,0.5)" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="64" cy="27" r="12" fill="url(#grn)" stroke="rgba(100,255,160,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="101" cy="27" r="12" fill="url(#vio)" stroke="rgba(190,130,255,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <!-- Row 2 -->
+  <circle cx="27" cy="62" r="12" fill="url(#grn)" stroke="rgba(100,255,160,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="64" cy="62" r="14" fill="url(#red)" stroke="rgba(255,100,100,0.6)" stroke-width="2.5" filter="url(#glow)"/>
+  <circle cx="101" cy="62" r="12" fill="url(#grn)" stroke="rgba(100,255,160,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <!-- Row 3 -->
+  <circle cx="27" cy="97" r="12" fill="url(#vio)" stroke="rgba(190,130,255,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="64" cy="97" r="12" fill="url(#vio)" stroke="rgba(190,130,255,0.4)" stroke-width="2" filter="url(#glow)"/>
+  <circle cx="101" cy="97" r="12" fill="url(#red)" stroke="rgba(255,100,100,0.5)" stroke-width="2" filter="url(#glow)"/>
+  <!-- Ball letters -->
+  <text x="27" y="31" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">R</text>
+  <text x="64" y="31" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">G</text>
+  <text x="101" y="31" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">V</text>
+  <text x="27" y="66" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">G</text>
+  <text x="64" y="66" text-anchor="middle" font-size="11" font-family="Arial,sans-serif" fill="#fff" font-weight="900">R</text>
+  <text x="101" y="66" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">G</text>
+  <text x="27" y="101" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">V</text>
+  <text x="64" y="101" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">V</text>
+  <text x="101" y="101" text-anchor="middle" font-size="9" font-family="Arial,sans-serif" fill="#fff" font-weight="900">R</text>
+  <!-- Gloss -->
+  <rect x="8" y="8" width="112" height="112" rx="20" fill="url(#gloss)"/>
+</svg>

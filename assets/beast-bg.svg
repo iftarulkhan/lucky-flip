@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Royal beast background">
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#3a1111"/>
+      <stop offset="1" stop-color="#080707"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffdf70" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#dbb445" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+  <ellipse cx="500" cy="560" rx="420" ry="320" fill="#803f1f" opacity="0.28" filter="url(#blur)"/>
+  <ellipse cx="1420" cy="560" rx="420" ry="320" fill="#7a4a1a" opacity="0.26" filter="url(#blur)"/>
+  <path d="M360 680c120-210 220-300 320-260 70 28 110 100 150 190-180 90-320 120-470 70z" fill="#d28b3f" opacity="0.2" filter="url(#blur)"/>
+  <path d="M1560 680c-120-210-220-300-320-260-70 28-110 100-150 190 180 90 320 120 470 70z" fill="#e0a14a" opacity="0.18" filter="url(#blur)"/>
+  <rect width="1920" height="1080" fill="url(#gold)"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.7"/></filter>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1020"/><stop offset="0.5" stop-color="#4a0810"/><stop offset="1" stop-color="#1a0305"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <linearGradient id="reel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0c14"/><stop offset="1" stop-color="#0e0306"/></linearGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="65%"><stop offset="0" stop-color="rgba(255,255,255,0.22)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#8b1a28"/><stop offset="1" stop-color="#1a0406"/></radialGradient>
+  </defs>
+  <!-- Body -->
+  <rect x="8" y="12" width="112" height="104" rx="18" fill="url(#body)" filter="url(#sh)"/>
+  <rect x="8" y="12" width="112" height="104" rx="18" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+  <!-- Top arc decoration -->
+  <path d="M30 12 Q64 4 98 12" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- Crown above reels -->
+  <path d="M44 28 L50 18 L57 24 L64 16 L71 24 L78 18 L84 28 Z" fill="url(#gold)" stroke="#8a6000" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Reel windows -->
+  <rect x="16" y="32" width="28" height="54" rx="7" fill="url(#reel)" stroke="#ffd700" stroke-width="2"/>
+  <rect x="50" y="32" width="28" height="54" rx="7" fill="url(#reel)" stroke="#ffd700" stroke-width="2"/>
+  <rect x="84" y="32" width="28" height="54" rx="7" fill="url(#reel)" stroke="#ffd700" stroke-width="2"/>
+  <!-- Reel lines -->
+  <line x1="16" y1="51" x2="44" y2="51" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <line x1="50" y1="51" x2="78" y2="51" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <line x1="84" y1="51" x2="112" y2="51" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <line x1="16" y1="67" x2="44" y2="67" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <line x1="50" y1="67" x2="78" y2="67" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <line x1="84" y1="67" x2="112" y2="67" stroke="rgba(255,200,80,0.35)" stroke-width="1"/>
+  <!-- 7 symbols -->
+  <text x="30" y="64" text-anchor="middle" font-size="28" font-family="'Arial Black',sans-serif" fill="url(#gold)" filter="url(#glow)">7</text>
+  <text x="64" y="64" text-anchor="middle" font-size="28" font-family="'Arial Black',sans-serif" fill="url(#gold)" filter="url(#glow)">7</text>
+  <text x="98" y="64" text-anchor="middle" font-size="28" font-family="'Arial Black',sans-serif" fill="#ff4466" filter="url(#glow)">7</text>
+  <!-- Spin button -->
+  <rect x="36" y="94" width="56" height="16" rx="8" fill="url(#gold)"/>
+  <rect x="36" y="94" width="56" height="16" rx="8" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+  <text x="64" y="105.5" text-anchor="middle" font-size="8.5" font-family="Arial,sans-serif" fill="#3a1000" font-weight="900" letter-spacing="0.3">ROYAL SPIN</text>
+  <!-- Corner jewels -->
+  <circle cx="22" cy="22" r="4" fill="#ff2244" stroke="url(#gold)" stroke-width="1.5"/>
+  <circle cx="106" cy="22" r="4" fill="#ff2244" stroke="url(#gold)" stroke-width="1.5"/>
+  <!-- Gloss overlay -->
+  <rect x="8" y="12" width="112" height="104" rx="18" fill="url(#gloss)"/>
+</svg>

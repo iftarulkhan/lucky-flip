@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="2" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.7"/></filter>
+    <radialGradient id="coinFront" cx="32%" cy="25%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.35" stop-color="#ffd700"/><stop offset="0.7" stop-color="#c49000"/><stop offset="1" stop-color="#7a5000"/></radialGradient>
+    <radialGradient id="coinEdge" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#c49000"/><stop offset="1" stop-color="#5c3800"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <radialGradient id="gloss" cx="28%" cy="22%" r="58%"><stop offset="0" stop-color="rgba(255,255,255,0.35)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="64" cy="110" rx="36" ry="8" fill="rgba(0,0,0,0.4)" filter="url(#sh)"/>
+  <!-- Coin edge (3D depth) -->
+  <ellipse cx="67" cy="68" rx="46" ry="46" fill="url(#coinEdge)"/>
+  <!-- Coin face -->
+  <ellipse cx="62" cy="62" rx="46" ry="46" fill="url(#coinFront)"/>
+  <!-- Rim -->
+  <ellipse cx="62" cy="62" rx="46" ry="46" fill="none" stroke="rgba(255,220,80,0.7)" stroke-width="5"/>
+  <ellipse cx="62" cy="62" rx="40" ry="40" fill="none" stroke="rgba(255,200,60,0.4)" stroke-width="2"/>
+  <!-- ZW monogram -->
+  <text x="62" y="55" text-anchor="middle" font-size="14" font-family="'Arial Black',sans-serif" fill="#7a5000" font-weight="900" opacity="0.6">ZW</text>
+  <!-- Star -->
+  <path d="M62 34 L66.5 46 L80 46 L69.5 54 L73.5 67 L62 59.5 L50.5 67 L54.5 54 L44 46 L57.5 46 Z" fill="#8a5800" opacity="0.5"/>
+  <path d="M62 30 L67 43 L81 43 L70.5 51.5 L74.5 65 L62 57 L49.5 65 L53.5 51.5 L43 43 L57 43 Z" fill="rgba(255,255,255,0.25)"/>
+  <!-- Center crown -->
+  <path d="M49 68 L54 58 L60 64 L63 56 L66 64 L72 58 L77 68 Z" fill="rgba(120,70,0,0.6)"/>
+  <path d="M49 64 L54 54 L60 60 L63 52 L66 60 L72 54 L77 64 Z" fill="rgba(255,255,255,0.22)"/>
+  <!-- Inner ring glow -->
+  <ellipse cx="62" cy="62" rx="40" ry="40" fill="none" stroke="rgba(255,250,180,0.15)" stroke-width="1"/>
+  <!-- Gloss -->
+  <ellipse cx="62" cy="62" rx="46" ry="46" fill="url(#gloss)"/>
+  <!-- Sparkle TL -->
+  <path d="M24 24 L26 28 L30 26 L26 30 L24 34 L22 30 L18 28 L22 24 Z" fill="#fff9c0" opacity="0.85" filter="url(#glow)"/>
+</svg>

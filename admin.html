@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="ZyroWin - Premium Gaming App" />
+  <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards." />
+  <title>ZyroWin Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       ROOT & RESET
+    ========================================================= */
+    :root {
+      --gold: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+      --gold-solid: #FFD700;
+      --gold-dark: #b8860b;
+      --gold-glow: 0 0 18px rgba(255, 215, 0, 0.55);
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a27;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,215,0,0.18);
+      --text: #e8e8f0;
+      --text-dim: #888;
+      --green: #00e676;
+      --green-dark: #00a152;
+      --red: #ff5252;
+      --red-dark: #b71c1c;
+      --orange: #ffab40;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       BACKGROUND STARS
+    ========================================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,215,0,0.07) 0%, transparent 70%),
+        radial-gradient(1px 1px at 20% 30%, rgba(255,215,0,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 70%, rgba(255,165,0,0.2) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,215,0,0.25) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================
+       LOGIN SCREEN
+    ========================================================= */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      background: var(--bg);
+      padding: 24px;
+    }
+    .login-card {
+      background: var(--surface);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--gold-glow), 0 24px 60px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold);
+    }
+    .login-shield {
+      font-size: 56px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(255,215,0,0.4));
+    }
+    .login-title {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 900;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      color: var(--text-dim);
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+    .login-input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .login-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px 48px 14px 18px;
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .login-input:focus {
+      border-color: var(--gold-solid);
+      box-shadow: 0 0 0 3px rgba(255,215,0,0.12);
+    }
+    .eye-toggle {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      user-select: none;
+      opacity: 0.6;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--gold);
+      border: none;
+      border-radius: 12px;
+      color: #1a0a00;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      box-shadow: var(--gold-glow);
+      transition: opacity 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+    .login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .login-btn:active { transform: translateY(0); }
+    .login-error {
+      color: var(--red);
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+    /* Shake animation */
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%,60% { transform: translateX(-8px); }
+      40%,80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* =========================================================
+       MAIN ADMIN LAYOUT
+    ========================================================= */
+    #admin-app {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 900;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .admin-badge {
+      background: rgba(255,215,0,0.15);
+      border: 1px solid rgba(255,215,0,0.3);
+      color: var(--gold-solid);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    .logout-btn {
+      background: rgba(255,82,82,0.12);
+      border: 1px solid rgba(255,82,82,0.3);
+      color: var(--red);
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .settings-btn {
+      background: rgba(255,215,0,0.14);
+      border: 1px solid rgba(255,215,0,0.32);
+      color: var(--gold-solid);
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .settings-btn:hover {
+      background: rgba(255,215,0,0.24);
+      transform: translateY(-1px);
+    }
+    .logout-btn:hover { background: rgba(255,82,82,0.22); }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      padding: 20px 24px;
+      overflow-x: auto;
+    }
+    .stats-bar::-webkit-scrollbar { height: 4px; }
+    .stats-bar::-webkit-scrollbar-track { background: transparent; }
+    .stats-bar::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 2px; }
+    .stat-card {
+      flex: 1;
+      min-width: 140px;
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--gold-glow);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .stat-value.gold { background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .stat-value.green { color: var(--green); }
+    .stat-value.red { color: var(--red); }
+    .stat-value.orange { color: var(--orange); }
+
+    /* Filter tabs */
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      padding: 0 24px 16px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 24px;
+      border: 1.5px solid var(--glass-border);
+      background: transparent;
+      color: var(--text-dim);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--gold-solid);
+      color: var(--gold-solid);
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: transparent;
+      color: #1a0a00;
+    }
+
+    /* Main content area */
+    .main-content {
+      padding: 0 24px 120px;
+    }
+    .settings-panel {
+      display: none;
+      padding: 0 24px 120px;
+    }
+    .settings-panel.open {
+      display: block;
+    }
+    .settings-frame-wrap {
+      background: var(--surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--gold-glow);
+    }
+    .settings-frame {
+      width: 100%;
+      height: 600px;
+      border: none;
+      background: #0b0714;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .count-badge {
+      background: rgba(255,215,0,0.15);
+      border: 1px solid rgba(255,215,0,0.3);
+      color: var(--gold-solid);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-dim);
+    }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state .empty-text { font-size: 15px; }
+
+    /* =========================================================
+       PAYMENT REQUEST CARD
+    ========================================================= */
+    .request-card {
+      background: var(--surface);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .request-card:hover {
+      box-shadow: var(--gold-glow), 0 8px 32px rgba(0,0,0,0.4);
+      border-color: rgba(255,215,0,0.35);
+    }
+    /* Top accent bar per status */
+    .request-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+    }
+    .request-card.pending::before   { background: linear-gradient(90deg, #ffab40, #ff9800); }
+    .request-card.approved::before  { background: linear-gradient(90deg, #00e676, #00bcd4); }
+    .request-card.rejected::before  { background: linear-gradient(90deg, #ff5252, #e040fb); }
+
+    /* Card header row */
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .user-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #1a0a00;
+      flex-shrink: 0;
+      box-shadow: var(--gold-glow);
+    }
+    .user-name {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-solid);
+    }
+    .user-phone {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    /* Status badge */
+    .status-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-badge.pending  { background: rgba(255,171,64,0.15); border: 1px solid rgba(255,171,64,0.4); color: var(--orange); }
+    .status-badge.approved { background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.35); color: var(--green); }
+    .status-badge.rejected { background: rgba(255,82,82,0.12); border: 1px solid rgba(255,82,82,0.35); color: var(--red); }
+
+    /* Detail grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .detail-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .detail-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .detail-value.amount-value {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      background: var(--gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+
+    /* Action buttons */
+    .action-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-approve, .btn-reject {
+      flex: 1;
+      min-width: 120px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-approve {
+      background: linear-gradient(135deg, #00e676, #00bcd4);
+      color: #002a1a;
+      box-shadow: 0 4px 18px rgba(0,230,118,0.35);
+    }
+    .btn-approve:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,230,118,0.5); }
+    .btn-approve:active { transform: translateY(0); }
+    .btn-reject {
+      background: linear-gradient(135deg, #ff5252, #e040fb);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(255,82,82,0.35);
+    }
+    .btn-reject:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,82,82,0.5); }
+    .btn-reject:active { transform: translateY(0); }
+    .btn-approve:disabled, .btn-reject:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Decided label replacing action buttons */
+    .decided-label {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      flex: 1;
+      text-align: center;
+    }
+    .decided-label.approved-label {
+      background: rgba(0,230,118,0.1);
+      border: 1px solid rgba(0,230,118,0.25);
+      color: var(--green);
+    }
+    .decided-label.rejected-label {
+      background: rgba(255,82,82,0.1);
+      border: 1px solid rgba(255,82,82,0.25);
+      color: var(--red);
+    }
+
+    /* Timestamp */
+    .card-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timestamp {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .submission-id {
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* =========================================================
+       TOAST NOTIFICATION
+    ========================================================= */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface2);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: var(--gold-glow), 0 8px 24px rgba(0,0,0,0.5);
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+      pointer-events: auto;
+    }
+    .toast.green { border-color: rgba(0,230,118,0.4); color: var(--green); }
+    .toast.red   { border-color: rgba(255,82,82,0.4); color: var(--red); }
+    .toast.gold  { border-color: rgba(255,215,0,0.4); color: var(--gold-solid); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(16px); }
+    }
+
+    /* =========================================================
+       CONFIRM MODAL
+    ========================================================= */
+    #confirm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 9990;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #confirm-overlay.open { display: flex; }
+    .confirm-card {
+      background: var(--surface);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--gold-glow), 0 20px 60px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .confirm-icon { font-size: 48px; margin-bottom: 16px; }
+    .confirm-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .confirm-msg {
+      color: var(--text-dim);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .confirm-msg strong { color: var(--text); }
+    .confirm-actions { display: flex; gap: 12px; }
+    .confirm-actions button {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .confirm-actions button:hover { opacity: 0.9; transform: translateY(-1px); }
+    #confirm-cancel {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    /* =========================================================
+       SCROLLBAR
+    ========================================================= */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.25); border-radius: 3px; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 600px) {
+      .login-card { padding: 36px 24px; }
+      .top-bar { padding: 0 16px; }
+      .stats-bar { padding: 16px; }
+      .filter-row { padding: 0 16px 14px; }
+      .main-content { padding: 0 16px 80px; }
+      .detail-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN SCREEN
+============================================================ -->
+<div id="login-screen">
+  <div class="login-card" id="login-card">
+    <div class="login-shield">🛡️</div>
+    <div class="login-title">ADMIN PANEL</div>
+    <div class="login-sub">ZyroWin — Restricted Access</div>
+
+    <div class="login-input-wrap">
+      <input
+        type="password"
+        id="admin-pass"
+        class="login-input"
+        placeholder="Enter admin password"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') doLogin()"
+      />
+      <span class="eye-toggle" id="eye-icon" onclick="toggleEye()">👁️</span>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">ENTER PANEL</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN APP
+============================================================ -->
+<div id="admin-app">
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="admin-logo">⚡ ZyroWin</span>
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <div class="top-bar-actions">
+      <button class="settings-btn" id="settings-toggle-btn" onclick="goToSettings()">⚙ Game Settings</button>
+      <button class="logout-btn" onclick="adminLogout()">Logout ↩</button>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value gold" id="stat-users">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value orange" id="stat-pending">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Approved</div>
+      <div class="stat-value green" id="stat-approved">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Rejected</div>
+      <div class="stat-value red" id="stat-rejected">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Collected</div>
+      <div class="stat-value gold" id="stat-total">₹0</div>
+    </div>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-row">
+    <button class="filter-btn active" id="filter-all"      onclick="setFilter('all')">All</button>
+    <button class="filter-btn"        id="filter-pending"  onclick="setFilter('pending')">⏳ Pending</button>
+    <button class="filter-btn"        id="filter-approved" onclick="setFilter('approved')">✅ Approved</button>
+    <button class="filter-btn"        id="filter-rejected" onclick="setFilter('rejected')">❌ Rejected</button>
+  </div>
+
+  <!-- Requests list -->
+  <div class="main-content">
+    <div class="section-title">
+      Payment Requests
+      <span class="count-badge" id="count-badge">0</span>
+    </div>
+    <div id="requests-list"></div>
+
+    <div class="section-title" style="margin-top:22px;">
+      Withdrawal Requests
+      <span class="count-badge" id="withdraw-count-badge">0</span>
+    </div>
+    <div id="withdraw-requests-list"></div>
+  </div>
+
+  <div class="settings-panel" id="settings-panel">
+    <div class="section-title">
+      Game Settings
+      <span class="count-badge">LIVE</span>
+    </div>
+    <div class="settings-frame-wrap">
+      <iframe
+        id="settings-frame"
+        class="settings-frame"
+        src="admin-settings.html"
+        title="Game Settings Panel"
+      ></iframe>
+    </div>
+  </div>
+
+</div><!-- end admin-app -->
+
+<!-- ============================================================
+     TOAST CONTAINER
+============================================================ -->
+<div id="toast-container"></div>
+
+<!-- ============================================================
+     CONFIRM MODAL
+============================================================ -->
+<div id="confirm-overlay">
+  <div class="confirm-card">
+    <div class="confirm-icon" id="confirm-icon">⚠️</div>
+    <div class="confirm-title" id="confirm-title">Confirm Action</div>
+    <div class="confirm-msg" id="confirm-msg"></div>
+    <div class="confirm-actions">
+      <button id="confirm-cancel" onclick="closeConfirm()">Cancel</button>
+      <button id="confirm-ok" onclick="executeConfirm()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script src="assets/auth.js"></script>
+<script>
+'use strict';
+
+/* ----------------------------------------------------------
+   CONFIG — change ADMIN_PASSWORD_HASH to set a new password
+  Default password: admin@zyro123
+   To generate a new hash: run sha256('yournewpassword') in console
+---------------------------------------------------------- */
+const ADMIN_PASSWORD      = 'admin@zyro123'; // change this
+const ADMIN_SESSION_KEY   = 'lp_admin_session';
+
+/* Simple in-memory session flag */
+let adminLoggedIn = false;
+let currentFilter = 'all';
+let pendingConfirmAction = null;
+let paymentSubmissionsCache = [];
+const processingApprovals = new Set();
+const processingRejections = new Set();
+
+/* ----------------------------------------------------------
+   HELPERS — read/write users array directly (bypass auth interceptor)
+---------------------------------------------------------- */
+const _getItem    = Storage.prototype.getItem.bind(localStorage);
+const _setItem    = Storage.prototype.setItem.bind(localStorage);
+
+function rawReadUsers() {
+  try {
+    const raw = _getItem('users');
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+
+function rawSaveUsers(users) {
+  _setItem('users', JSON.stringify(users));
+  _setItem('zyrowin_users', JSON.stringify(users));
+}
+
+function getFirestoreDb() {
+  const db = window.LuckyAuth && typeof window.LuckyAuth.getFirestore === 'function'
+    ? window.LuckyAuth.getFirestore()
+    : null;
+  if (!db) throw new Error('Firestore is not initialized.');
+  return db;
+}
+
+function serverTimestampValue() {
+  if (!window.firebase || !window.firebase.firestore || !window.firebase.firestore.FieldValue) {
+    throw new Error('Firestore serverTimestamp is unavailable.');
+  }
+  return window.firebase.firestore.FieldValue.serverTimestamp();
+}
+
+function normalizePaymentDoc(raw) {
+  let createdAt = Date.now();
+  if (raw.createdAt && typeof raw.createdAt.toMillis === 'function') {
+    createdAt = raw.createdAt.toMillis();
+  } else if (Number.isFinite(Number(raw.createdAt))) {
+    createdAt = Number(raw.createdAt);
+  } else if (raw.timestamp) {
+    const parsed = Date.parse(raw.timestamp);
+    if (Number.isFinite(parsed)) createdAt = parsed;
+  }
+
+  return {
+    id: raw.id,
+    userId: raw.userId || '',
+    _userId: raw.userId || '',
+    _userName: raw.userId || 'PLAYER',
+    _userPhone: raw.userId || '',
+    _userBalance: 0,
+    amount: Number(raw.amount) || 0,
+    transactionId: raw.transactionId || '',
+    status: raw.status || 'pending',
+    createdAt
+  };
+}
+
+/* Collect every submission across all users, enriched with user info */
+function getAllSubmissions() {
+  return paymentSubmissionsCache;
+}
+
+async function refreshSubmissionsFromBackend() {
+  const db = getFirestoreDb();
+  const snap = await db
+    .collection('payments')
+    .orderBy('createdAt', 'desc')
+    .limit(500)
+    .get();
+
+  paymentSubmissionsCache = snap.docs
+    .map(doc => normalizePaymentDoc({ id: doc.id, ...doc.data() }))
+    .filter(Boolean);
+  return paymentSubmissionsCache;
+}
+
+function getAllWithdrawalRequests() {
+  const users = rawReadUsers();
+  const all = [];
+  users.forEach(user => {
+    const requests = Array.isArray(user.withdrawalRequests) ? user.withdrawalRequests : [];
+    requests.forEach(req => {
+      all.push({
+        ...req,
+        _userPhone: user.phone || user.mobile || '',
+        _userName: user.name || user.username || req.name || 'PLAYER',
+        _userBalance: user.balance || 0
+      });
+    });
+  });
+  all.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
+  return all;
+}
+
+/* ----------------------------------------------------------
+   AUTH
+---------------------------------------------------------- */
+function doLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASSWORD) {
+    adminLoggedIn = true;
+    sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-app').style.display    = 'block';
+    renderDashboard();
+  } else {
+    const card = document.getElementById('login-card');
+    const err  = document.getElementById('login-error');
+    err.textContent = '❌ Incorrect password. Try again.';
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    document.getElementById('admin-pass').value = '';
+  }
+}
+
+function adminLogout() {
+  adminLoggedIn = false;
+  sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  document.getElementById('admin-app').style.display    = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('settings-panel').classList.remove('open');
+  document.querySelector('.main-content').style.display = 'block';
+  document.querySelector('.stats-bar').style.display = 'flex';
+  document.querySelector('.filter-row').style.display = 'flex';
+  document.getElementById('settings-toggle-btn').textContent = '⚙ Game Settings';
+  document.getElementById('admin-pass').value = '';
+  document.getElementById('login-error').textContent = '';
+}
+
+function goToSettings() {
+  if (!adminLoggedIn) return;
+  const panel = document.getElementById('settings-panel');
+  if (panel.classList.contains('open')) {
+    goToDashboard();
+    return;
+  }
+  document.querySelector('.main-content').style.display = 'none';
+  document.querySelector('.stats-bar').style.display = 'none';
+  document.querySelector('.filter-row').style.display = 'none';
+  panel.classList.add('open');
+  document.getElementById('settings-toggle-btn').textContent = '← Back to Dashboard';
+  const frame = document.getElementById('settings-frame');
+  frame.src = 'admin-settings.html';
+}
+
+function goToDashboard() {
+  document.getElementById('settings-panel').classList.remove('open');
+  document.querySelector('.main-content').style.display = 'block';
+  document.querySelector('.stats-bar').style.display = 'flex';
+  document.querySelector('.filter-row').style.display = 'flex';
+  document.getElementById('settings-toggle-btn').textContent = '⚙ Game Settings';
+}
+
+function toggleEye() {
+  const inp  = document.getElementById('admin-pass');
+  const icon = document.getElementById('eye-icon');
+  if (inp.type === 'password') { inp.type = 'text';     icon.textContent = '🙈'; }
+  else                         { inp.type = 'password'; icon.textContent = '👁️'; }
+}
+
+/* ----------------------------------------------------------
+   RENDER DASHBOARD
+---------------------------------------------------------- */
+async function renderDashboard() {
+  try {
+    await refreshSubmissionsFromBackend();
+  } catch (error) {
+    const msg = (error && error.message) ? error.message : 'Failed to load payment requests from server.';
+    showToast(msg, 'red');
+  }
+
+  const users = rawReadUsers();
+  const all   = getAllSubmissions();
+  const allWithdrawals = getAllWithdrawalRequests();
+
+  /* Stats */
+  const pending  = all.filter(s => s.status === 'pending');
+  const approved = all.filter(s => s.status === 'approved');
+  const rejected = all.filter(s => s.status === 'rejected');
+  const collected = approved.reduce((sum, s) => sum + (s.amount || 0), 0);
+
+  const usersFromPayments = new Set(all.map(s => s._userId || s.userId).filter(Boolean));
+  document.getElementById('stat-users').textContent    = Math.max(users.length, usersFromPayments.size);
+  document.getElementById('stat-pending').textContent  = pending.length;
+  document.getElementById('stat-approved').textContent = approved.length;
+  document.getElementById('stat-rejected').textContent = rejected.length;
+  document.getElementById('stat-total').textContent    = '₹' + collected.toLocaleString('en-IN');
+
+  /* Filter */
+  const filtered = currentFilter === 'all'
+    ? all
+    : all.filter(s => s.status === currentFilter);
+
+  document.getElementById('count-badge').textContent = filtered.length;
+
+  const filteredWithdrawals = currentFilter === 'all'
+    ? allWithdrawals
+    : allWithdrawals.filter(w => w.status === currentFilter);
+  document.getElementById('withdraw-count-badge').textContent = filteredWithdrawals.length;
+
+  /* Render cards */
+  const list = document.getElementById('requests-list');
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <div class="empty-text">No ${currentFilter === 'all' ? '' : currentFilter + ' '}payment requests yet.</div>
+      </div>`;
+  } else {
+    list.innerHTML = filtered.map(sub => buildCard(sub)).join('');
+  }
+
+  const withdrawList = document.getElementById('withdraw-requests-list');
+  if (filteredWithdrawals.length === 0) {
+    withdrawList.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🏦</div>
+        <div class="empty-text">No ${currentFilter === 'all' ? '' : currentFilter + ' '}withdrawal requests yet.</div>
+      </div>`;
+  } else {
+    withdrawList.innerHTML = filteredWithdrawals.map(req => buildWithdrawalCard(req)).join('');
+  }
+}
+
+/* Build a single request card */
+function buildCard(sub) {
+  const initials  = (sub._userName || sub.userId || 'P').trim().charAt(0).toUpperCase();
+  const statusCls = sub.status || 'pending';
+  const isApproving = processingApprovals.has(sub.id);
+  const isRejecting = processingRejections.has(sub.id);
+  const busy = isApproving || isRejecting;
+  const ts        = (sub.createdAt || sub.timestamp)
+    ? new Date(sub.createdAt || sub.timestamp).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })
+    : '—';
+
+  /* Action buttons or decided label */
+  let actionHtml;
+  if (statusCls === 'pending') {
+    actionHtml = `
+      <button class="btn-approve" ${busy ? 'disabled' : ''} onclick="confirmApprove('${sub._userId || sub.userId}','${sub.id}','${sub.transactionId || ''}','${sub._userName}',${sub.amount})">
+        ${isApproving ? '⏳ Approving...' : '✅ Approve'}
+      </button>
+      <button class="btn-reject" ${busy ? 'disabled' : ''} onclick="confirmReject('${sub._userId || sub.userId}','${sub.id}','${sub.transactionId || ''}','${sub._userName}',${sub.amount})">
+        ${isRejecting ? '⏳ Rejecting...' : '❌ Reject'}
+      </button>`;
+  } else if (statusCls === 'approved') {
+    actionHtml = `<div class="decided-label approved-label">✅ Approved — ₹${(sub.amount||0).toLocaleString('en-IN')} credited</div>`;
+  } else {
+    actionHtml = `<div class="decided-label rejected-label">❌ Rejected — No balance added</div>`;
+  }
+
+  return `
+  <div class="request-card ${statusCls}" id="card-${sub.id}">
+    <!-- Header -->
+    <div class="card-header">
+      <div class="user-info">
+        <div class="user-avatar">${initials}</div>
+        <div>
+          <div class="user-name">${escHtml(sub._userName)}</div>
+          <div class="user-phone">${escHtml(sub._userPhone || sub.userId || '')}</div>
+        </div>
+      </div>
+      <span class="status-badge ${statusCls}">${capFirst(statusCls === 'pending' ? '⏳ Pending' : statusCls === 'approved' ? '✅ Approved' : '❌ Rejected')}</span>
+    </div>
+
+    <!-- Details -->
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="detail-label">Amount</div>
+        <div class="detail-value amount-value">₹${(sub.amount||0).toLocaleString('en-IN')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Transaction ID</div>
+        <div class="detail-value">${escHtml(sub.transactionId || '—')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">User ID</div>
+        <div class="detail-value">${escHtml(sub._userId || sub.userId || '—')}</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-row">${actionHtml}</div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <span class="timestamp">🕐 ${ts}</span>
+      <span class="submission-id">ID: ${sub.id || '—'}</span>
+    </div>
+  </div>`;
+}
+
+function buildWithdrawalCard(req) {
+  const initials = (req._userName || req.name || 'P').trim().charAt(0).toUpperCase();
+  const statusCls = req.status || 'pending';
+  const ts = req.time ? new Date(req.time).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' }) : '—';
+
+  let actionHtml;
+  if (statusCls === 'pending') {
+    actionHtml = `
+      <button class="btn-approve" onclick="confirmWithdrawApprove('${req._userPhone}','${req.id}','${req._userName}',${req.amount})">
+        ✅ Approve
+      </button>
+      <button class="btn-reject" onclick="confirmWithdrawReject('${req._userPhone}','${req.id}','${req._userName}',${req.amount})">
+        ❌ Reject
+      </button>`;
+  } else if (statusCls === 'approved') {
+    actionHtml = `<div class="decided-label approved-label">✅ Approved — Withdrawal completed</div>`;
+  } else {
+    actionHtml = `<div class="decided-label rejected-label">❌ Rejected — Balance refunded</div>`;
+  }
+
+  return `
+  <div class="request-card ${statusCls}" id="withdraw-card-${req.id}">
+    <div class="card-header">
+      <div class="user-info">
+        <div class="user-avatar">${initials}</div>
+        <div>
+          <div class="user-name">${escHtml(req._userName || req.name || 'PLAYER')}</div>
+          <div class="user-phone">${escHtml(req._userPhone)}</div>
+        </div>
+      </div>
+      <span class="status-badge ${statusCls}">${statusCls === 'approved' ? '✅ Approved' : statusCls === 'rejected' ? '❌ Rejected' : '⏳ Pending'}</span>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="detail-label">Amount</div>
+        <div class="detail-value amount-value">₹${Number(req.amount || 0).toLocaleString('en-IN')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Account Number</div>
+        <div class="detail-value">${escHtml(req.accountNumber || '—')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">IFSC</div>
+        <div class="detail-value">${escHtml(req.ifsc || '—')}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Current Balance</div>
+        <div class="detail-value">₹${Number(req._userBalance || 0).toLocaleString('en-IN')}</div>
+      </div>
+    </div>
+
+    <div class="action-row">${actionHtml}</div>
+
+    <div class="card-footer">
+      <span class="timestamp">🕐 ${ts}</span>
+      <span class="submission-id">ID: ${req.id || '—'}</span>
+    </div>
+  </div>`;
+}
+
+/* ----------------------------------------------------------
+   FILTER
+---------------------------------------------------------- */
+function setFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('filter-' + filter).classList.add('active');
+  renderDashboard();
+}
+
+/* ----------------------------------------------------------
+   CONFIRM MODAL HELPERS
+---------------------------------------------------------- */
+function confirmApprove(userId, id, transactionId, name, amount) {
+  document.getElementById('confirm-icon').textContent  = '✅';
+  document.getElementById('confirm-title').textContent = 'Approve Payment?';
+  document.getElementById('confirm-msg').innerHTML =
+    `Add <strong>₹${Number(amount).toLocaleString('en-IN')}</strong> to <strong>${escHtml(name)}</strong>'s wallet?<br/>
+     This action cannot be undone.`;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.style.background = 'linear-gradient(135deg, #00e676, #00bcd4)';
+  okBtn.style.color = '#002a1a';
+  okBtn.textContent = 'Yes, Approve ✅';
+  pendingConfirmAction = () => doApprove(userId, id, transactionId, amount, name);
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function confirmReject(userId, id, transactionId, name, amount) {
+  document.getElementById('confirm-icon').textContent  = '❌';
+  document.getElementById('confirm-title').textContent = 'Reject Payment?';
+  document.getElementById('confirm-msg').innerHTML =
+    `Reject <strong>₹${Number(amount).toLocaleString('en-IN')}</strong> request from <strong>${escHtml(name)}</strong>?<br/>
+     No balance will be added. The user will see "Payment Rejected".`;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.style.background = 'linear-gradient(135deg, #ff5252, #e040fb)';
+  okBtn.style.color = '#fff';
+  okBtn.textContent = 'Yes, Reject ❌';
+  pendingConfirmAction = () => doReject(userId, id, transactionId, amount, name);
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function confirmWithdrawApprove(phone, id, name, amount) {
+  document.getElementById('confirm-icon').textContent  = '✅';
+  document.getElementById('confirm-title').textContent = 'Approve Withdrawal?';
+  document.getElementById('confirm-msg').innerHTML =
+    `Mark <strong>₹${Number(amount).toLocaleString('en-IN')}</strong> withdrawal as completed for <strong>${escHtml(name)}</strong>?`;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.style.background = 'linear-gradient(135deg, #00e676, #00bcd4)';
+  okBtn.style.color = '#002a1a';
+  okBtn.textContent = 'Yes, Approve ✅';
+  pendingConfirmAction = () => doWithdrawApprove(phone, id, amount, name);
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function confirmWithdrawReject(phone, id, name, amount) {
+  document.getElementById('confirm-icon').textContent  = '❌';
+  document.getElementById('confirm-title').textContent = 'Reject Withdrawal?';
+  document.getElementById('confirm-msg').innerHTML =
+    `Reject <strong>₹${Number(amount).toLocaleString('en-IN')}</strong> withdrawal for <strong>${escHtml(name)}</strong>?<br/>The amount will be returned to user balance.`;
+  const okBtn = document.getElementById('confirm-ok');
+  okBtn.style.background = 'linear-gradient(135deg, #ff5252, #e040fb)';
+  okBtn.style.color = '#fff';
+  okBtn.textContent = 'Yes, Reject ❌';
+  pendingConfirmAction = () => doWithdrawReject(phone, id, amount, name);
+  document.getElementById('confirm-overlay').classList.add('open');
+}
+
+function closeConfirm()   { document.getElementById('confirm-overlay').classList.remove('open'); }
+function executeConfirm() { closeConfirm(); if (pendingConfirmAction) { pendingConfirmAction(); pendingConfirmAction = null; } }
+
+function approvePayment(submissionId) {
+  const submission = (paymentSubmissionsCache || []).find(item => item.id === submissionId);
+  if (!submission) {
+    showToast('Payment request not found.', 'red');
+    return;
+  }
+
+  return doApprove(
+    submission._userId || submission.userId,
+    submission.id,
+    submission.transactionId,
+    submission.amount,
+    submission._userName || submission.userId || 'USER'
+  );
+}
+
+/* ----------------------------------------------------------
+   APPROVE  ✅
+---------------------------------------------------------- */
+async function doApprove(userId, submissionId, transactionId, amount, userName) {
+  if (!userId || !transactionId) {
+    showToast('Missing userId or transactionId.', 'red');
+    return;
+  }
+  if (processingApprovals.has(submissionId)) return;
+
+  processingApprovals.add(submissionId);
+  renderDashboard();
+  try {
+    const db = getFirestoreDb();
+    const fs = window.firebase.firestore;
+    const numericAmount = Number(amount) || 0;
+    if (numericAmount <= 0) {
+      throw new Error('Invalid payment amount.');
+    }
+
+    const paymentRef = db.collection('payments').doc(submissionId);
+    const userRef = db.collection('users').doc(userId);
+
+    await db.runTransaction(async (tx) => {
+      const paymentSnap = await tx.get(paymentRef);
+      if (!paymentSnap.exists) {
+        throw new Error('Payment request not found.');
+      }
+
+      const paymentData = paymentSnap.data();
+      if (paymentData.status === "approved") return;
+
+      const userSnap = await tx.get(userRef);
+      const currentBalance = userSnap.data().balance || 0;
+      const newBalance = currentBalance + numericAmount;
+
+      tx.update(userRef, {
+        balance: newBalance,
+        updatedAt: serverTimestampValue()
+      });
+
+      tx.update(paymentRef, {
+        status: 'approved',
+        approvedAt: serverTimestampValue(),
+        approvedBy: (window.LuckyAuth.getFirebaseUser() || {}).uid || ''
+      });
+    });
+
+    showToast("Payment approved and balance updated successfully", 'green');
+  } catch (error) {
+    showToast(error && error.message ? error.message : 'Failed to approve payment.', 'red');
+  } finally {
+    processingApprovals.delete(submissionId);
+    await renderDashboard();
+  }
+}
+
+/* ----------------------------------------------------------
+   REJECT  ❌
+---------------------------------------------------------- */
+async function doReject(userId, submissionId, transactionId, amount, userName) {
+  if (!userId || !transactionId) {
+    showToast('Missing userId or transactionId.', 'red');
+    return;
+  }
+  if (processingRejections.has(submissionId)) return;
+
+  processingRejections.add(submissionId);
+  renderDashboard();
+  try {
+    const db = getFirestoreDb();
+    await db.collection('payments').doc(submissionId).update({
+      status: 'rejected',
+      rejectedAt: serverTimestampValue()
+    });
+
+    showToast(`❌ Rejected. ${userName}'s request for ₹${Number(amount).toLocaleString('en-IN')} was declined.`, 'red');
+  } catch (error) {
+    showToast(error && error.message ? error.message : 'Failed to reject payment.', 'red');
+  } finally {
+    processingRejections.delete(submissionId);
+    await renderDashboard();
+  }
+}
+
+function doWithdrawApprove(userPhone, requestId, amount, userName) {
+  const users = rawReadUsers();
+  const uIdx = users.findIndex(u => (u.phone || u.mobile) === userPhone);
+  if (uIdx === -1) { showToast('User not found!', 'red'); return; }
+
+  const user = users[uIdx];
+  const reqs = Array.isArray(user.withdrawalRequests) ? user.withdrawalRequests : [];
+  const rIdx = reqs.findIndex(r => r.id === requestId);
+  if (rIdx === -1) { showToast('Withdrawal request not found!', 'red'); return; }
+  if (reqs[rIdx].status !== 'pending') { showToast('Already processed.', 'gold'); return; }
+
+  reqs[rIdx].status = 'approved';
+  reqs[rIdx].message = 'Withdrawal completed';
+  reqs[rIdx].approvedAt = new Date().toISOString();
+
+  if (!Array.isArray(user.transactions)) user.transactions = [];
+  user.transactions.unshift(`Withdraw -₹${Number(amount).toLocaleString('en-IN')} (Completed)`);
+
+  user.withdrawalRequests = reqs;
+  users[uIdx] = user;
+  rawSaveUsers(users);
+
+  showToast(`✅ Withdrawal approved for ${userName}.`, 'green');
+  renderDashboard();
+}
+
+function doWithdrawReject(userPhone, requestId, amount, userName) {
+  const users = rawReadUsers();
+  const uIdx = users.findIndex(u => (u.phone || u.mobile) === userPhone);
+  if (uIdx === -1) { showToast('User not found!', 'red'); return; }
+
+  const user = users[uIdx];
+  const reqs = Array.isArray(user.withdrawalRequests) ? user.withdrawalRequests : [];
+  const rIdx = reqs.findIndex(r => r.id === requestId);
+  if (rIdx === -1) { showToast('Withdrawal request not found!', 'red'); return; }
+  if (reqs[rIdx].status !== 'pending') { showToast('Already processed.', 'gold'); return; }
+
+  reqs[rIdx].status = 'rejected';
+  reqs[rIdx].message = 'Withdrawal rejected';
+  reqs[rIdx].rejectedAt = new Date().toISOString();
+  user.balance = (Number(user.balance) || 0) + Number(amount);
+
+  if (!Array.isArray(user.transactions)) user.transactions = [];
+  user.transactions.unshift(`Withdrawal rejected +₹${Number(amount).toLocaleString('en-IN')} refunded`);
+
+  user.withdrawalRequests = reqs;
+  users[uIdx] = user;
+  rawSaveUsers(users);
+
+  showToast(`❌ Withdrawal rejected for ${userName}. Amount refunded.`, 'red');
+  renderDashboard();
+}
+
+/* ----------------------------------------------------------
+   TOAST
+---------------------------------------------------------- */
+function showToast(msg, type = 'gold') {
+  const container = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  container.appendChild(t);
+  setTimeout(() => { t.remove(); }, 2900);
+}
+
+/* ----------------------------------------------------------
+   UTILITY
+---------------------------------------------------------- */
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function capFirst(str) { return str; }
+
+/* ----------------------------------------------------------
+   INIT — restore session if still active in same tab session
+---------------------------------------------------------- */
+(function init() {
+  if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
+    adminLoggedIn = true;
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-app').style.display    = 'block';
+    renderDashboard();
+
+    setInterval(() => {
+      if (!adminLoggedIn) return;
+      renderDashboard();
+    }, 10000);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Star symbol">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbd5"/>
+      <stop offset="1" stop-color="#ffd447"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1a1233" stroke="#caa4ff" stroke-width="4"/>
+  <path d="M64 20l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="url(#s)" stroke="#fff3ac" stroke-width="3"/>
+</svg>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ZyroWin Premium Slots</title>
+  <link rel="stylesheet" href="assets/zyrowin-slots.css">
+</head>
+<body>
+  <div id="zyrowin-premium-app">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" style="text-decoration:none;">← Back</a>
+      <div class="balance-box" id="balance-pill">
+        💰 ₹<span id="bal-top" class="walletBalance">0</span>
+      </div>
+    </div>
+    <div class="zyro-particles"></div>
+    <main class="zyro-main">
+      <div class="zyro-slot-frame">
+        <div class="zyro-reels" id="zyro-reels">
+          <!-- Reels will be rendered here -->
+        </div>
+      </div>
+      <div class="zyro-controls">
+        <div class="zyro-bet-group">
+          <button id="zyro-bet-minus" class="zyro-bet-btn">-</button>
+          <span class="zyro-bet-label">Bet</span>
+          <span id="zyro-bet" class="zyro-bet-value">20</span>
+          <button id="zyro-bet-plus" class="zyro-bet-btn">+</button>
+        </div>
+        <button id="zyro-maxbet" class="zyro-ctrl-btn">Max Bet</button>
+        <button id="zyro-autospin" class="zyro-ctrl-btn" style="display:none;">Auto Spin</button>
+        <button id="zyro-spin" class="zyro-spin-btn">SPIN</button>
+      </div>
+      <div class="zyro-info">
+        <span>Win: <span id="zyro-win">0</span></span>
+        <span id="zyro-freespin-info"></span>
+      </div>
+    </main>
+  </div>
+  
+  <script src="assets/sounds.js"></script>
+  <script src="assets/resultPopup.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/wallet.js"></script>
+  <script src="assets/zyrowin-slots.js"></script>
+</body>
+</html>

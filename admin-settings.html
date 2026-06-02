@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Settings - ZyroWin Admin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #1a0322, #0c0a20);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Cinzel', serif;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            background: linear-gradient(135deg, #ffdf70, #dbb445);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .setting-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(0, 0, 0, 0.4));
+            border: 1px solid #5e4d1a;
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .setting-card h3 {
+            margin: 0 0 15px 0;
+            color: #FFD700;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            border-bottom: 1px solid #5e4d1a;
+            padding-bottom: 10px;
+        }
+
+        .setting-item {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #aaa;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        input[type="number"],
+        input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #5e4d1a;
+            background: rgba(0, 0, 0, 0.6);
+            color: #FFD700;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        input[type="range"] {
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #FFD700;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .value-display {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-left: 10px;
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #ffdf70, #dbb445);
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+        }
+
+        .btn-reset {
+            background: rgba(200, 0, 0, 0.3);
+            border: 1px solid #ff6666;
+            color: #ff6666;
+        }
+
+        .btn-reset:hover {
+            background: rgba(200, 0, 0, 0.5);
+            box-shadow: 0 0 15px rgba(255, 100, 100, 0.5);
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.success {
+            background: rgba(0, 255, 100, 0.2);
+            border: 1px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .status-message.error {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid #ff6666;
+            color: #ff6666;
+        }
+
+        .info-box {
+            background: rgba(0, 150, 255, 0.1);
+            border: 1px solid #00a8ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: #00a8ff;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .divider {
+            height: 1px;
+            background: #5e4d1a;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <header>
+        <h1>⚙️ GAME SETTINGS</h1>
+        <p>Configure Color Patti Slots behavior and probabilities</p>
+    </header>
+
+    <div class="info-box">
+        💡 <strong>Pro Tip:</strong> Adjust win rates and multiplier ranges to control game difficulty and player engagement. Changes apply immediately to new spins.
+    </div>
+
+    <form id="settingsForm">
+        <!-- Win Rate Section -->
+        <div class="settings-grid">
+            <div class="setting-card">
+                <h3>🎰 WIN PROBABILITY</h3>
+                
+                <div class="setting-item">
+                    <label for="winRate">
+                        Win Rate (%)
+                        <span class="value-display" id="winRateDisplay">35%</span>
+                    </label>
+                    <input type="range" id="winRate" min="0" max="100" value="35" step="1">
+                    <small style="color: #888;">Probability of winning per spin</small>
+                </div>
+            </div>
+
+            <!-- Jackpot Section -->
+            <div class="setting-card">
+                <h3>🏆 JACKPOT SETTINGS</h3>
+                
+                <div class="setting-item toggle-switch">
+                    <label style="margin: 0;">Enable Jackpots</label>
+                    <label class="switch">
+                        <input type="checkbox" id="jackpotEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="jackpotChance">
+                        Jackpot Chance (%)
+                        <span class="value-display" id="jackpotChanceDisplay">1%</span>
+                    </label>
+                    <input type="range" id="jackpotChance" min="0" max="10" value="1" step="0.1">
+                    <small style="color: #888;">1 in every 100 wins (when enabled)</small>
+                </div>
+
+                <div class="setting-item">
+                    <label for="maxMultiplier">Max Jackpot Multiplier</label>
+                    <input type="number" id="maxMultiplier" min="100" max="10000" value="1000" step="100">
+                    <small style="color: #888;">Maximum payout multiplier (e.g., 1000x bet)</small>
+                </div>
+            </div>
+
+            <!-- Free Spins Section -->
+            <div class="setting-card">
+                <h3>🎁 FREE SPINS</h3>
+                
+                <div class="setting-item toggle-switch">
+                    <label style="margin: 0;">Enable Free Spins</label>
+                    <label class="switch">
+                        <input type="checkbox" id="freeSpinEnabled" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="freeSpinTrigger">Trigger Count</label>
+                    <input type="number" id="freeSpinTrigger" min="1" max="10" value="3">
+                    <small style="color: #888;">Number of ⭐ symbols to trigger free spins</small>
+                </div>
+
+                <div class="setting-item">
+                    <label for="freeSpinCount">Free Spins Awarded</label>
+                    <input type="number" id="freeSpinCount" min="1" max="100" value="10" step="5">
+                    <small style="color: #888;">Spins given when triggered (2x multiplier applies)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Win Multiplier Ranges -->
+        <div class="settings-grid">
+            <div class="setting-card">
+                <h3>📊 SMALL WIN (70%)</h3>
+                <small style="color: #888; display: block; margin-bottom: 15px;">30-70% of wins fall here</small>
+                
+                <div class="setting-item">
+                    <label for="smallWinMin">Min Multiplier</label>
+                    <input type="number" id="smallWinMin" min="1" max="10" value="1">
+                </div>
+
+                <div class="setting-item">
+                    <label for="smallWinMax">Max Multiplier</label>
+                    <input type="number" id="smallWinMax" min="1" max="50" value="5">
+                </div>
+            </div>
+
+            <div class="setting-card">
+                <h3>💰 MEDIUM WIN (25%)</h3>
+                <small style="color: #888; display: block; margin-bottom: 15px;">25-30% of wins fall here</small>
+                
+                <div class="setting-item">
+                    <label for="mediumWinMin">Min Multiplier</label>
+                    <input type="number" id="mediumWinMin" min="5" max="20" value="5">
+                </div>
+
+                <div class="setting-item">
+                    <label for="mediumWinMax">Max Multiplier</label>
+                    <input type="number" id="mediumWinMax" min="5" max="100" value="20">
+                </div>
+            </div>
+
+            <div class="setting-card">
+                <h3>🎉 BIG WIN (5%)</h3>
+                <small style="color: #888; display: block; margin-bottom: 15px;">5-10% of wins fall here</small>
+                
+                <div class="setting-item">
+                    <label for="bigWinMin">Min Multiplier</label>
+                    <input type="number" id="bigWinMin" min="20" max="100" value="20">
+                </div>
+
+                <div class="setting-item">
+                    <label for="bigWinMax">Max Multiplier</label>
+                    <input type="number" id="bigWinMax" min="100" max="5000" value="1000">
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn-save" onclick="saveSettings()">💾 Save Changes</button>
+            <button type="button" class="btn-reset" onclick="resetSettings()">🔄 Reset to Default</button>
+        </div>
+
+        <div class="status-message" id="statusMessage"></div>
+    </form>
+</div>
+
+<script>
+const DEFAULT_GAME_SETTINGS = {
+    winRate: 35,
+    jackpotEnabled: true,
+    jackpotChance: 1,
+    freeSpinEnabled: true,
+    freeSpinTrigger: 3,
+    freeSpinCount: 10,
+    maxMultiplier: 1000,
+    smallWinRange: [1, 5],
+    mediumWinRange: [5, 20],
+    bigWinRange: [20, 1000]
+};
+
+function loadSettings() {
+    const saved = localStorage.getItem('zyrowin_game_settings');
+    const settings = saved ? JSON.parse(saved) : DEFAULT_GAME_SETTINGS;
+
+    document.getElementById('winRate').value = settings.winRate;
+    document.getElementById('winRateDisplay').textContent = settings.winRate + '%';
+    
+    document.getElementById('jackpotEnabled').checked = settings.jackpotEnabled;
+    document.getElementById('jackpotChance').value = settings.jackpotChance;
+    document.getElementById('jackpotChanceDisplay').textContent = settings.jackpotChance + '%';
+    document.getElementById('maxMultiplier').value = settings.maxMultiplier;
+    
+    document.getElementById('freeSpinEnabled').checked = settings.freeSpinEnabled;
+    document.getElementById('freeSpinTrigger').value = settings.freeSpinTrigger;
+    document.getElementById('freeSpinCount').value = settings.freeSpinCount;
+    
+    document.getElementById('smallWinMin').value = settings.smallWinRange[0];
+    document.getElementById('smallWinMax').value = settings.smallWinRange[1];
+    document.getElementById('mediumWinMin').value = settings.mediumWinRange[0];
+    document.getElementById('mediumWinMax').value = settings.mediumWinRange[1];
+    document.getElementById('bigWinMin').value = settings.bigWinRange[0];
+    document.getElementById('bigWinMax').value = settings.bigWinRange[1];
+}
+
+function saveSettings() {
+    const settings = {
+        winRate: parseInt(document.getElementById('winRate').value),
+        jackpotEnabled: document.getElementById('jackpotEnabled').checked,
+        jackpotChance: parseFloat(document.getElementById('jackpotChance').value),
+        freeSpinEnabled: document.getElementById('freeSpinEnabled').checked,
+        freeSpinTrigger: parseInt(document.getElementById('freeSpinTrigger').value),
+        freeSpinCount: parseInt(document.getElementById('freeSpinCount').value),
+        maxMultiplier: parseInt(document.getElementById('maxMultiplier').value),
+        smallWinRange: [
+            parseInt(document.getElementById('smallWinMin').value),
+            parseInt(document.getElementById('smallWinMax').value)
+        ],
+        mediumWinRange: [
+            parseInt(document.getElementById('mediumWinMin').value),
+            parseInt(document.getElementById('mediumWinMax').value)
+        ],
+        bigWinRange: [
+            parseInt(document.getElementById('bigWinMin').value),
+            parseInt(document.getElementById('bigWinMax').value)
+        ]
+    };
+
+    try {
+        localStorage.setItem('zyrowin_game_settings', JSON.stringify(settings));
+        showStatus('✅ Settings saved successfully!', 'success');
+    } catch (e) {
+        showStatus('❌ Error saving settings', 'error');
+    }
+}
+
+function resetSettings() {
+    if (confirm('Reset all settings to default? This cannot be undone.')) {
+        localStorage.setItem('zyrowin_game_settings', JSON.stringify(DEFAULT_GAME_SETTINGS));
+        loadSettings();
+        showStatus('🔄 Settings reset to default', 'success');
+    }
+}
+
+function showStatus(message, type) {
+    const statusEl = document.getElementById('statusMessage');
+    statusEl.textContent = message;
+    statusEl.className = 'status-message show ' + type;
+    setTimeout(() => statusEl.classList.remove('show'), 3000);
+}
+
+// Update display values on range input
+document.getElementById('winRate').addEventListener('input', (e) => {
+    document.getElementById('winRateDisplay').textContent = e.target.value + '%';
+});
+
+document.getElementById('jackpotChance').addEventListener('input', (e) => {
+    document.getElementById('jackpotChanceDisplay').textContent = e.target.value + '%';
+});
+
+loadSettings();
+</script>
+
+</body>
+</html>

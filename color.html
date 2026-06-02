@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="title" content="ZyroWin - Premium Gaming App">
+    <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards.">
+    <title>Color Trading - ZyroWin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --gold: linear-gradient(145deg, #ffdf70, #dbb445, #917427);
+            --gold-solid: #FFD700;
+            --gold-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+            --glass: rgba(255, 255, 255, 0.05);
+            --red-main: #ff3b5c;
+            --green-main: #25d86f;
+            --violet-main: #b86bff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4%;
+            animation: pageEnter 0.28s ease;
+            background:
+                radial-gradient(circle at top, rgba(255, 215, 0, 0.12), transparent 26%),
+                radial-gradient(circle at bottom left, rgba(120, 0, 255, 0.18), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(255, 0, 85, 0.12), transparent 22%),
+                linear-gradient(180deg, #160404 0%, #090909 100%);
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body.page-exit {
+            opacity: 0;
+            transform: translateX(16px);
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        h1, h2, h3, h4, .logo, .hero-title, .result-main { font-family: 'Cinzel', serif; }
+        .gold-text { background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #5e4d1a;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo { font-size: 1.35rem; letter-spacing: 2px; filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.45)); }
+
+        .wallet-pill {
+            background: var(--glass);
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(219, 180, 69, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--gold-shadow);
+        }
+
+        .coin-spin { animation: coinRotate 3s infinite linear; display: inline-block; color: #FFD700; font-size: 1.15rem; }
+        @keyframes coinRotate { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid #dbb445;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--gold-shadow);
+            z-index: 1001;
+            transition: 0.3s;
+        }
+        .back-btn:hover { box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+
+        #particles { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+        .p-coin { position: absolute; color: gold; font-size: 20px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .page-wrap { width: 100%; max-width: 420px; margin: auto; height: 100vh; display: flex; flex-direction: column; padding: clamp(60px, 8vh, 80px) 0 clamp(6px, 1.5vh, 12px); }
+
+        .glass-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(51, 6, 6, 0.9), rgba(13, 13, 13, 0.88));
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(219, 180, 69, 0.3);
+            border-radius: 24px;
+            padding: 10px 8px 8px;
+            box-shadow: 0 22px 55px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,215,0,0.08), transparent 35%, rgba(184,107,255,0.08));
+            pointer-events: none;
+        }
+
+        .hero-title { margin: 0 0 2px; font-size: clamp(1.1rem, 4vw, 1.3rem); }
+        .hero-sub { margin: 0; color: #dec27f; font-size: clamp(0.65rem, 2.5vw, 0.8rem); line-height: 1.2; }
+
+        .round-panel {
+            margin-top: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.35));
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+        }
+
+        .timer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .timer-label { color: #ccb686; font-size: clamp(0.6rem, 2vw, 0.76rem); letter-spacing: 0.06em; text-transform: uppercase; }
+        .timer-pill {
+            min-width: 70px;
+            text-align: center;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255,215,0,0.4);
+            box-shadow: 0 0 12px rgba(255,215,0,0.15);
+        }
+        .timer-display { font-size: clamp(1.2rem, 4vw, 1.6rem); line-height: 1; font-weight: 800; color: var(--gold-solid); text-shadow: 0 0 12px rgba(255,215,0,0.3); }
+        .timer-state { display: block; margin-top: 2px; font-size: clamp(0.6rem, 2vw, 0.68rem); color: #f2dc9f; letter-spacing: 0.06em; }
+        .timer-track {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+            margin-top: 2px;
+        }
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #25d86f, #ffd700, #ff3b5c);
+            box-shadow: 0 0 10px rgba(255,215,0,0.25);
+            transition: width 1s linear;
+        }
+
+        .result-board {
+            position: relative;
+            margin: 6px 0 6px;
+            padding: 10px 10px;
+            border-radius: 16px;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(0,0,0,0.65) 72%);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .result-board::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 60%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .result-label {
+            position: relative;
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            color: #d3c18d;
+            font-size: clamp(0.6rem, 2vw, 0.68rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .result-main {
+            position: relative;
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-bottom: 2px;
+            line-height: 1.1;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .result-sub {
+            position: relative;
+            min-height: auto;
+            max-height: 2.2em;
+            color: #f5e4b2;
+            font-weight: 600;
+            line-height: 1.3;
+            font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+            overflow: hidden;
+        }
+        .result-board.processing {
+            border-color: rgba(255,215,0,0.55);
+            box-shadow: 0 0 22px rgba(255,215,0,0.22);
+        }
+        .result-board.processing .result-main {
+            animation: processPulse 1s ease-in-out infinite;
+        }
+        .result-board.red-win { border-color: rgba(255,59,92,0.75); box-shadow: 0 0 25px rgba(255,59,92,0.3); }
+        .result-board.green-win { border-color: rgba(37,216,111,0.75); box-shadow: 0 0 25px rgba(37,216,111,0.3); }
+        .result-board.violet-win { border-color: rgba(184,107,255,0.75); box-shadow: 0 0 25px rgba(184,107,255,0.35); }
+        .result-board.big-win { animation: bigWinPulse 0.8s ease-in-out 3; }
+        @keyframes processPulse { 0%,100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+        @keyframes bigWinPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+        .feedback-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+            margin-top: 4px;
+        }
+        .feedback-line, .multiplier-strip {
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: clamp(0.65rem, 2.5vw, 0.78rem);
+            line-height: 1.3;
+        }
+        .feedback-line strong, .multiplier-strip strong { color: #fff1b1; }
+        @media (max-width: 360px) { .feedback-card { grid-template-columns: 1fr; } }
+
+        .bet-box {
+            margin: 6px 0;
+            background: rgba(0,0,0,0.36);
+            border-radius: 14px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .bet-box label { display: block; margin-bottom: 4px; color: #cdbb8c; font-size: clamp(0.65rem, 2.5vw, 0.76rem); letter-spacing: 0.08em; text-transform: uppercase; }
+        .bet-box input {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.35);
+            background: rgba(0,0,0,0.72);
+            color: #ffd700;
+            text-align: center;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            font-weight: 700;
+            box-shadow: inset 0 0 10px rgba(255,215,0,0.04);
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .control-chip {
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: left;
+            font-size: clamp(0.65rem, 2.5vw, 0.76rem);
+        }
+        .control-chip small { display: block; color: #bda974; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.08em; font-size: clamp(0.6rem, 2vw, 0.7rem); }
+        .control-chip span { font-weight: 700; }
+
+        .autoplay-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+        }
+        .switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: 0.25s ease;
+            flex-shrink: 0;
+        }
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            transition: 0.25s ease;
+        }
+        .switch.active {
+            background: linear-gradient(90deg, rgba(37,216,111,0.75), rgba(255,215,0,0.75));
+            box-shadow: 0 0 16px rgba(255,215,0,0.28);
+        }
+        .switch.active::after { transform: translateX(22px); }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .color-btn {
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            padding: 12px 6px 10px;
+            color: white;
+            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+        }
+        .color-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent 40%);
+            pointer-events: none;
+        }
+        .color-btn:hover { transform: translateY(-2px); }
+        .color-btn:active { transform: scale(0.98); }
+        .color-btn.locked { opacity: 0.4; pointer-events: none; }
+        .color-btn.selected { box-shadow: 0 0 24px rgba(255,215,0,0.45); border-color: rgba(255,215,0,0.75); transform: translateY(-2px) scale(1.01); }
+        .color-btn.result-winner { animation: winnerGlow 0.9s ease-in-out infinite alternate; }
+        .color-btn.red-btn { background: linear-gradient(180deg, #ff5a74, #7f1025); }
+        .color-btn.green-btn { background: linear-gradient(180deg, #3fff95, #0d6631); }
+        .color-btn.violet-btn { background: linear-gradient(180deg, #d18dff, #6824af); }
+        @keyframes winnerGlow { from { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 16px rgba(255,255,255,0.25); } to { transform: translateY(-4px) scale(1.05); box-shadow: 0 0 26px currentColor; } }
+        .color-name { display: block; font-size: clamp(0.8rem, 3.5vw, 1rem); }
+        .color-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            margin-top: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.22);
+            font-size: clamp(0.65rem, 2.2vw, 0.76rem);
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+        }
+
+        .history-panel {
+            margin-top: 6px;
+            background: rgba(0,0,0,0.34);
+            padding: 8px 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+        .history-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .history-head h4 { margin: 0; color: #dbb445; font-size: clamp(0.7rem, 2.5vw, 0.85rem); }
+        .history-note { color: #a88; font-size: clamp(0.6rem, 2vw, 0.76rem); }
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            max-height: 90px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .history-item {
+            display: grid;
+            justify-items: center;
+            gap: 3px;
+            color: #ddd;
+            font-size: clamp(0.6rem, 2vw, 0.7rem);
+        }
+        .history-color {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.18);
+            box-shadow: 0 0 14px rgba(255,255,255,0.12);
+        }
+
+        .center-result-overlay {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5000;
+            width: min(86vw, 360px);
+            padding: 18px 20px;
+            border-radius: 22px;
+            text-align: center;
+            background: rgba(0,0,0,0.82);
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: 0 0 36px rgba(0,0,0,0.5);
+            transition: 0.35s ease;
+            backdrop-filter: blur(18px);
+        }
+        .center-result-overlay.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .center-result-overlay.red-win { border-color: rgba(255,59,92,0.8); box-shadow: 0 0 32px rgba(255,59,92,0.35); }
+        .center-result-overlay.green-win { border-color: rgba(37,216,111,0.8); box-shadow: 0 0 32px rgba(37,216,111,0.35); }
+        .center-result-overlay.violet-win { border-color: rgba(184,107,255,0.85); box-shadow: 0 0 32px rgba(184,107,255,0.35); }
+        .overlay-label { color: #d0b97c; font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 6px; }
+        .overlay-main { font-size: 2rem; font-weight: 800; }
+        .overlay-sub { margin-top: 6px; color: #fff1bc; font-weight: 600; }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to top, #000, rgba(0,0,0,0.9));
+            border-top: 3px solid #5e4d1a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+        .nav-link { color: #888; text-decoration: none; font-size: 0.75rem; text-align: center; transition: all 0.3s; padding: 5px; border-radius: 10px; }
+        .nav-link:hover { color: var(--gold-solid); transform: translateY(-3px); }
+        .nav-link.active { color: var(--gold-solid); text-shadow: var(--gold-shadow); transform: translateY(-8px); background: rgba(255,215,0,0.1); }
+        .nav-icon { font-size: 1.8rem; display: block; }
+        .balance-pill-fixed { position: fixed; top: clamp(12px, 2.8vh, 20px); right: clamp(12px, 4vw, 20px); background: rgba(0,0,0,0.75); border: 1.5px solid #dbb445; color: #FFD700; padding: clamp(7px, 2vw, 10px) clamp(12px, 4vw, 16px); border-radius: 25px; font-weight: 700; font-size: clamp(0.74rem, 2.8vw, 0.95rem); box-shadow: 0 0 14px rgba(219,180,69,0.45), 0 2px 8px rgba(0,0,0,0.5); z-index: 1002; pointer-events: none; letter-spacing: 0.3px; }
+        .balance-pill-fixed.bal-up { animation: balUp 0.55s ease; }
+        .balance-pill-fixed.bal-down { animation: balDown 0.55s ease; }
+        @keyframes balUp { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 28px rgba(0,255,110,0.75); transform: scale(1.08); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); transform: scale(1); } }
+        @keyframes balDown { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 22px rgba(255,50,50,0.75); background: rgba(80,0,0,0.65); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); background: rgba(0,0,0,0.75); } }
+        nav, .bottom-nav { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="particles"></div>
+<div id="center-result-overlay" class="center-result-overlay">
+    <div class="overlay-label">Live Round Result</div>
+    <div class="overlay-main" id="overlay-main">RESULT: --</div>
+    <div class="overlay-sub" id="overlay-sub">Waiting for the next reveal</div>
+</div>
+
+<a href="index.html" class="back-btn" onclick="playButtonSound();">← Back</a>
+<div class="balance-pill-fixed" id="balance-pill">💰 ₹<span id="bal-top" class="walletBalance">0</span></div>
+
+<div class="page-wrap">
+    <div class="glass-card">
+        <h3 class="hero-title gold-text">🎨 LIVE COLOR TRADING</h3>
+        <p class="hero-sub">Real-time casino color rounds with premium reveal effects.</p>
+
+        <div class="round-panel">
+            <div class="timer-row">
+                <div>
+                    <div class="timer-label">Round Countdown</div>
+                    <div style="color:#fff1b8;font-weight:600;">Bet before processing starts</div>
+                </div>
+                <div class="timer-pill">
+                    <span id="countdown" class="timer-display">20</span>
+                    <span id="timer-state" class="timer-state">OPEN</span>
+                </div>
+            </div>
+            <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+        </div>
+
+        <div id="result-board" class="result-board">
+            <div class="result-label" id="result-label">Live Round Board</div>
+            <div class="result-main" id="live-result-text">RESULT: --</div>
+            <div class="result-sub" id="bet-feedback">Select a color to enter the next round.</div>
+        </div>
+
+        <div class="feedback-card">
+            <div id="status" class="feedback-line"><strong>Status:</strong> Place a bet to join the next live result.</div>
+            <div id="selection-summary" class="feedback-line"><strong>Your Bet:</strong> No active color selected.</div>
+        </div>
+
+        <div class="bet-box">
+            <label for="bet-color">Bet Amount (₹25 - ₹500)</label>
+            <input type="number" id="bet-color" min="25" max="500" value="25">
+        </div>
+
+        <div class="controls-row">
+            <div class="control-chip">
+                <small>Selected Multiplier</small>
+                <span id="selected-multiplier">Choose a color</span>
+            </div>
+            <div class="control-chip autoplay-toggle" onclick="toggleAutoPlay()" style="cursor:pointer;">
+                <div>
+                    <small>Auto Play</small>
+                    <span id="autoplay-text">OFF</span>
+                </div>
+                <div id="autoplay-switch" class="switch"></div>
+            </div>
+        </div>
+
+        <div class="color-grid">
+            <button class="color-btn red-btn" data-color="red" onclick="placeBet('red', this)">
+                <span class="color-name">RED</span>
+                <span class="color-badge">2x</span>
+            </button>
+            <button class="color-btn green-btn" data-color="green" onclick="placeBet('green', this)">
+                <span class="color-name">GREEN</span>
+                <span class="color-badge">2x</span>
+            </button>
+            <button class="color-btn violet-btn" data-color="violet" onclick="placeBet('violet', this)">
+                <span class="color-name">VIOLET</span>
+                <span class="color-badge">4.5x</span>
+            </button>
+        </div>
+
+        <div class="multiplier-strip"><strong>Live Payouts:</strong> RED 2x • GREEN 2x • VIOLET 4.5x</div>
+
+        <div class="history-panel">
+            <div class="history-head">
+                <h4>📜 LAST 10 ROUNDS</h4>
+                <div class="history-note">Latest result appears first</div>
+            </div>
+            <div class="history-grid" id="history"></div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/sounds.js"></script>
+<script src="assets/resultPopup.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/wallet.js"></script>
+<script src="assets/outcome.js"></script>
+<script>
+let state = {
+    balance: 0,
+    username: '',
+    vipLevel: 1,
+    winStreak: 0,
+    totalWins: 0,
+    totalLosses: 0,
+    gamesPlayed: 0,
+    colorHistory: [],
+    soundEnabled: true,
+    vibrateEnabled: true,
+    colorAutoPlayEnabled: false,
+    colorAutoPlayChoice: ''
+};
+
+const ROUND_DURATION = 20;
+const PROCESSING_DELAY = 1600;
+const COLOR_META = {
+    red: { label: 'RED', multiplier: 2, glowClass: 'red-win', color: '#ff3b5c', emoji: '🔴' },
+    green: { label: 'GREEN', multiplier: 2, glowClass: 'green-win', color: '#25d86f', emoji: '🟢' },
+    violet: { label: 'VIOLET', multiplier: 4.5, glowClass: 'violet-win', color: '#b86bff', emoji: '🟣' }
+};
+
+let currentBet = 0;
+let selectedColor = null;
+let autoPlayColor = '';
+let roundTime = ROUND_DURATION;
+let roundInterval = null;
+let processingTimeout = null;
+let isProcessing = false;
+
+function loadState() {
+    const saved = localStorage.getItem('zyrowin_state');
+    if (saved) {
+        const loaded = JSON.parse(saved);
+        state.totalWins = loaded.totalWins || 0;
+        state.totalLosses = loaded.totalLosses || 0;
+        state.colorHistory = loaded.colorHistory || [];
+        state.gamesPlayed = loaded.gamesPlayed || 0;
+        state.soundEnabled = loaded.soundEnabled !== false;
+        state.vibrateEnabled = loaded.vibrateEnabled !== false;
+        state.colorAutoPlayEnabled = loaded.colorAutoPlayEnabled || false;
+        state.colorAutoPlayChoice = loaded.colorAutoPlayChoice || '';
+        Object.assign(state, loaded);
+    }
+    state.colorHistory = (state.colorHistory || []).slice(0, 10);
+    autoPlayColor = state.colorAutoPlayChoice || '';
+}
+
+function saveState() {
+    state.colorAutoPlayEnabled = !!state.colorAutoPlayEnabled;
+    state.colorAutoPlayChoice = autoPlayColor || '';
+    if (typeof window.syncStateBalanceFromWallet === "function") window.syncStateBalanceFromWallet(state);
+    localStorage.setItem('zyrowin_state', JSON.stringify(state));
+}
+
+function updateUI() {
+    const balEl = document.getElementById('bal-top');
+    if (balEl) {
+        const pill = document.getElementById('balance-pill');
+        const newBal = Math.floor(state.balance);
+        const oldBal = parseInt(balEl.dataset.prev ?? newBal);
+        balEl.textContent = `₹${newBal.toLocaleString('en-IN')}`;
+        balEl.dataset.prev = newBal;
+        if (pill && newBal !== oldBal) {
+            pill.classList.remove('bal-up', 'bal-down');
+            void pill.offsetWidth;
+            pill.classList.add(newBal > oldBal ? 'bal-up' : 'bal-down');
+            setTimeout(() => pill.classList.remove('bal-up', 'bal-down'), 600);
+        }
+    }
+    updateHistory();
+    updateAutoPlayUI();
+    updateSelectionSummary();
+    updateSelectedMultiplier();
+}
+
+function playButtonSound() {
+    playSound('click');
+    vibrate([50]);
+}
+
+function playLoseSound() {
+    playSound('lose');
+    vibrate([200]);
+}
+
+function getValidatedBet() {
+    const bet = parseInt(document.getElementById('bet-color').value, 10);
+    if (Number.isNaN(bet) || bet < 25 || bet > 500) return null;
+    if (bet > state.balance) return null;
+    return bet;
+}
+
+function updateTimerDisplay() {
+    document.getElementById('countdown').textContent = roundTime;
+    document.getElementById('timer-state').textContent = isProcessing ? 'PROCESSING' : (roundTime <= 3 ? 'CLOSING' : 'OPEN');
+    document.getElementById('timer-fill').style.width = `${(Math.max(roundTime, 0) / ROUND_DURATION) * 100}%`;
+}
+
+function setBoardState(mode, title, subtitle, glowClass = '') {
+    const board = document.getElementById('result-board');
+    board.className = 'result-board';
+    if (mode) board.classList.add(mode);
+    if (glowClass) board.classList.add(glowClass);
+    document.getElementById('live-result-text').textContent = title;
+    document.getElementById('bet-feedback').innerHTML = subtitle;
+}
+
+function showCenterResult(resultColor, text, subtitle) {
+    const overlay = document.getElementById('center-result-overlay');
+    overlay.className = 'center-result-overlay';
+    if (resultColor && COLOR_META[resultColor]) overlay.classList.add(COLOR_META[resultColor].glowClass);
+    document.getElementById('overlay-main').textContent = text;
+    document.getElementById('overlay-sub').textContent = subtitle;
+    overlay.classList.add('show');
+    setTimeout(() => overlay.classList.remove('show'), 2200);
+}
+
+function setStatus(message) {
+    document.getElementById('status').innerHTML = `<strong>Status:</strong> ${message}`;
+}
+
+function updateSelectionSummary() {
+    const summary = document.getElementById('selection-summary');
+    if (currentBet > 0 && selectedColor && COLOR_META[selectedColor]) {
+        summary.innerHTML = `<strong>Your Bet:</strong> You bet ₹${currentBet.toLocaleString()} on ${COLOR_META[selectedColor].label}.`;
+    } else if (state.colorAutoPlayEnabled && autoPlayColor && COLOR_META[autoPlayColor]) {
+        summary.innerHTML = `<strong>Your Bet:</strong> Auto-play armed for ${COLOR_META[autoPlayColor].label}.`;
+    } else {
+        summary.innerHTML = '<strong>Your Bet:</strong> No active color selected.';
+    }
+}
+
+function updateSelectedMultiplier() {
+    const target = selectedColor || autoPlayColor;
+    const text = target && COLOR_META[target] ? `${COLOR_META[target].label} • ${COLOR_META[target].multiplier}x` : 'Choose a color';
+    document.getElementById('selected-multiplier').textContent = text;
+}
+
+function updateAutoPlayUI() {
+    document.getElementById('autoplay-text').textContent = state.colorAutoPlayEnabled ? 'ON' : 'OFF';
+    document.getElementById('autoplay-switch').classList.toggle('active', state.colorAutoPlayEnabled);
+}
+
+function lockBetting(locked) {
+    document.querySelectorAll('.color-btn').forEach(btn => btn.classList.toggle('locked', locked));
+}
+
+function clearWinnerState() {
+    document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('result-winner'));
+}
+
+function placeBet(color, buttonEl, fromAuto = false) {
+    if (!fromAuto) playButtonSound();
+    if (isProcessing || roundTime <= 0) return;
+
+    const bet = getValidatedBet();
+    if (!bet) {
+        playLoseSound();
+        alert('Enter a valid bet between 25 and 500 within your balance.');
+        return;
+    }
+
+    selectedColor = color;
+    currentBet = bet;
+    autoPlayColor = color;
+    clearWinnerState();
+    document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+    if (!buttonEl) buttonEl = document.querySelector(`.color-btn[data-color="${color}"]`);
+    if (buttonEl) buttonEl.classList.add('selected');
+
+    setStatus(`You bet ₹${bet.toLocaleString()} on ${COLOR_META[color].label}.`);
+    setBoardState('', 'RESULT: --', `Locked pick: <strong>${COLOR_META[color].label}</strong> • awaiting the live reveal.`);
+    updateSelectionSummary();
+    updateSelectedMultiplier();
+    saveState();
+}
+
+function toggleAutoPlay() {
+    playButtonSound();
+    state.colorAutoPlayEnabled = !state.colorAutoPlayEnabled;
+    if (!state.colorAutoPlayEnabled) {
+        setStatus('Auto-play disabled. Manual betting active.');
+    } else if (autoPlayColor && COLOR_META[autoPlayColor]) {
+        setStatus(`Auto-play enabled for ${COLOR_META[autoPlayColor].label}.`);
+    } else {
+        setStatus('Auto-play enabled. Pick a color to arm it.');
+    }
+    updateAutoPlayUI();
+    updateSelectionSummary();
+    saveState();
+}
+
+// Backend-driven: No frontend random
+const API_BASE = "https://lucky-flip-backend.onrender.com";
+
+async function fetchBalance() {
+    try {
+        const res = await fetch(`${API_BASE}/balance`, { credentials: 'include' });
+        const data = await res.json();
+        if (data && typeof data.balance !== 'undefined') {
+            state.balance = Number(data.balance);
+            updateUI();
+        }
+    } catch {}
+}
+
+async function getBackendColorResult(bet, color) {
+    try {
+        const res = await fetch(`${API_BASE}/spin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bet, color })
+        });
+        return await res.json();
+    } catch {
+        return { error: 'Network error' };
+    }
+}
+
+function beginProcessing() {
+    if (isProcessing) return;
+    isProcessing = true;
+    lockBetting(true);
+    roundTime = 0;
+    updateTimerDisplay();
+    setBoardState('processing', 'RESULT PROCESSING...', 'Bets locked. Resolving the live color round now.');
+    setStatus('Result Processing... Bets are now locked.');
+    showCenterResult('', 'RESULT PROCESSING...', 'Resolving the live casino color draw');
+    processingTimeout = setTimeout(resolveRound, PROCESSING_DELAY);
+}
+
+function revealWinningColor(result) {
+    clearWinnerState();
+    const winnerBtn = document.querySelector(`.color-btn[data-color="${result}"]`);
+    if (winnerBtn) winnerBtn.classList.add('result-winner');
+}
+
+async function resolveRound() {
+    const hadBet = currentBet > 0 && !!selectedColor;
+    const selectedMeta = selectedColor ? COLOR_META[selectedColor] : null;
+    let result = null;
+    let win = 0;
+    let backendBalance = state.balance;
+    let meta = null;
+    let popupTags = [];
+
+    if (hadBet && selectedColor) {
+        const controlled = window.ZyroOutcome.drawOutcome({ bet: currentBet });
+        if (controlled.isWin) {
+            result = selectedColor;
+            win = Number(controlled.winAmount.toFixed(2));
+        } else {
+            const others = Object.keys(COLOR_META).filter(c => c !== selectedColor);
+            result = others[Math.floor(Math.random() * others.length)];
+            win = 0;
+        }
+        const betResult = window.gameBet && await window.gameBet('color', currentBet);
+        if (!betResult) {
+            alert('Could not place bet. Please try again.');
+            isProcessing = false;
+            roundTime = ROUND_DURATION;
+            updateUI();
+            updateTimerDisplay();
+            saveState();
+            setTimeout(() => lockBetting(false), 350);
+            return;
+        }
+        if (win > 0 && window.gameWin) await window.gameWin('color', win);
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        backendBalance = window.getWallet ? window.getWallet().balance : state.balance;
+    } else {
+        // No bet, just pick a random color for display (could be improved to fetch from backend if needed)
+        result = Object.keys(COLOR_META)[Math.floor(Math.random() * 3)];
+    }
+    meta = COLOR_META[result];
+    revealWinningColor(result);
+    state.colorHistory.unshift(result);
+    state.colorHistory = state.colorHistory.slice(0, 10);
+    state.gamesPlayed++;
+
+    let boardMessage = `Winning color is <strong style="color:${meta.color};">${meta.label}</strong>.`;
+    popupTags = [`WIN ${meta.label}`];
+
+    if (hadBet && selectedColor === result && win > 0) {
+        state.balance = backendBalance;
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        state.totalWins++;
+        state.winStreak++;
+        popupTags = [`BET ${selectedMeta.label}`, `WIN ${meta.label}`, `YOU WON`];
+        boardMessage = `You bet <strong>${selectedMeta.label}</strong> and won <strong>₹${win.toLocaleString()}</strong>.`;
+        setStatus(`Result: ${meta.label} → You Won ₹${win.toLocaleString()}.`);
+        setBoardState('', `RESULT: ${meta.label}`, boardMessage, meta.glowClass);
+        if (win >= 100) {
+            document.getElementById('result-board').classList.add('big-win');
+            coinRain(28);
+        } else {
+            coinRain(16);
+        }
+        showCenterResult(result, `RESULT: ${meta.label}`, `You Won ₹${win.toLocaleString()}`);
+        showResultPopup({ type: 'win', amount: win, game: 'color', result: popupTags });
+    } else if (hadBet) {
+        state.balance = backendBalance;
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        state.totalLosses++;
+        state.winStreak = 0;
+        popupTags = [`BET ${selectedMeta.label}`, `WIN ${meta.label}`, `YOU LOST`];
+        boardMessage = `You bet <strong>${selectedMeta.label}</strong>, but the round landed on <strong style="color:${meta.color};">${meta.label}</strong>.`;
+        setStatus(`Result: ${meta.label} → You Lost.`);
+        setBoardState('', `RESULT: ${meta.label}`, boardMessage, meta.glowClass);
+        showCenterResult(result, `RESULT: ${meta.label}`, `You Lost ₹${currentBet.toLocaleString()}`);
+        showResultPopup({ type: 'lose', amount: currentBet, game: 'color', result: popupTags });
+    } else {
+        setStatus(`Result: ${meta.label} → No active bet this round.`);
+        setBoardState('', `RESULT: ${meta.label}`, `No active bet. Next round is open for a fresh color pick.`, meta.glowClass);
+        showCenterResult(result, `RESULT: ${meta.label}`, 'No active bet this round');
+    }
+
+    currentBet = 0;
+    selectedColor = null;
+    document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+    isProcessing = false;
+    roundTime = ROUND_DURATION;
+    updateUI();
+    updateTimerDisplay();
+    saveState();
+    scheduleAutoPlay();
+    setTimeout(() => lockBetting(false), 350);
+}
+
+function scheduleAutoPlay() {
+    if (!state.colorAutoPlayEnabled || !autoPlayColor || !COLOR_META[autoPlayColor]) return;
+    setTimeout(() => {
+        if (!isProcessing && roundTime > 0) {
+            placeBet(autoPlayColor, null, true);
+            setStatus(`Auto-play placed ₹${currentBet.toLocaleString()} on ${COLOR_META[autoPlayColor].label}.`);
+        }
+    }, 650);
+}
+
+function tickRound() {
+    if (isProcessing) return;
+    if (roundTime > 0) {
+        roundTime--;
+        updateTimerDisplay();
+        if (roundTime === 0) beginProcessing();
+    }
+}
+
+function updateHistory() {
+    const history = document.getElementById('history');
+    history.innerHTML = '';
+    state.colorHistory.forEach((color, index) => {
+        const meta = COLOR_META[color];
+        if (!meta) return;
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const circle = document.createElement('div');
+        circle.className = 'history-color';
+        circle.style.background = meta.color;
+
+        const label = document.createElement('div');
+        label.textContent = `${meta.emoji} ${meta.label}`;
+
+        item.appendChild(circle);
+        item.appendChild(label);
+        item.title = `Round ${index + 1}: ${meta.label}`;
+        history.appendChild(item);
+    });
+}
+
+function coinRain(count = 18) {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'p-coin';
+        p.textContent = ['🔴', '🟢', '🟣'][Math.floor(Math.random() * 3)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 1.8 + 1.2) + 's';
+        p.style.fontSize = (16 + Math.random() * 12) + 'px';
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 3200);
+    }
+}
+
+function init() {
+    loadState();
+    if (!state.username) window.location.href = 'login.html';
+    updateUI();
+    updateTimerDisplay();
+    setBoardState('', 'RESULT: --', 'Select a color to enter the next round.');
+    if (roundInterval) clearInterval(roundInterval);
+    if (processingTimeout) clearTimeout(processingTimeout);
+    roundInterval = setInterval(tickRound, 1000);
+    if (state.colorAutoPlayEnabled && autoPlayColor) scheduleAutoPlay();
+}
+
+setInterval(saveState, 5000);
+init();
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lion symbol">
+  <defs>
+    <radialGradient id="mane" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#ffdf8a"/>
+      <stop offset="1" stop-color="#9f5417"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1a0f08" stroke="#f6b35b" stroke-width="4"/>
+  <circle cx="64" cy="64" r="36" fill="url(#mane)"/>
+  <circle cx="64" cy="66" r="22" fill="#f1be6d"/>
+  <ellipse cx="55" cy="62" rx="4.8" ry="5.8" fill="#2a1a0b"/>
+  <ellipse cx="73" cy="62" rx="4.8" ry="5.8" fill="#2a1a0b"/>
+  <path d="M56 80c5 4 11 4 16 0" stroke="#2a1a0b" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M64 67l5 7h-10z" fill="#6d3d12"/>
+</svg>

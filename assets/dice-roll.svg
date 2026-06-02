@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.75"/></filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <linearGradient id="dTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f8"/><stop offset="0.6" stop-color="#d8dae8"/><stop offset="1" stop-color="#a8accc"/></linearGradient>
+    <linearGradient id="dSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c0c4e0"/><stop offset="1" stop-color="#7880a0"/></linearGradient>
+    <linearGradient id="dFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dde0f8"/><stop offset="1" stop-color="#9098c8"/></linearGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="60%"><stop offset="0" stop-color="rgba(255,255,255,0.45)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="70" cy="116" rx="50" ry="8" fill="rgba(0,0,0,0.5)" filter="url(#sh)"/>
+  <!-- Dice 2 (back right, tilted) -->
+  <!-- Front face -->
+  <polygon points="54,46 100,46 100,92 54,92" fill="url(#dFront)" stroke="#8088b8" stroke-width="1.5"/>
+  <!-- Top face (3D top edge) -->
+  <polygon points="36,30 82,30 100,46 54,46" fill="url(#dTop)" stroke="#a8b0d0" stroke-width="1.5"/>
+  <!-- Right face -->
+  <polygon points="100,46 118,30 118,76 100,92" fill="url(#dSide)" stroke="#909acp" stroke-width="1.5"/>
+  <!-- Dots on front face of back die -->
+  <circle cx="68" cy="60" r="4.5" fill="#1c2040"/>
+  <circle cx="86" cy="60" r="4.5" fill="#1c2040"/>
+  <circle cx="68" cy="78" r="4.5" fill="#1c2040"/>
+  <circle cx="86" cy="78" r="4.5" fill="#1c2040"/>
+  <!-- Gold border trim on back die -->
+  <polygon points="54,46 100,46 100,92 54,92" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.5"/>
+  <!-- Dice 1 (front left) -->
+  <polygon points="10,50 56,50 56,96 10,96" fill="url(#dFront)" stroke="#8088b8" stroke-width="2" filter="url(#sh)"/>
+  <polygon points="10,50 28,34 74,34 56,50" fill="url(#dTop)" stroke="#a0aac8" stroke-width="2"/>
+  <polygon points="56,50 74,34 74,80 56,96" fill="url(#dSide)" stroke="#808acc" stroke-width="2"/>
+  <!-- Dots front face die 1 (showing 5) -->
+  <circle cx="24" cy="64" r="5.5" fill="#0a0e2c" filter="url(#glow)"/>
+  <circle cx="42" cy="64" r="5.5" fill="#0a0e2c" filter="url(#glow)"/>
+  <circle cx="33" cy="73" r="5.5" fill="#0a0e2c" filter="url(#glow)"/>
+  <circle cx="24" cy="82" r="5.5" fill="#0a0e2c" filter="url(#glow)"/>
+  <circle cx="42" cy="82" r="5.5" fill="#0a0e2c" filter="url(#glow)"/>
+  <!-- Gold rim on die 1 -->
+  <polygon points="10,50 56,50 56,96 10,96" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <polygon points="10,50 28,34 74,34 56,50" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <!-- Gloss over die 1 top -->
+  <polygon points="10,50 28,34 74,34 56,50" fill="url(#gloss)"/>
+  <polygon points="10,50 56,50 56,96 10,96" fill="url(#gloss)"/>
+</svg>

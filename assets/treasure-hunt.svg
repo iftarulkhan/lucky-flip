@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.75"/></filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b500a"/><stop offset="1" stop-color="#4a2000"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2800"/><stop offset="1" stop-color="#2a1000"/></linearGradient>
+    <radialGradient id="interior" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe570"/><stop offset="0.5" stop-color="#ffa820"/><stop offset="1" stop-color="#7a4000"/></radialGradient>
+    <radialGradient id="gem_r" cx="35%" cy="25%" r="65%"><stop offset="0" stop-color="#ffb0b0"/><stop offset="0.5" stop-color="#ee1133"/><stop offset="1" stop-color="#6a0015"/></radialGradient>
+    <radialGradient id="gem_g" cx="35%" cy="25%" r="65%"><stop offset="0" stop-color="#b0ffcc"/><stop offset="0.5" stop-color="#00cc55"/><stop offset="1" stop-color="#004820"/></radialGradient>
+    <radialGradient id="gem_b" cx="35%" cy="25%" r="65%"><stop offset="0" stop-color="#aad0ff"/><stop offset="0.5" stop-color="#2266ee"/><stop offset="1" stop-color="#001870"/></radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="62%"><stop offset="0" stop-color="rgba(255,255,255,0.28)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <!-- Shadow -->
+  <ellipse cx="64" cy="118" rx="46" ry="7" fill="rgba(0,0,0,0.5)" filter="url(#sh)"/>
+  <!-- Box body -->
+  <rect x="16" y="66" width="96" height="50" rx="10" fill="url(#box)" stroke="url(#gold)" stroke-width="3" filter="url(#sh)"/>
+  <!-- Horizontal banding on box -->
+  <line x1="16" y1="82" x2="112" y2="82" stroke="url(#gold)" stroke-width="2.5" opacity="0.6"/>
+  <line x1="16" y1="98" x2="112" y2="98" stroke="url(#gold)" stroke-width="2.5" opacity="0.6"/>
+  <!-- Vertical corner reinforcements -->
+  <rect x="16" y="66" width="12" height="50" rx="4" fill="url(#gold)" opacity="0.35"/>
+  <rect x="100" y="66" width="12" height="50" rx="4" fill="url(#gold)" opacity="0.35"/>
+  <!-- Interior glow (open chest) -->
+  <rect x="20" y="48" width="88" height="30" rx="6" fill="url(#interior)" filter="url(#glow)"/>
+  <!-- Lid -->
+  <rect x="14" y="36" width="100" height="36" rx="12" fill="url(#lid)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="20" y="40" width="88" height="28" rx="8" fill="none" stroke="rgba(255,220,80,0.3)" stroke-width="1.5"/>
+  <!-- Lock -->
+  <rect x="52" y="62" width="24" height="18" rx="5" fill="#2a1000" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M56 62 Q64 52 72 62" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="73" r="4" fill="#ffd700"/>
+  <!-- Gems spilling out -->
+  <polygon points="38,48 44,56 32,56" fill="url(#gem_r)" stroke="rgba(255,150,150,0.7)" stroke-width="1.5" filter="url(#glow)"/>
+  <polygon points="64,42 71,52 57,52" fill="url(#gem_b)" stroke="rgba(150,180,255,0.7)" stroke-width="1.5" filter="url(#glow)"/>
+  <polygon points="90,48 96,56 84,56" fill="url(#gem_g)" stroke="rgba(150,255,200,0.7)" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Gold coins -->
+  <ellipse cx="30" cy="78" rx="8" ry="3.5" fill="url(#gold)" opacity="0.9"/>
+  <ellipse cx="100" cy="78" rx="8" ry="3.5" fill="url(#gold)" opacity="0.9"/>
+  <!-- Stars sparkle -->
+  <path d="M108 20 L110 26 L116 24 L110 28 L108 34 L106 28 L100 26 L106 22 Z" fill="#ffe980" filter="url(#glow)" opacity="0.9"/>
+  <path d="M18 14 L20 19 L25 17 L20 21 L18 26 L16 21 L11 19 L16 15 Z" fill="#ffe980" filter="url(#glow)" opacity="0.8"/>
+  <!-- Gloss lid -->
+  <rect x="14" y="36" width="100" height="36" rx="12" fill="url(#gloss)"/>
+</svg>

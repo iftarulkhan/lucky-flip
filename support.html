@@ -1,0 +1,667 @@
+const STORAGE_KEY = 'zyrowin_support_chat';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="title" content="ZyroWin - Premium Gaming App">
+<meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards.">
+<title>Help & Support - ZyroWin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{
+  height:100%;overflow:hidden;
+  font-family:'Poppins',sans-serif;color:#fff;
+  background:
+    radial-gradient(circle at top,rgba(255,215,0,0.10),transparent 30%),
+    linear-gradient(180deg,#0f0900 0%,#070706 100%);
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;
+  background:rgba(8,6,0,0.94);
+  border-bottom:1px solid rgba(255,210,80,0.32);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 4px 18px rgba(0,0,0,0.55);
+}
+.back-btn{
+  flex-shrink:0;
+  display:grid;place-items:center;
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid rgba(255,210,80,0.5);
+  background:rgba(255,210,80,0.08);
+  color:#FFD700;text-decoration:none;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.back-btn:hover{box-shadow:0 0 14px rgba(255,215,0,0.45);transform:scale(1.06);}
+.back-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.bot-avatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(255,248,210,0.32),rgba(255,213,98,0.18) 45%,rgba(80,55,5,0.94) 100%);
+  border:1.5px solid rgba(255,210,80,0.6);
+  box-shadow:0 0 14px rgba(255,214,92,0.35);
+  font-size:1.15rem;
+}
+.bot-info{flex:1;min-width:0;}
+.bot-name{
+  font-family:'Cinzel',serif;font-size:0.92rem;font-weight:700;
+  background:linear-gradient(135deg,#fff8cc,#FFD700,#c99a1e);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.bot-status{
+  display:flex;align-items:center;gap:5px;
+  font-size:0.72rem;color:rgba(255,240,200,0.65);margin-top:1px;
+}
+.status-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#3eff97;box-shadow:0 0 7px #3eff97;
+  animation:statusPulse 2s ease-in-out infinite;
+}
+@keyframes statusPulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.clear-btn{
+  flex-shrink:0;
+  display:grid;place-items:center;
+  width:34px;height:34px;border-radius:9px;
+  border:1px solid rgba(255,210,80,0.3);
+  background:transparent;color:rgba(255,210,80,0.55);
+  cursor:pointer;font-size:0.75rem;
+  transition:color 0.2s,border-color 0.2s;
+}
+.clear-btn:hover{color:#FFD700;border-color:rgba(255,210,80,0.6);}
+.clear-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── CHAT AREA ── */
+.chat-area{
+  position:fixed;top:68px;left:0;right:0;bottom:70px;
+  overflow-y:auto;
+  padding:14px 12px 10px;
+  scroll-behavior:smooth;
+}
+.chat-area::-webkit-scrollbar{width:3px;}
+.chat-area::-webkit-scrollbar-track{background:transparent;}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(255,210,80,0.2);border-radius:99px;}
+
+/* ── DATE CHIP ── */
+.date-chip{
+  text-align:center;margin:10px 0 16px;
+}
+.date-chip span{
+  background:rgba(255,210,80,0.1);
+  border:1px solid rgba(255,210,80,0.22);
+  border-radius:999px;padding:4px 14px;
+  font-size:0.7rem;color:rgba(255,230,160,0.6);letter-spacing:0.5px;
+}
+
+/* ── MSG BUBBLES ── */
+.msg-row{
+  display:flex;align-items:flex-end;gap:8px;
+  margin-bottom:12px;
+  animation:msgIn 0.28s ease-out;
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.msg-row.user{flex-direction:row-reverse;}
+
+.bubble-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;font-size:0.85rem;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,210,80,0.22);
+}
+.msg-row.user .bubble-avatar{
+  background:rgba(255,210,80,0.12);
+  border-color:rgba(255,210,80,0.4);
+}
+
+.bubble{
+  max-width:72%;
+  padding:10px 14px;
+  border-radius:18px 18px 18px 4px;
+  font-size:0.88rem;line-height:1.62;
+  word-break:break-word;
+}
+.bot .bubble{
+  background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,214,92,0.06));
+  border:1px solid rgba(255,210,80,0.28);
+  color:rgba(255,240,200,0.92);
+  box-shadow:0 0 14px rgba(255,214,92,0.1),0 4px 12px rgba(0,0,0,0.3);
+}
+.user .bubble{
+  border-radius:18px 18px 4px 18px;
+  background:linear-gradient(145deg,#7a4500,#4a2800);
+  border:1px solid rgba(255,210,80,0.32);
+  color:#fff8e0;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+.bubble-time{
+  font-size:0.63rem;color:rgba(255,230,160,0.42);
+  margin-top:4px;text-align:right;
+}
+.msg-row.bot .bubble-time{text-align:left;}
+
+/* ── TYPING ── */
+.typing-row{display:flex;align-items:flex-end;gap:8px;margin-bottom:12px;}
+.typing-bubble{
+  padding:12px 16px;border-radius:18px 18px 18px 4px;
+  background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,214,92,0.06));
+  border:1px solid rgba(255,210,80,0.28);
+  display:flex;align-items:center;gap:5px;
+}
+.typing-bubble span{
+  width:7px;height:7px;border-radius:50%;
+  background:#FFD700;display:inline-block;
+  animation:typingBounce 1.2s infinite ease-in-out;
+}
+.typing-bubble span:nth-child(2){animation-delay:0.2s;}
+.typing-bubble span:nth-child(3){animation-delay:0.4s;}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-7px);}}
+
+/* ── QUICK CHIPS ── */
+.quick-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:0 4px 12px;
+}
+.chip{
+  padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,210,80,0.35);
+  background:rgba(255,210,80,0.07);
+  color:#ffe7a1;font-size:0.78rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:background 0.2s,box-shadow 0.2s,transform 0.15s;
+}
+.chip:hover{background:rgba(255,210,80,0.14);box-shadow:0 0 10px rgba(255,210,80,0.25);}
+.chip:active{transform:scale(0.95);}
+
+/* ── CONTACT CARD ── */
+.contact-card{
+  margin:6px 0 12px;
+  background:rgba(255,210,80,0.06);
+  border:1px solid rgba(255,210,80,0.3);
+  border-radius:14px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.contact-card-title{
+  font-family:'Cinzel',serif;font-size:0.82rem;font-weight:700;
+  color:#ffe7a1;letter-spacing:0.6px;margin-bottom:2px;
+}
+.contact-link{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:10px;
+  text-decoration:none;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,210,80,0.22);
+  transition:background 0.2s,box-shadow 0.2s;
+}
+.contact-link:hover{background:rgba(255,210,80,0.1);box-shadow:0 0 10px rgba(255,210,80,0.2);}
+.contact-link-icon{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  font-size:1.05rem;
+}
+.contact-link-icon.whatsapp{background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.35);}
+.contact-link-icon.phone{background:rgba(255,210,80,0.12);border:1px solid rgba(255,210,80,0.35);}
+.contact-link-label{font-size:0.72rem;color:rgba(255,235,180,0.55);margin-bottom:2px;}
+.contact-link-value{font-size:0.88rem;font-weight:600;color:#ffe7a1;}
+
+/* ── BOTTOM BAR ── */
+.input-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px max(10px,env(safe-area-inset-bottom));
+  background:rgba(8,6,0,0.96);
+  border-top:1px solid rgba(255,210,80,0.28);
+  backdrop-filter:blur(16px);
+}
+.msg-input{
+  flex:1;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,210,80,0.3);
+  border-radius:22px;
+  padding:11px 16px;
+  color:#fff;font-family:'Poppins',sans-serif;font-size:0.9rem;
+  outline:none;resize:none;max-height:90px;overflow-y:auto;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  line-height:1.4;
+}
+.msg-input::placeholder{color:rgba(255,235,180,0.35);}
+.msg-input:focus{
+  border-color:rgba(255,210,80,0.6);
+  box-shadow:0 0 12px rgba(255,210,80,0.14);
+}
+.send-btn{
+  flex-shrink:0;width:46px;height:46px;border-radius:50%;
+  border:none;cursor:pointer;
+  background:linear-gradient(145deg,#ffe55a,#d88c0a,#a86508);
+  display:grid;place-items:center;
+  box-shadow:0 0 14px rgba(255,210,80,0.4),0 4px 10px rgba(0,0,0,0.35);
+  transition:transform 0.18s,box-shadow 0.18s;
+}
+.send-btn:hover{transform:scale(1.08);box-shadow:0 0 22px rgba(255,210,80,0.65);}
+.send-btn:active{transform:scale(0.93);}
+.send-btn svg{width:18px;height:18px;stroke:#1a0800;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── SUPPORT BUTTON ── */
+.support-trigger{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:calc(100% - 8px);max-width:320px;
+  margin:6px auto 12px;
+  padding:11px 18px;border-radius:12px;
+  border:1px solid rgba(37,211,102,0.4);
+  background:rgba(37,211,102,0.07);
+  color:#5df5a0;font-size:0.85rem;font-weight:700;
+  cursor:pointer;
+  transition:background 0.2s,box-shadow 0.2s,transform 0.15s;
+}
+.support-trigger:hover{background:rgba(37,211,102,0.14);box-shadow:0 0 14px rgba(37,211,102,0.2);}
+.support-trigger:active{transform:scale(0.97);}
+.support-trigger svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-btn" aria-label="Go back">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  </a>
+  <div class="bot-avatar">🤖</div>
+  <div class="bot-info">
+    <div class="bot-name">Support Assistant</div>
+    <div class="bot-status"><span class="status-dot"></span>Online — Usually replies instantly</div>
+  </div>
+  <button class="clear-btn" onclick="clearChat()" title="Clear chat">
+    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+  </button>
+</header>
+
+<!-- CHAT AREA -->
+<div class="chat-area" id="chat-area">
+  <div class="date-chip"><span>Today</span></div>
+  <div id="messages"></div>
+</div>
+
+<!-- BOTTOM INPUT BAR -->
+<div class="input-bar">
+  <textarea class="msg-input" id="msg-input" placeholder="Type your message..." rows="1"
+    onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+  <button class="send-btn" onclick="sendMessage()" aria-label="Send">
+    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  </button>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────
+const STORAGE_KEY = 'zyrowin_support_chat';
+let chatHistory = [];
+let isBotTyping = false;
+
+// ── Audio ──────────────────────────────────────────────────────
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+}
+function playReceiveSound() {
+  try {
+    ensureAudio();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(880, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
+    g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    o.start(); o.stop(audioCtx.currentTime + 0.28);
+  } catch (_) {}
+}
+function playSendSound() {
+  try {
+    ensureAudio();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = 'sine';
+    o.frequency.setValueAtTime(600, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+    o.start(); o.stop(audioCtx.currentTime + 0.18);
+  } catch (_) {}
+}
+
+// ── Keyword reply map ──────────────────────────────────────────
+const REPLIES = [
+  {
+    keys: ['deposit', 'add money', 'add coin', 'top up', 'recharge'],
+    reply: "💳 To add coins, go to:\n👉 Wallet → Add Coins → Scan QR → Submit payment.\n\nYour balance will be updated within 5–10 minutes after successful payment."
+  },
+  {
+    keys: ['withdraw', 'cashout', 'cash out', 'payout', 'withdrawal'],
+    reply: "🏧 To withdraw your winnings:\n👉 Wallet → Withdraw → Enter bank details → Minimum ₹100 → Submit request.\n\nAdmin will process your request within 24–48 hours."
+  },
+  {
+    keys: ['pending', 'not processed', 'under review', 'waiting'],
+    reply: "⏳ Your request is currently under verification.\n\nThis usually takes 5–30 minutes. If it has been longer than 1 hour, please contact support directly."
+  },
+  {
+    keys: ['not received', 'payment issue', 'payment failed', 'money not credited', 'not credited', 'money missing'],
+    reply: "⚠️ Please wait up to 10 minutes for the payment to reflect.\n\nIf still not received after 10 minutes, please contact emergency support with your payment screenshot."
+  },
+  {
+    keys: ['game not working', 'game crash', 'game error', 'game issue', 'not loading', 'app not working', 'app crash'],
+    reply: "🔄 Please try the following:\n\n• Refresh the page\n• Check your internet connection\n• Clear browser/app cache\n• Try again after 2-3 minutes\n\nIf the issue persists, contact support."
+  },
+  {
+    keys: ['bonus', 'reward', 'cashback', 'offer', 'promotion'],
+    reply: "🎁 Bonuses can be claimed from:\n👉 Home → VIP Section → Claim Bonus\n\nBonus is available once every 24 hours. Keep playing to unlock higher VIP levels and bigger rewards!"
+  },
+  {
+    keys: ['account', 'profile', 'my account', 'account settings'],
+    reply: "👤 You can manage your account from:\n👉 Menu → Profile\n\nFrom there you can update your details, change password, and manage settings."
+  },
+  {
+    keys: ['password', 'forgot password', 'change password', 'reset password'],
+    reply: "🔐 To change your password:\n👉 Menu → Profile → Settings → Change Password\n\nIf you're locked out, please contact support for a manual reset."
+  },
+  {
+    keys: ['ban', 'suspended', 'blocked', 'account blocked', 'account banned'],
+    reply: "🚫 Account suspensions are issued for violations of our Terms & Conditions.\n\nPlease contact our support team with your account details. We will review your case within 24 hours."
+  },
+  {
+    keys: ['contact', 'human', 'agent', 'real person', 'talk to someone', 'phone', 'whatsapp'],
+    reply: "📞 You can reach our emergency support team directly using the button below. We're available from 10 AM – 10 PM."
+  },
+  {
+    keys: ['hello', 'hi', 'hey', 'good morning', 'good evening', 'namaste', 'hii', 'helo'],
+    reply: "👋 Hello! Welcome to ZyroWin Support.\n\nHow can I help you today? You can ask me about deposits, withdrawals, bonuses, or any game issues."
+  },
+  {
+    keys: ['thank', 'thanks', 'thank you', 'thx', 'ty', 'shukriya'],
+    reply: "😊 You're welcome! Is there anything else I can help you with?"
+  }
+];
+
+const DEFAULT_REPLY = "🤖 Hi! I'm ZyroWin Support Bot.\n\nI didn't quite understand that. Could you describe your issue more clearly?\n\nYou can ask about: deposits, withdrawals, bonuses, game issues, or account settings.";
+
+function getAutoReply(text) {
+  const lower = text.toLowerCase().trim();
+  for (const r of REPLIES) {
+    if (r.keys.some(k => lower.includes(k))) return r.reply;
+  }
+  return DEFAULT_REPLY;
+}
+
+// ── Time ───────────────────────────────────────────────────────
+function nowTime() {
+  const d = new Date();
+  const h = d.getHours() % 12 || 12;
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const ampm = d.getHours() < 12 ? 'AM' : 'PM';
+  return `${h}:${m} ${ampm}`;
+}
+
+// ── Render ─────────────────────────────────────────────────────
+function renderMessages() {
+  const el = document.getElementById('messages');
+  el.innerHTML = '';
+  chatHistory.forEach(msg => {
+    if (msg.type === 'contact') { appendContactCard(el); return; }
+    const row = createBubble(msg.role, msg.text, msg.time);
+    el.appendChild(row);
+  });
+  // quick chips only if empty conversation
+  if (chatHistory.length === 0) renderQuickChips(el);
+  appendSupportTrigger(el);
+  scrollBottom();
+}
+
+function createBubble(role, text, time) {
+  const row = document.createElement('div');
+  row.className = `msg-row ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'bubble-avatar';
+  avatar.textContent = role === 'bot' ? '🤖' : '👤';
+
+  const wrap = document.createElement('div');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = escHtml(text).replace(/\n/g, '<br>');
+
+  const ts = document.createElement('div');
+  ts.className = 'bubble-time';
+  ts.textContent = time || nowTime();
+
+  wrap.appendChild(bubble);
+  wrap.appendChild(ts);
+  row.appendChild(avatar);
+  row.appendChild(wrap);
+  return row;
+}
+
+function renderQuickChips(container) {
+  const chips = document.createElement('div');
+  chips.className = 'quick-chips';
+  const topics = ['💳 Deposit Issue','🏧 Withdrawal','🎁 Bonus','🎮 Game Problem','🔐 Account'];
+  topics.forEach(label => {
+    const c = document.createElement('button');
+    c.className = 'chip';
+    c.textContent = label;
+    c.onclick = () => sendQuickChip(label);
+    chips.appendChild(c);
+  });
+  container.appendChild(chips);
+}
+
+function appendSupportTrigger(container) {
+  const btn = document.createElement('button');
+  btn.className = 'support-trigger';
+  btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 12v4a2 2 0 0 0 2 2h2v-6H6a2 2 0 0 0-2 2z"/><path d="M20 12v4a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z"/><path d="M12 20h3"/></svg> Contact Live Support`;
+  btn.onclick = showContactCard;
+  container.appendChild(btn);
+}
+
+function showContactCard() {
+  if (navigator.vibrate) navigator.vibrate(40);
+  const existing = document.getElementById('contact-card-msg');
+  if (existing) { existing.scrollIntoView({ behavior:'smooth' }); return; }
+
+  chatHistory.push({ type:'contact' });
+  saveChat();
+
+  const el = document.getElementById('messages');
+  // remove old trigger
+  el.querySelectorAll('.support-trigger').forEach(b => b.remove());
+  appendContactCard(el);
+  appendSupportTrigger(el);
+  scrollBottom();
+}
+
+function appendContactCard(container) {
+  const wrap = document.createElement('div');
+  wrap.id = 'contact-card-msg';
+  wrap.className = 'msg-row bot';
+  wrap.style.flexDirection = 'column';
+  wrap.style.alignItems = 'flex-start';
+
+  const card = document.createElement('div');
+  card.className = 'contact-card';
+  card.innerHTML = `
+    <div class="contact-card-title">📞 Emergency Support</div>
+    <a href="https://wa.me/916002986165" target="_blank" rel="noopener" class="contact-link">
+      <div class="contact-link-icon whatsapp">💬</div>
+      <div>
+        <div class="contact-link-label">WhatsApp</div>
+        <div class="contact-link-value">+91 6002986165</div>
+      </div>
+    </a>
+    <a href="tel:6002986165" class="contact-link">
+      <div class="contact-link-icon phone">📱</div>
+      <div>
+        <div class="contact-link-label">Phone Call</div>
+        <div class="contact-link-value">6002986165</div>
+      </div>
+    </a>`;
+  wrap.appendChild(card);
+  container.appendChild(wrap);
+}
+
+function appendTyping() {
+  const el = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'typing-row'; row.id = 'typing-indicator';
+  const avatar = document.createElement('div');
+  avatar.className = 'bubble-avatar'; avatar.textContent = '🤖';
+  const bubble = document.createElement('div');
+  bubble.className = 'typing-bubble';
+  bubble.innerHTML = '<span></span><span></span><span></span>';
+  row.appendChild(avatar); row.appendChild(bubble);
+  el.appendChild(row);
+  scrollBottom();
+}
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+// ── Actions ────────────────────────────────────────────────────
+function sendQuickChip(label) {
+  document.getElementById('msg-input').value = label;
+  sendMessage();
+}
+
+function sendMessage() {
+  if (navigator.vibrate) navigator.vibrate(20);
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text || isBotTyping) return;
+  playSendSound();
+
+  const userMsg = { role:'user', text, time: nowTime() };
+  chatHistory.push(userMsg);
+
+  const el = document.getElementById('messages');
+  // remove quick chips if present
+  el.querySelectorAll('.quick-chips').forEach(c => c.remove());
+  el.querySelectorAll('.support-trigger').forEach(b => b.remove());
+
+  const bubble = createBubble('user', text, userMsg.time);
+  el.appendChild(bubble);
+  scrollBottom();
+
+  input.value = '';
+  input.style.height = '';
+  saveChat();
+
+  isBotTyping = true;
+  appendTyping();
+
+  const delay = 900 + Math.random() * 700;
+  setTimeout(() => {
+    removeTyping();
+    isBotTyping = false;
+    const replyText = getAutoReply(text);
+    const botMsg = { role:'bot', text: replyText, time: nowTime() };
+    chatHistory.push(botMsg);
+    saveChat();
+
+    const botBubble = createBubble('bot', replyText, botMsg.time);
+    el.appendChild(botBubble);
+    appendSupportTrigger(el);
+    scrollBottom();
+    playReceiveSound();
+  }, delay);
+}
+
+function clearChat() {
+  if (!confirm('Clear all chat messages?')) return;
+  chatHistory = [];
+  saveChat();
+  const el = document.getElementById('messages');
+  el.innerHTML = '';
+  renderQuickChips(el);
+  appendSupportTrigger(el);
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = '';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+
+function scrollBottom() {
+  const area = document.getElementById('chat-area');
+  requestAnimationFrame(() => {
+    area.scrollTop = area.scrollHeight;
+  });
+}
+
+// ── Persistence ────────────────────────────────────────────────
+function saveChat() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-120)));
+  } catch (_) {}
+}
+function loadChat() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) chatHistory = JSON.parse(raw) || [];
+  } catch (_) { chatHistory = []; }
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+
+// ── Init ───────────────────────────────────────────────────────
+(function init() {
+  loadChat();
+  renderMessages();
+
+  // Welcome message if fresh chat
+  if (chatHistory.length === 0) {
+    setTimeout(() => {
+      isBotTyping = true;
+      const el = document.getElementById('messages');
+      el.querySelectorAll('.support-trigger').forEach(b => b.remove());
+      appendTyping();
+      scrollBottom();
+      setTimeout(() => {
+        removeTyping();
+        isBotTyping = false;
+        const welcome = "👋 Hello! Welcome to ZyroWin Support.\n\nI'm your Support Assistant. Ask me anything about deposits, withdrawals, bonuses, or game issues — I'm here to help!";
+        const msg = { role:'bot', text: welcome, time: nowTime() };
+        chatHistory.push(msg);
+        saveChat();
+        const bubble = createBubble('bot', welcome, msg.time);
+        el.appendChild(bubble);
+        appendSupportTrigger(el);
+        scrollBottom();
+        playReceiveSound();
+      }, 1200);
+    }, 600);
+  }
+
+  // keep input focused on tap
+  document.getElementById('msg-input').addEventListener('focus', () => {
+    setTimeout(scrollBottom, 350);
+  });
+})();
+</script>
+</body>
+</html>

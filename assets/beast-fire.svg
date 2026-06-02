@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fire symbol">
+  <defs>
+    <linearGradient id="f" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3b1f"/>
+      <stop offset="0.5" stop-color="#ff8c1f"/>
+      <stop offset="1" stop-color="#ffe37a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#220b08" stroke="#ff7f3c" stroke-width="4"/>
+  <path d="M64 22c7 12 4 18-2 24 16-2 30 12 30 29 0 20-13 33-28 33S36 96 36 78c0-15 9-24 18-31 2 7 6 11 13 12-5-7-5-16-3-24z" fill="url(#f)"/>
+  <path d="M64 52c10 8 13 14 13 22 0 10-6 17-13 17s-13-7-13-17c0-8 4-13 13-22z" fill="#ffd45f" fill-opacity="0.8"/>
+</svg>

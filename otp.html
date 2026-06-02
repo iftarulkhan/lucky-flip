@@ -1,0 +1,238 @@
+  const pendingSignup = JSON.parse(localStorage.getItem('zyrowin_pending_signup') || 'null');
+  localStorage.removeItem('zyrowin_pending_signup');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="ZyroWin - Premium Gaming App" />
+  <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards." />
+  <title>ZyroWin | OTP Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #050505;
+      --bg-2: #120a02;
+      --bg-3: #261503;
+      --gold-1: #fff3b0;
+      --gold-2: #ffd65c;
+      --gold-3: #c98c17;
+      --line: rgba(255, 214, 110, 0.48);
+      --error: #ff7f7f;
+      --success: #73ffab;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff7db;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255,214,92,.12), transparent 28%),
+        radial-gradient(circle at 80% 86%, rgba(201,140,23,.14), transparent 36%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .shell { width: min(100%, 420px); animation: fadeUp .58s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,214,92,.04));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 45px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,245,196,.15), inset 0 -12px 18px rgba(0,0,0,.25), 0 0 28px rgba(201,140,23,.18);
+      text-align: center;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -30%; left: -70%;
+      width: 48%; height: 180%;
+      background: linear-gradient(115deg, transparent, rgba(255,255,255,.16), rgba(255,225,130,.2), transparent);
+      transform: rotate(12deg);
+      animation: shine 5.5s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 45% { left: -70%; opacity: 0; } 60% { opacity: 1; } 100% { left: 140%; opacity: 0; } }
+    .badge {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px;
+      background: linear-gradient(145deg, var(--gold-1), var(--gold-2), var(--gold-3)); color:#1e1200;
+      font-size:.72rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px;
+      box-shadow: 0 0 18px rgba(255,214,92,.34);
+    }
+    h1 {
+      margin:0; font-family:'Cinzel', serif; font-size:1.95rem; letter-spacing:1px;
+      background: linear-gradient(145deg, #fff9d8, var(--gold-2), var(--gold-3)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .subtitle { margin:10px 0 14px; color:rgba(255,241,204,.78); font-size:.95rem; line-height:1.55; }
+    .phone-chip {
+      display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:999px;
+      background: rgba(255,214,92,.09); border:1px solid rgba(255,214,110,.25); color:#ffe9aa; font-weight:700; margin-bottom:16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 18px rgba(255,214,92,.08);
+    }
+    .otp-input {
+      width: 100%; border-radius: 22px; border:1px solid rgba(255,214,110,.28); background: linear-gradient(145deg, rgba(0,0,0,.5), rgba(255,214,92,.05));
+      color:#fff8df; outline:none; padding:18px; font-size:1.45rem; letter-spacing: 12px; text-align:center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -6px 10px rgba(0,0,0,.18);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .otp-input:focus { border-color: rgba(255,214,110,.75); box-shadow: 0 0 0 4px rgba(255,214,92,.12), 0 0 20px rgba(255,214,92,.22); transform: translateY(-1px); }
+    .hint { margin: 10px 0 16px; color: rgba(255,241,204,.68); font-size:.88rem; }
+    .message {
+      display:none; border-radius:16px; padding:12px 14px; margin-bottom:14px; font-size:.92rem; font-weight:600;
+    }
+    .message.error { background: rgba(255, 127, 127, .12); border:1px solid rgba(255,127,127,.34); color:#ffd2d2; }
+    .message.success { background: rgba(115, 255, 171, .11); border:1px solid rgba(115,255,171,.32); color:#dcffea; }
+    .btn {
+      width:100%; border:0; border-radius:18px; padding:15px; font-size:1rem; font-weight:800; letter-spacing:.7px; cursor:pointer; color:#1b1100;
+      background: linear-gradient(145deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -8px 14px rgba(126,82,10,.35), 0 0 22px rgba(255,214,92,.25), 0 12px 28px rgba(0,0,0,.4);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -8px 14px rgba(126,82,10,.42), 0 0 30px rgba(255,214,92,.38), 0 14px 30px rgba(0,0,0,.44); }
+    .btn:active { transform: translateY(1px) scale(.985); }
+    .success-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      background: radial-gradient(circle, rgba(12, 38, 20, .92), rgba(6, 16, 10, .96));
+      z-index: 5;
+    }
+    .checkmark {
+      width: 88px; height: 88px; border-radius: 50%;
+      border: 2px solid rgba(115,255,171,.45);
+      display: grid; place-items: center;
+      box-shadow: 0 0 30px rgba(115,255,171,.2), inset 0 0 20px rgba(115,255,171,.08);
+      animation: pop .5s ease;
+    }
+    .checkmark svg {
+      width: 44px; height: 44px; stroke: var(--success); stroke-width: 7; fill: none; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw .55s ease .15s forwards;
+    }
+    @keyframes pop { from { transform: scale(.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .success-title { font-size: 1.18rem; font-weight: 800; color: #d8ffe8; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="card">
+      <div class="badge">🔒 Secure OTP Verification</div>
+      <h1>Verify Mobile</h1>
+      <p class="subtitle">Enter the 4-digit OTP sent to your registered number.</p>
+      <div class="phone-chip" id="phoneChip">+91 **********</div>
+      <div id="errorMessage" class="message error"></div>
+      <div id="successMessage" class="message success"></div>
+      <input id="otpInput" class="otp-input" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autofocus />
+      <div class="hint">Test OTP: <strong>1234</strong></div>
+      <button class="btn" id="verifyBtn">✅ Verify OTP</button>
+
+      <div class="success-overlay" id="successOverlay">
+        <div class="checkmark">
+          <svg viewBox="0 0 52 52"><path d="M14 27 L22 35 L38 18"/></svg>
+        </div>
+        <div class="success-title">VIP Access Unlocked</div>
+        <div style="color: rgba(220,255,234,.78); font-size:.94rem;">Redirecting to home page...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/auth.js"></script>
+  <script>
+    const pendingSignup = JSON.parse(localStorage.getItem('zyrowin_pending_signup') || 'null');
+    const phoneChip = document.getElementById('phoneChip');
+    const otpInput = document.getElementById('otpInput');
+    const errorMessage = document.getElementById('errorMessage');
+    const successMessage = document.getElementById('successMessage');
+    const successOverlay = document.getElementById('successOverlay');
+
+    if (!pendingSignup) {
+      window.location.href = 'signup.html';
+    } else {
+      phoneChip.textContent = pendingSignup.phone;
+    }
+
+    function vibrate(ms = 35) {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    function sanitizeOtp(value) {
+      return value.replace(/\D/g, '').slice(0, 4);
+    }
+
+    function showError(text) {
+      errorMessage.textContent = text;
+      errorMessage.style.display = 'block';
+      successMessage.style.display = 'none';
+    }
+
+    function showSuccess(text) {
+      successMessage.textContent = text;
+      successMessage.style.display = 'block';
+      errorMessage.style.display = 'none';
+    }
+
+    function completeVerification() {
+      if (!pendingSignup) return;
+      if (!LuckyAuth.getUsers().some(user => user.phone === pendingSignup.phone)) {
+        const created = LuckyAuth.createUser({
+          name: pendingSignup.name,
+          phone: pendingSignup.phone,
+          password: pendingSignup.password
+        });
+        if (!created.ok) {
+          showError('This phone number is already registered. Please login.');
+          return;
+        }
+        // Persist the new user's initial state (balance: ₹100 welcome bonus)
+        LuckyAuth.persistState(created.user);
+      }
+      localStorage.removeItem('zyrowin_pending_signup');
+
+      showSuccess('OTP verified successfully.');
+      successOverlay.style.display = 'flex';
+      vibrate(70);
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+
+    function verifyOtp() {
+      const otp = sanitizeOtp(otpInput.value);
+      otpInput.value = otp;
+      if (otp.length < 4) {
+        showError('Please enter the 4-digit OTP.');
+        return;
+      }
+      if (otp !== '1234') {
+        showError('Invalid OTP. Please use 1234 for testing.');
+        return;
+      }
+      completeVerification();
+    }
+
+    otpInput.addEventListener('input', () => {
+      otpInput.value = sanitizeOtp(otpInput.value);
+      errorMessage.style.display = 'none';
+      successMessage.style.display = 'none';
+      if (otpInput.value === '1234') {
+        completeVerification();
+      }
+    });
+
+    document.getElementById('verifyBtn').addEventListener('click', verifyOtp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="title" content="ZyroWin - Premium Gaming App">
+    <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards.">
+    <title>ZyroWin Grid Slots - ZyroWin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --gold: linear-gradient(145deg, #ffdf70, #dbb445, #917427);
+            --gold-solid: #FFD700;
+            --gold-glow: 0 0 18px rgba(255, 215, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+            background:
+                radial-gradient(circle at top, rgba(255, 215, 0, 0.12), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(164, 80, 255, 0.12), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(80, 170, 255, 0.12), transparent 24%),
+                linear-gradient(180deg, #160606 0%, #090909 100%);
+        }
+
+        h1, h2, h3, h4, .logo { font-family: 'Cinzel', serif; }
+        .gold-text { background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #5e4d1a;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo { font-size: 1.25rem; letter-spacing: 2px; filter: drop-shadow(0 0 6px rgba(255,215,0,0.45)); }
+
+        .wallet-pill {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(219, 180, 69, 0.8);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--gold-glow);
+        }
+
+        .coin-spin { animation: coinRotate 3s infinite linear; display: inline-block; color: #FFD700; font-size: 1.15rem; }
+        @keyframes coinRotate { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid #dbb445;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--gold-glow);
+            z-index: 1001;
+        }
+
+        #particles { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+        .p-coin { position: absolute; color: gold; font-size: 20px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 100px 14px 180px;
+        }
+
+        .glass-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(51, 6, 6, 0.9), rgba(13, 13, 13, 0.88));
+            border: 1px solid rgba(219, 180, 69, 0.28);
+            border-radius: 24px;
+            padding: 20px 14px 16px;
+            box-shadow: 0 22px 55px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero-sub { margin: 0 0 12px; color: #dec27f; font-size: 0.9rem; line-height: 1.45; }
+
+        .controls-box, .result-panel, .history-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.35);
+        }
+
+        .controls-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cdbb8c;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .controls-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,215,0,0.35);
+            background: rgba(0,0,0,0.72);
+            color: #ffd700;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-gold, .btn-soft {
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: black;
+            text-transform: uppercase;
+            box-shadow: var(--gold-glow);
+        }
+
+        .btn-soft {
+            background: rgba(255, 215, 0, 0.16);
+            color: #ffe39a;
+            border: 1px solid rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-gold:hover, .btn-soft:hover { transform: translateY(-2px); }
+        .btn-gold:disabled, .btn-soft:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .grid-wrap {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.38));
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        .grid-cell {
+            perspective: 600px;
+            aspect-ratio: 1;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cell-inner {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.45s ease;
+            border-radius: 10px;
+        }
+
+        .grid-cell.revealed .cell-inner { transform: rotateY(180deg); }
+
+        .cell-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backface-visibility: hidden;
+            border: 1px solid rgba(255,255,255,0.15);
+            text-shadow: 0 0 8px rgba(0,0,0,0.75);
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .cell-front {
+            background: radial-gradient(circle at top, rgba(255,255,255,0.18), rgba(0,0,0,0.6));
+            color: #f2db96;
+        }
+
+        .cell-back {
+            transform: rotateY(180deg);
+            color: #fff;
+            box-shadow: inset 0 0 14px rgba(255,255,255,0.12);
+        }
+
+        .grid-cell.match .cell-back {
+            box-shadow: 0 0 18px rgba(255,215,0,0.45), inset 0 0 14px rgba(255,215,0,0.2);
+            border-color: rgba(255,215,0,0.75);
+        }
+
+        .result-panel.win { border-color: rgba(255, 215, 0, 0.75); box-shadow: 0 0 18px rgba(255,215,0,0.35); }
+        .result-panel.lose { border-color: rgba(255,80,80,0.7); box-shadow: 0 0 16px rgba(255,80,80,0.22); }
+
+        .result-main { font-size: 1.08rem; font-weight: 800; }
+        .result-sub { margin-top: 5px; color: #f1dca2; font-weight: 600; font-size: 0.94rem; }
+        .result-extra { margin-top: 7px; color: #bbb; font-size: 0.84rem; }
+
+        .status-row {
+            margin-top: 8px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, 0.55);
+            background: rgba(255, 215, 0, 0.12);
+            color: #ffe7a5;
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        .history-list {
+            margin-top: 8px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            font-size: 0.76rem;
+            color: #f1e4bd;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+        }
+
+        nav, .bottom-nav {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to top, #000, rgba(0,0,0,0.9));
+            border-top: 3px solid #5e4d1a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-link { color: #888; text-decoration: none; font-size: 0.75rem; text-align: center; transition: all 0.3s; padding: 5px; border-radius: 10px; }
+        .nav-link:hover { color: var(--gold-solid); transform: translateY(-3px); }
+        .nav-link.active { color: var(--gold-solid); text-shadow: var(--gold-glow); transform: translateY(-8px); background: rgba(255,215,0,0.1); }
+        .nav-icon { font-size: 1.8rem; display: block; }
+        .balance-pill-fixed { position: fixed; top: clamp(12px, 2.8vh, 20px); right: clamp(12px, 4vw, 20px); background: rgba(0,0,0,0.75); border: 1.5px solid #dbb445; color: #FFD700; padding: clamp(7px, 2vw, 10px) clamp(12px, 4vw, 16px); border-radius: 25px; font-weight: 700; font-size: clamp(0.74rem, 2.8vw, 0.95rem); box-shadow: 0 0 14px rgba(219,180,69,0.45), 0 2px 8px rgba(0,0,0,0.5); z-index: 1002; pointer-events: none; letter-spacing: 0.3px; }
+        .balance-pill-fixed.bal-up { animation: balUp 0.55s ease; }
+        .balance-pill-fixed.bal-down { animation: balDown 0.55s ease; }
+        @keyframes balUp { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 28px rgba(0,255,110,0.75); transform: scale(1.08); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); transform: scale(1); } }
+        @keyframes balDown { 0% { box-shadow: 0 0 14px rgba(219,180,69,0.45); } 40% { box-shadow: 0 0 22px rgba(255,50,50,0.75); background: rgba(80,0,0,0.65); } 100% { box-shadow: 0 0 14px rgba(219,180,69,0.45); background: rgba(0,0,0,0.75); } }
+        nav, .bottom-nav { display: none !important; }
+    </style>
+</head>
+<body>
+<div id="particles"></div>
+<a href="index.html" class="back-btn" onclick="playButtonSound();">← Back</a>
+<div class="balance-pill-fixed" id="balance-pill">💰 ₹<span id="bal-top" class="walletBalance">0</span></div>
+
+<div class="main-content">
+    <div class="glass-card">
+        <h3 class="gold-text" style="margin:0 0 8px;">🧩 ZYROWIN GRID SLOTS</h3>
+        <p class="hero-sub">Reveal a 5x5 premium grid with colors and specials. Tap cells or spin all for full reveal.</p>
+
+        <div class="controls-box">
+            <label for="bet-grid">Bet Amount (₹1 - ₹1000)</label>
+            <input type="number" id="bet-grid" min="1" max="1000" value="25">
+            <div class="action-row">
+                <button id="tap-btn" class="btn-soft" onclick="revealRandomCell()">TAP REVEAL</button>
+                <button id="spin-btn" class="btn-gold" onclick="spinRevealAll()">SPIN ALL</button>
+            </div>
+        </div>
+
+        <div class="grid-wrap">
+            <div id="slot-grid" class="slot-grid"></div>
+        </div>
+
+        <div id="result-panel" class="result-panel">
+            <div id="result-main" class="result-main">RESULT: --</div>
+            <div id="result-sub" class="result-sub">Reveal symbols to start your ZyroWin Grid round.</div>
+            <div id="result-extra" class="result-extra">Line: 3=3x • 4=5x • 5=10x • Specials: 1/2/3+ bonus.</div>
+            <div class="status-row">
+                <span id="combo-chip" class="chip">COMBO STREAK: x0</span>
+                <span id="special-chip" class="chip">SPECIAL DROP: NORMAL</span>
+            </div>
+        </div>
+
+        <div class="history-box">
+            <div style="color:#dbb445;font-weight:700;">📜 LAST 10 ROUNDS</div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/sounds.js"></script>
+<script src="assets/resultPopup.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/wallet.js"></script>
+<script src="assets/outcome.js"></script>
+<script>
+let state = {
+    balance: 0,
+    username: '',
+    vipLevel: 1,
+    winStreak: 0,
+    totalWins: 0,
+    totalLosses: 0,
+    gamesPlayed: 0,
+    luckyGridHistory: [],
+    luckyGridCombo: 0,
+    soundEnabled: true,
+    vibrateEnabled: true
+};
+
+const GRID_SIZE = 5;
+const CELL_COUNT = GRID_SIZE * GRID_SIZE;
+
+const SYMBOLS = [
+    { key: 'RED', color: '#ff4e5e', special: false },
+    { key: 'GREEN', color: '#27d66f', special: false },
+    { key: 'BLUE', color: '#4f8dff', special: false },
+    { key: 'YELLOW', color: '#ffd84a', special: false },
+    { key: 'VIOLET', color: '#b169ff', special: false },
+    { key: 'DIAMOND', color: '#7be7ff', special: true, icon: '♦' },
+    { key: 'FIRE', color: '#ff9d2f', special: true, icon: '🔥' },
+    { key: 'STAR', color: '#ffe88e', special: true, icon: '⭐' }
+];
+
+let currentGrid = [];
+let revealed = new Set();
+let roundActive = false;
+let roundBet = 0;
+let spinning = false;
+
+function loadState() {
+    const saved = localStorage.getItem('zyrowin_state');
+    if (saved) {
+        const loaded = JSON.parse(saved);
+        state.totalWins = loaded.totalWins || 0;
+        state.totalLosses = loaded.totalLosses || 0;
+        state.gamesPlayed = loaded.gamesPlayed || 0;
+        state.luckyGridHistory = loaded.luckyGridHistory || [];
+        state.luckyGridCombo = loaded.luckyGridCombo || 0;
+        state.soundEnabled = loaded.soundEnabled !== false;
+        state.vibrateEnabled = loaded.vibrateEnabled !== false;
+        Object.assign(state, loaded);
+    }
+    state.luckyGridHistory = (state.luckyGridHistory || []).slice(0, 10);
+}
+
+function saveState() {
+    if (typeof window.syncStateBalanceFromWallet === "function") window.syncStateBalanceFromWallet(state);
+    localStorage.setItem('zyrowin_state', JSON.stringify(state));
+}
+
+function playButtonSound() {
+    playSound('click');
+    vibrate([50]);
+}
+
+function updateUI() {
+    const balEl = document.getElementById('bal-top');
+    if (balEl) {
+        const pill = document.getElementById('balance-pill');
+        const newBal = Math.floor(state.balance);
+        const oldBal = parseInt(balEl.dataset.prev ?? newBal);
+        balEl.textContent = `₹${newBal.toLocaleString('en-IN')}`;
+        balEl.dataset.prev = newBal;
+        if (pill && newBal !== oldBal) {
+            pill.classList.remove('bal-up', 'bal-down');
+            void pill.offsetWidth;
+            pill.classList.add(newBal > oldBal ? 'bal-up' : 'bal-down');
+            setTimeout(() => pill.classList.remove('bal-up', 'bal-down'), 600);
+        }
+    }
+    document.getElementById('combo-chip').textContent = `COMBO STREAK: x${state.luckyGridCombo || 0}`;
+    renderHistory();
+}
+
+function buildGrid() {
+    const grid = document.getElementById('slot-grid');
+    grid.innerHTML = '';
+    for (let i = 0; i < CELL_COUNT; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell';
+        cell.dataset.index = String(i);
+        cell.onclick = () => revealCell(i);
+        cell.innerHTML = `
+            <div class="cell-inner">
+                <div class="cell-face cell-front">?</div>
+                <div class="cell-face cell-back" id="cell-back-${i}">--</div>
+            </div>
+        `;
+        grid.appendChild(cell);
+    }
+}
+
+function randomSymbolWeights() {
+    const specialBoost = Math.random() < 0.18;
+    const base = {
+        RED: 0.19,
+        GREEN: 0.19,
+        BLUE: 0.19,
+        YELLOW: 0.19,
+        VIOLET: 0.19,
+        DIAMOND: specialBoost ? 0.025 : 0.012,
+        FIRE: specialBoost ? 0.025 : 0.012,
+        STAR: specialBoost ? 0.025 : 0.012
+    };
+    document.getElementById('special-chip').textContent = `SPECIAL DROP: ${specialBoost ? 'BOOSTED ✨' : 'NORMAL'}`;
+    return base;
+}
+
+function weightedPick(weights) {
+    const roll = Math.random();
+    let sum = 0;
+    for (const symbol of SYMBOLS) {
+        sum += weights[symbol.key] || 0;
+        if (roll <= sum) return symbol;
+    }
+    return SYMBOLS[0];
+}
+
+function startNewRound(bet) {
+    const weights = randomSymbolWeights();
+    currentGrid = [];
+    for (let i = 0; i < CELL_COUNT; i++) currentGrid.push(weightedPick(weights));
+    revealed.clear();
+    roundActive = true;
+    roundBet = bet;
+    clearHighlights();
+
+    document.querySelectorAll('.grid-cell').forEach(cell => {
+        cell.classList.remove('revealed', 'match');
+        const idx = Number(cell.dataset.index);
+        const back = document.getElementById(`cell-back-${idx}`);
+        back.textContent = '--';
+        back.style.background = 'rgba(0,0,0,0.5)';
+    });
+}
+
+function validateBet() {
+    const bet = parseInt(document.getElementById('bet-grid').value, 10);
+    if (Number.isNaN(bet) || bet < 1 || bet > 1000) return null;
+    if (bet > state.balance) return null;
+    return bet;
+}
+
+async function revealCell(index) {
+    if (spinning) return;
+
+    if (!roundActive) {
+        const bet = validateBet();
+        if (!bet) {
+            playSound('click');
+            return alert('Enter valid bet between ₹1 and ₹1000 within balance.');
+        }
+        const betResult = window.gameBet && await window.gameBet('luckygridslots', bet);
+        if (!betResult) return alert('Could not place bet. Please try again.');
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        state.gamesPlayed = (state.gamesPlayed || 0) + 1;
+        startNewRound(bet);
+        saveState();
+        updateUI();
+    }
+
+    if (revealed.has(index)) return;
+
+    playButtonSound();
+    revealSingle(index);
+
+    if (revealed.size >= CELL_COUNT) {
+        resolveRound(false);
+    }
+}
+
+function revealSingle(index) {
+    const symbol = currentGrid[index];
+    const cell = document.querySelector(`.grid-cell[data-index="${index}"]`);
+    const back = document.getElementById(`cell-back-${index}`);
+
+    revealed.add(index);
+    cell.classList.add('revealed');
+    back.textContent = symbol.icon || symbol.key;
+    back.style.background = symbol.color;
+}
+
+async function revealRandomCell() {
+    if (spinning) return;
+
+    if (!roundActive) {
+        const bet = validateBet();
+        if (!bet) {
+            playSound('click');
+            return alert('Enter valid bet between ₹1 and ₹1000 within balance.');
+        }
+        const betResult = window.gameBet && await window.gameBet('luckygridslots', bet);
+        if (!betResult) return alert('Could not place bet. Please try again.');
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        state.gamesPlayed = (state.gamesPlayed || 0) + 1;
+        startNewRound(bet);
+        saveState();
+        updateUI();
+    }
+
+    const hidden = [];
+    for (let i = 0; i < CELL_COUNT; i++) {
+        if (!revealed.has(i)) hidden.push(i);
+    }
+    if (hidden.length === 0) {
+        resolveRound(false);
+        return;
+    }
+
+    playButtonSound();
+    const pick = hidden[Math.floor(Math.random() * hidden.length)];
+    revealSingle(pick);
+
+    if (revealed.size >= CELL_COUNT) {
+        resolveRound(false);
+    }
+}
+
+async function spinRevealAll() {
+    if (spinning) return;
+    const bet = validateBet();
+    if (!bet) {
+        playSound('click');
+        return alert('Enter valid bet between ₹1 and ₹1000 within balance.');
+    }
+
+    const betResult = window.gameBet && await window.gameBet('luckygridslots', bet);
+    if (!betResult) return alert('Could not place bet. Please try again.');
+    if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+
+    spinning = true;
+    playButtonSound();
+    playSound('spin');
+
+    state.gamesPlayed = (state.gamesPlayed || 0) + 1;
+    startNewRound(bet);
+    saveState();
+    updateUI();
+
+    document.getElementById('spin-btn').disabled = true;
+    document.getElementById('tap-btn').disabled = true;
+
+    setResultPanel('RESULT: SPINNING...', 'Grid is revealing with premium cascade...', `Bet locked: ₹${bet.toLocaleString()}`, '');
+
+    for (let i = 0; i < CELL_COUNT; i++) {
+        setTimeout(() => {
+            revealSingle(i);
+            if (i === CELL_COUNT - 1) {
+                stopSound('spin');
+                resolveRound(true);
+                spinning = false;
+                document.getElementById('spin-btn').disabled = false;
+                document.getElementById('tap-btn').disabled = false;
+            }
+        }, 45 * i + 200);
+    }
+}
+
+function getLines() {
+    const lines = [];
+
+    for (let r = 0; r < GRID_SIZE; r++) {
+        const row = [];
+        for (let c = 0; c < GRID_SIZE; c++) row.push(r * GRID_SIZE + c);
+        lines.push(row);
+    }
+
+    for (let c = 0; c < GRID_SIZE; c++) {
+        const col = [];
+        for (let r = 0; r < GRID_SIZE; r++) col.push(r * GRID_SIZE + c);
+        lines.push(col);
+    }
+
+    const d1 = [];
+    const d2 = [];
+    for (let i = 0; i < GRID_SIZE; i++) {
+        d1.push(i * GRID_SIZE + i);
+        d2.push(i * GRID_SIZE + (GRID_SIZE - 1 - i));
+    }
+    lines.push(d1, d2);
+
+    return lines;
+}
+
+function evaluateLineMatch() {
+    const lines = getLines();
+    let best = { count: 0, symbol: null, line: [] };
+
+    for (const line of lines) {
+        const freq = {};
+        for (const idx of line) {
+            const s = currentGrid[idx];
+            if (s.special) continue;
+            freq[s.key] = (freq[s.key] || 0) + 1;
+        }
+        for (const [key, count] of Object.entries(freq)) {
+            if (count > best.count) {
+                best = { count, symbol: key, line };
+            }
+        }
+    }
+
+    let mult = 0;
+    if (best.count >= 5) mult = 10;
+    else if (best.count === 4) mult = 5;
+    else if (best.count === 3) mult = 3;
+
+    return { ...best, mult };
+}
+
+function clusterBonus() {
+    const visited = new Set();
+    let maxCluster = 0;
+    let clusterSymbol = '';
+
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+
+    function bfs(start) {
+        const queue = [start];
+        const s = currentGrid[start];
+        visited.add(start);
+        let size = 0;
+        const members = [];
+
+        while (queue.length) {
+            const idx = queue.shift();
+            members.push(idx);
+            size++;
+            const r = Math.floor(idx / GRID_SIZE);
+            const c = idx % GRID_SIZE;
+
+            for (const [dr, dc] of dirs) {
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr < 0 || nc < 0 || nr >= GRID_SIZE || nc >= GRID_SIZE) continue;
+                const ni = nr * GRID_SIZE + nc;
+                if (visited.has(ni)) continue;
+                const ns = currentGrid[ni];
+                if (ns.special) continue;
+                if (ns.key !== s.key) continue;
+                visited.add(ni);
+                queue.push(ni);
+            }
+        }
+
+        return { size, symbol: s.key, members };
+    }
+
+    let bestMembers = [];
+    for (let i = 0; i < CELL_COUNT; i++) {
+        if (visited.has(i)) continue;
+        if (currentGrid[i].special) {
+            visited.add(i);
+            continue;
+        }
+        const res = bfs(i);
+        if (res.size > maxCluster) {
+            maxCluster = res.size;
+            clusterSymbol = res.symbol;
+            bestMembers = res.members;
+        }
+    }
+
+    let bonus = 0;
+    if (maxCluster >= 6) bonus = 2;
+    else if (maxCluster >= 5) bonus = 1;
+
+    return { size: maxCluster, symbol: clusterSymbol, bonus, members: bestMembers };
+}
+
+function specialBonus() {
+    const specialCells = currentGrid.filter(item => item.special);
+    const count = specialCells.length;
+    let mult = 0;
+    if (count >= 3) mult = 6;
+    else if (count === 2) mult = 2;
+    else if (count === 1) mult = 0.75;
+    return { count, mult };
+}
+
+function clearHighlights() {
+    document.querySelectorAll('.grid-cell').forEach(cell => cell.classList.remove('match'));
+}
+
+function markHighlights(lineRes, clusterRes) {
+    const lineFreq = {};
+    lineRes.line.forEach(idx => {
+        const s = currentGrid[idx];
+        if (s.special) return;
+        lineFreq[s.key] = (lineFreq[s.key] || []);
+        lineFreq[s.key].push(idx);
+    });
+
+    const lineIndices = lineFreq[lineRes.symbol] || [];
+    const toMark = new Set([...lineIndices, ...(clusterRes.members || [])]);
+    toMark.forEach(idx => {
+        const cell = document.querySelector(`.grid-cell[data-index="${idx}"]`);
+        if (cell) cell.classList.add('match');
+    });
+}
+
+async function resolveRound(fromSpinAll) {
+    const lineRes = evaluateLineMatch();
+    const clusterRes = clusterBonus();
+    const specialRes = specialBonus();
+
+    let totalMult = 0;
+    let textParts = [];
+
+    if (lineRes.mult > 0) {
+        totalMult += lineRes.mult;
+        textParts.push(`${lineRes.count} ${lineRes.symbol} = ${lineRes.mult}x`);
+    }
+
+    if (clusterRes.bonus > 0) {
+        totalMult += clusterRes.bonus;
+        textParts.push(`Cluster ${clusterRes.size} ${clusterRes.symbol} = +${clusterRes.bonus}x`);
+    }
+
+    if (specialRes.mult > 0) {
+        totalMult += specialRes.mult;
+        textParts.push(`${specialRes.count} Special = +${specialRes.mult}x`);
+    }
+
+    const nearMiss = totalMult === 0 && (lineRes.count === 2 || specialRes.count === 2 || clusterRes.size === 4);
+    const controlled = window.ZyroOutcome.drawOutcome({ bet: roundBet });
+
+    const hasWin = controlled.isWin;
+    if (hasWin) {
+        totalMult = controlled.multiplier || 0;
+        textParts = [
+            controlled.multiplier > 0
+                ? `${controlled.label} ${controlled.multiplier.toFixed(1)}x`
+                : `${controlled.label} FIXED WIN`
+        ];
+    } else {
+        totalMult = 0;
+        textParts = [];
+    }
+
+    if (hasWin) {
+        const win = Number(controlled.winAmount.toFixed(2));
+        if (win > 0 && window.gameWin) await window.gameWin('luckygridslots', win);
+        if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+        state.totalWins++;
+        state.winStreak++;
+        state.luckyGridCombo = (state.luckyGridCombo || 0) + 1;
+
+        markHighlights(lineRes, clusterRes);
+
+        const isJackpot = controlled.tier === 'jackpot';
+        if (isJackpot) {
+            playSound('jackpot');
+            vibrate([220, 120, 260, 140, 280]);
+        } else {
+            playSound('win');
+            vibrate([120, 60, 120]);
+        }
+
+        coinRain(isJackpot ? 46 : 24, true);
+
+        setResultPanel(
+            `RESULT: ${textParts[0] || 'WIN'}`,
+            `Total Win ₹${win.toLocaleString()}`,
+            textParts.join(' • '),
+            'win'
+        );
+
+        showResultPopup({
+            type: 'win',
+            amount: win,
+            game: 'zyrowin grid slots',
+            result: [textParts[0] || 'WIN', `TOTAL ${totalMult.toFixed(2)}x`]
+        });
+    } else {
+        state.totalLosses++;
+        state.winStreak = 0;
+        state.luckyGridCombo = 0;
+
+        playSound('lose');
+        vibrate([220]);
+
+        setResultPanel(
+            'RESULT: LOSE',
+            `You lost ₹${roundBet.toLocaleString()}`,
+            nearMiss ? 'Near miss! Almost hit a premium line.' : 'Better luck next time 😢',
+            'lose'
+        );
+
+        showResultPopup({
+            type: 'lose',
+            amount: roundBet,
+            game: 'zyrowin grid slots',
+            result: [nearMiss ? 'Near Miss' : 'No Match', `Lost ₹${roundBet.toLocaleString()}`]
+        });
+    }
+
+    state.luckyGridHistory.unshift(`${currentGrid.map(s => s.special ? (s.icon || s.key[0]) : s.key[0]).join(' ')} | ${hasWin ? (totalMult > 0 ? `+${totalMult.toFixed(2)}x` : '+FIXED') : 'LOSE'}`);
+    state.luckyGridHistory = state.luckyGridHistory.slice(0, 10);
+
+    roundActive = false;
+    roundBet = 0;
+
+    saveState();
+    updateUI();
+}
+
+function setResultPanel(main, sub, extra, stateClass) {
+    const panel = document.getElementById('result-panel');
+    panel.className = 'result-panel';
+    if (stateClass) panel.classList.add(stateClass);
+    document.getElementById('result-main').textContent = main;
+    document.getElementById('result-sub').textContent = sub;
+    document.getElementById('result-extra').textContent = extra;
+}
+
+function coinRain(count = 20, confetti = false) {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'p-coin';
+        const confettiPool = ['🎉', '✨', '🟨', '🟥', '🟩', '🟦', '🟪', '⭐', '♦', '🔥'];
+        p.textContent = confetti ? confettiPool[Math.floor(Math.random() * confettiPool.length)] : '🪙';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 2 + 1) + 's';
+        p.style.fontSize = (14 + Math.random() * 12) + 'px';
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+    }
+}
+
+function renderHistory() {
+    const list = document.getElementById('history-list');
+    list.innerHTML = '';
+    state.luckyGridHistory.forEach((row, index) => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.textContent = `${index + 1}. ${row}`;
+        list.appendChild(item);
+    });
+}
+
+function init() {
+    loadState();
+    if (!state.username) window.location.href = 'login.html';
+    buildGrid();
+    updateUI();
+}
+
+setInterval(saveState, 5000);
+init();
+</script>
+
+</body>
+</html>

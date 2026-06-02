@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tiger symbol">
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1b0f08" stroke="#ffb14a" stroke-width="4"/>
+  <path d="M64 28c-20 0-34 14-34 33 0 23 16 38 34 38s34-15 34-38c0-19-14-33-34-33z" fill="#ff9d2e"/>
+  <path d="M38 52l10 6M90 52l-10 6M47 40l8 9M81 40l-8 9" stroke="#2a1a00" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="51" cy="62" rx="5" ry="6" fill="#1e1300"/>
+  <ellipse cx="77" cy="62" rx="5" ry="6" fill="#1e1300"/>
+  <path d="M50 78c8 8 20 8 28 0" stroke="#1e1300" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M64 66l6 8h-12z" fill="#2b1800"/>
+</svg>

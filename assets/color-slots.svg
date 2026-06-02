@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="sh"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.7"/></filter>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a1030"/><stop offset="1" stop-color="#1a0310"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe980"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#9a6800"/></linearGradient>
+    <radialGradient id="gem1" cx="32%" cy="25%" r="67%"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#ffaacc"/><stop offset="0.65" stop-color="#ff3368"/><stop offset="1" stop-color="#881030"/></radialGradient>
+    <radialGradient id="gem2" cx="32%" cy="25%" r="67%"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#aaffcc"/><stop offset="0.65" stop-color="#00cc66"/><stop offset="1" stop-color="#005030"/></radialGradient>
+    <radialGradient id="gem3" cx="32%" cy="25%" r="67%"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#aaccff"/><stop offset="0.65" stop-color="#3366ff"/><stop offset="1" stop-color="#001880"/></radialGradient>
+    <radialGradient id="gloss" cx="28%" cy="18%" r="65%"><stop offset="0" stop-color="rgba(255,255,255,0.25)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+  </defs>
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="url(#body)" filter="url(#sh)"/>
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="none" stroke="url(#gold)" stroke-width="3.5"/>
+  <!-- Three reels for color slots -->
+  <rect x="14" y="26" width="28" height="70" rx="7" fill="#0d0308" stroke="#ffa0b8" stroke-width="1.5"/>
+  <rect x="50" y="26" width="28" height="70" rx="7" fill="#0d0308" stroke="#80ffc0" stroke-width="1.5"/>
+  <rect x="86" y="26" width="28" height="70" rx="7" fill="#0d0308" stroke="#80b8ff" stroke-width="1.5"/>
+  <!-- Small gems above -->
+  <polygon points="28,32 35,42 28,52 21,42" fill="url(#gem1)" filter="url(#glow)"/>
+  <polygon points="64,32 71,42 64,52 57,42" fill="url(#gem2)" filter="url(#glow)"/>
+  <polygon points="100,32 107,42 100,52 93,42" fill="url(#gem3)" filter="url(#glow)"/>
+  <!-- Stars in middle -->
+  <text x="28" y="72" text-anchor="middle" font-size="16" fill="#ff3368" filter="url(#glow)">★</text>
+  <text x="64" y="72" text-anchor="middle" font-size="16" fill="#00cc66" filter="url(#glow)">★</text>
+  <text x="100" y="72" text-anchor="middle" font-size="16" fill="#3366ff" filter="url(#glow)">★</text>
+  <!-- Payline -->
+  <line x1="14" y1="63" x2="114" y2="63" stroke="rgba(255,220,130,0.65)" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <!-- Button -->
+  <rect x="34" y="104" width="60" height="9" rx="4.5" fill="url(#gold)" opacity="0.9"/>
+  <!-- Gloss -->
+  <rect x="8" y="10" width="112" height="108" rx="18" fill="url(#gloss)"/>
+</svg>

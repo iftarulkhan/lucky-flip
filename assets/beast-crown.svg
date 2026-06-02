@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Crown symbol">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.55" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#b88400"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#1b1200" stroke="#f6c34a" stroke-width="4"/>
+  <path d="M22 88h84l-8-44-20 20-14-24-14 24-20-20z" fill="url(#g)" stroke="#ffe08a" stroke-width="3"/>
+  <rect x="24" y="88" width="80" height="14" rx="6" fill="#f0b90b" stroke="#ffe9a6" stroke-width="2"/>
+  <circle cx="38" cy="86" r="4" fill="#ff5c5c"/>
+  <circle cx="64" cy="86" r="4" fill="#4fd8ff"/>
+  <circle cx="90" cy="86" r="4" fill="#67ff9b"/>
+</svg>

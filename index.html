@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="title" content="ZyroWin - Premium Gaming App">
+    <meta name="description" content="ZyroWin is a premium real money gaming platform with exciting games and rewards.">
+    <title>ZyroWin - Premium Gaming App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap"></noscript>
+    <style>
+
+        :root {
+            --royal-red: #8B0000;
+            --crimson: #5e0000;
+            --gold: linear-gradient(145deg, #ffdf70, #dbb445, #917427);
+            --gold-solid: #FFD700;
+            --black: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gold-glow: 0 0 15px rgba(212, 175, 55, 0.5);
+            --red-glow: 0 0 15px rgba(139, 0, 0, 0.8);
+            --green-glow: 0 0 15px rgba(0, 255, 0, 0.6);
+            --premium-dark-top: #1a0322;
+            --premium-dark-mid: #120511;
+            --premium-dark-bottom: #06070f;
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            margin: 0; 
+            background: linear-gradient(165deg, var(--premium-dark-top) 0%, var(--premium-dark-mid) 42%, var(--premium-dark-bottom) 100%);
+            color: white; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: pageFadeIn 0.45s ease-out forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* body::before removed for performance */
+
+        h1, h2, h3, .logo { font-family: 'Cinzel', serif; }
+        .gold-text { background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; }
+
+        /* ── PREMIUM VIP HEADER ── */
+        header {
+            position: relative;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #0d0800 0%, #1e1000 32%, #2c1a04 58%, #160900 80%, #0c0700 100%);
+            border-bottom: 1.5px solid rgba(255, 210, 80, 0.55);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+            z-index: 100;
+        }
+        /* headerShine removed — reduce animation count */
+        /* LEFT: VIP Level Badge */
+        .vip-level-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #3a1c00, #6a3700, #3a1c00);
+            border: 1.5px solid rgba(255, 210, 80, 0.75);
+            border-radius: 999px;
+            padding: 6px 13px;
+            box-shadow:
+                inset 0 1px 0 rgba(255,240,180,0.28),
+                inset 0 -2px 6px rgba(0,0,0,0.45),
+                0 0 14px rgba(200,140,30,0.38),
+                0 3px 10px rgba(0,0,0,0.45);
+        }
+        /* crownFloat animation removed for performance */
+        .vip-crown {
+            font-size: 1rem;
+            filter: drop-shadow(0 0 6px rgba(255,220,100,0.85));
+        }
+        .vip-level-text-inner {
+            font-family: 'Cinzel', serif;
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            background: linear-gradient(135deg, #fff8cc, #FFD700, #c99a1e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 4px rgba(255,210,80,0.38));
+        }
+        /* CENTER: Balance Capsule */
+        .balance-capsule {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(145deg, rgba(255,240,180,0.09), rgba(90,52,0,0.28));
+            border: 1.5px solid rgba(255, 210, 80, 0.62);
+            border-radius: 999px;
+            padding: 6px 6px 6px 13px;
+            box-shadow: inset 0 1px 0 rgba(255,248,200,0.18), 0 0 14px rgba(200,150,30,0.24), 0 3px 10px rgba(0,0,0,0.38);
+        }
+        /* coinRotate removed — replaced with static style */
+        .bal-coin-icon {
+            font-size: 1.08rem;
+        }
+        .bal-amount {
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            background: linear-gradient(135deg, #fff8cc, #FFD700, #c99a1e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            min-width: 60px;
+            text-align: center;
+        }
+        /* + Add Funds button */
+        .add-funds-btn {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 220, 100, 0.75);
+            background: linear-gradient(145deg, #ffe55a, #d88c0a, #a86508);
+            color: #1a0800;
+            font-size: 1.3rem;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                inset 0 2px 0 rgba(255,255,220,0.4),
+                inset 0 -2px 5px rgba(100,40,0,0.45),
+                0 0 12px rgba(255,200,60,0.55),
+                0 3px 8px rgba(0,0,0,0.45);
+            transition: transform 0.17s ease, box-shadow 0.17s ease;
+            padding: 0;
+        }
+        .add-funds-btn:hover {
+            transform: scale(1.14);
+            box-shadow:
+                inset 0 2px 0 rgba(255,255,220,0.5),
+                inset 0 -2px 5px rgba(100,40,0,0.5),
+                0 0 24px rgba(255,215,80,0.8),
+                0 5px 16px rgba(0,0,0,0.5);
+        }
+        .add-funds-btn:active {
+            transform: scale(0.9);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.5), 0 0 10px rgba(255,200,60,0.4);
+        }
+        /* LEFT: Menu Button */
+        .menu-btn {
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 210, 80, 0.58);
+            background: linear-gradient(145deg, rgba(255,240,160,0.1), rgba(75,42,0,0.34));
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow:
+                inset 0 1px 0 rgba(255,248,200,0.16),
+                inset 0 -2px 5px rgba(0,0,0,0.36),
+                0 0 12px rgba(180,130,20,0.28),
+                0 3px 10px rgba(0,0,0,0.42);
+            transition: transform 0.17s ease, box-shadow 0.17s ease;
+            padding: 0;
+        }
+        .menu-btn:hover {
+            transform: scale(1.1);
+            box-shadow:
+                inset 0 1px 0 rgba(255,248,200,0.24),
+                0 0 22px rgba(255,215,80,0.65),
+                0 5px 16px rgba(0,0,0,0.48);
+        }
+        .menu-btn:active {
+            transform: scale(0.91);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.42), 0 0 8px rgba(255,200,60,0.35);
+        }
+        .menu-btn span {
+            display: block;
+            width: 18px; height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #FFD700, #c99a1e);
+            box-shadow: 0 0 5px rgba(255,215,0,0.5);
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+        .side-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            display: none;
+            z-index: 998;
+        }
+        .side-menu-overlay.open {
+            display: block;
+        }
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 360px;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 18px 16px 18px;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(255, 215, 90, 0.16), transparent 42%),
+                linear-gradient(165deg, rgba(7, 7, 7, 0.96), rgba(15, 10, 2, 0.98) 65%, rgba(8, 8, 8, 0.96));
+            border: 1px solid rgba(255, 210, 80, 0.42);
+            border-radius: 0 20px 20px 0;
+            box-shadow: 0 0 22px rgba(255, 214, 92, 0.22), 12px 0 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 245, 190, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: left 0.3s ease;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .side-menu.open {
+            left: 0;
+        }
+        .side-menu-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 2px;
+        }
+        .side-menu-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 1.4px;
+            color: #ffe7a1;
+            text-shadow: 0 0 10px rgba(255, 215, 90, 0.28);
+        }
+        .menu-close {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 214, 110, 0.62);
+            background: rgba(255, 214, 110, 0.12);
+            color: #ffd765;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .menu-close:hover {
+            box-shadow: 0 0 14px rgba(255, 215, 90, 0.5);
+        }
+        .menu-close:active {
+            transform: scale(0.97);
+        }
+        .menu-profile-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 16px;
+            padding: 20px 16px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,214,92,0.1));
+            border: 1px solid rgba(255, 214, 110, 0.44);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 22px rgba(255, 214, 92, 0.42), 0 10px 22px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .menu-profile-card:hover {
+            transform: scale(0.99);
+            box-shadow: 0 0 18px rgba(255, 214, 92, 0.45), 0 10px 22px rgba(0,0,0,0.3);
+        }
+        .menu-profile-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 24%, rgba(255, 247, 210, 0.35), rgba(255, 213, 98, 0.18) 45%, rgba(83, 57, 7, 0.92) 100%);
+            border: 1px solid rgba(255, 214, 110, 0.7);
+            box-shadow: 0 0 14px rgba(255, 214, 92, 0.42);
+        }
+        .menu-profile-avatar svg {
+            width: 24px;
+            height: 24px;
+            stroke: #ffeab5;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .menu-profile-meta {
+            min-width: 0;
+        }
+        .menu-user-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.16rem;
+            font-weight: 900;
+            color: #fff1b7;
+            margin-bottom: 3px;
+        }
+        .menu-view-profile {
+            color: rgba(255, 235, 180, 0.86);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .menu-section {
+            margin-top: 4px;
+        }
+        .menu-section-title {
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 229, 155, 0.68);
+            margin: 0 4px 8px;
+        }
+        .menu-actions {
+            display: grid;
+            gap: 10px;
+        }
+        .menu-action-btn {
+            width: 100%;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 214, 110, 0.34);
+            border-radius: 12px;
+            padding: 0 14px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,214,92,0.06));
+            color: #fff4c7;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 22px rgba(0,0,0,0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .menu-action-btn:hover,
+        .menu-action-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 0 15px rgba(255, 215, 90, 0.7), 0 10px 22px rgba(0,0,0,0.26);
+        }
+        .menu-item-icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .menu-action-btn.logout {
+            background: linear-gradient(145deg, rgba(120, 12, 12, 0.9), rgba(188, 34, 34, 0.95));
+            border-color: rgba(255, 120, 120, 0.32);
+            color: #fff0f0;
+        }
+
+        .screen { padding: 20px; flex: 1; padding-bottom: 90px; text-align: center; }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            border: 1px solid rgba(219, 180, 69, 0.45);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* JACKPOT BANNER */
+        .jackpot-banner {
+            position: relative;
+            background: linear-gradient(100deg, rgba(105, 18, 16, 0.94), rgba(186, 43, 13, 0.9) 50%, rgba(92, 8, 15, 0.94));
+            border: 2px solid rgba(255, 215, 0, 0.95);
+            border-radius: 22px;
+            padding: 20px 18px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: var(--red-glow), 0 0 30px rgba(255,215,0,0.25);
+        }
+        .jackpot-banner::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.22), transparent 65%);
+            transform: translateX(-120%);
+            animation: shineSweep 4.6s linear infinite;
+            pointer-events: none;
+        }
+        .jackpot-banner > * { position: relative; z-index: 1; }
+        @keyframes shineSweep {
+            0% { transform: translateX(-120%); }
+            55%, 100% { transform: translateX(140%); }
+        }
+        /* bannerPulse removed — was animating box-shadow (expensive) */
+        .jackpot-amount {
+            font-size: clamp(2.2rem, 8vw, 3.15rem);
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: #ffd447;
+            font-family: 'Cinzel';
+            text-shadow: 0 0 10px rgba(255, 210, 75, 0.82), 0 0 26px rgba(255, 185, 10, 0.78), 0 0 45px rgba(255, 164, 20, 0.38);
+            transform-origin: center;
+            animation: jackpotBreathe 1.6s ease-in-out infinite;
+            transition: filter 0.28s ease;
+            will-change: transform;
+        }
+        .jackpot-amount.bump {
+            animation: jackpotBump 0.34s ease-out;
+            filter: drop-shadow(0 0 15px rgba(255, 230, 115, 0.82));
+        }
+        @keyframes jackpotBreathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        @keyframes jackpotBump {
+            0% { transform: scale(1); }
+            55% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* BONUS SECTION */
+        .bonus-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 18% 16%, rgba(255,246,185,0.2), transparent 48%),
+                linear-gradient(145deg, #1e0f02 0%, #3d1f04 30%, #6b3a08 58%, #3d1f04 80%, #1e0f02 100%);
+            border: 2px solid rgba(255, 214, 100, 0.9);
+            box-shadow: 0 0 22px rgba(212, 168, 44, 0.45), 0 14px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        /* Floating shine sweep */
+        .bonus-card::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -100%;
+            width: 55%;
+            height: 220%;
+            background: linear-gradient(108deg,
+                transparent 0%,
+                rgba(255, 248, 200, 0.16) 40%,
+                rgba(255, 224, 140, 0.32) 50%,
+                rgba(255, 248, 200, 0.14) 60%,
+                transparent 100%);
+            transform: rotate(12deg);
+            animation: bonusShine 4.8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Sparkle particles */
+        .bonus-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 12% 22%, rgba(255,255,255,0.55) 0 2px, transparent 3px),
+                radial-gradient(circle at 88% 18%, rgba(255,232,120,0.6) 0 2px, transparent 3px),
+                radial-gradient(circle at 22% 78%, rgba(255,220,100,0.55) 0 2px, transparent 3px),
+                radial-gradient(circle at 78% 72%, rgba(255,255,255,0.5) 0 2px, transparent 3px),
+                radial-gradient(circle at 50% 90%, rgba(255,232,130,0.5) 0 2px, transparent 3px);
+            animation: bonusSparkle 2.4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bonus-card > * { position: relative; z-index: 1; }
+        /* bonusGoldPulse removed — was animating box-shadow */
+        @keyframes bonusShine {
+            0%, 55%  { left: -110%; opacity: 0; }
+            65%      { opacity: 1; }
+            100%     { left: 160%; opacity: 0; }
+        }
+        @keyframes bonusSparkle {
+            0%, 100% { opacity: 0.4; }
+            50%      { opacity: 0.9; }
+        }
+        .bonus-logo-image {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 10px;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 15px 0;
+            margin: 20px 0;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-tab {
+            background: linear-gradient(155deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+            border: 1px solid rgba(219, 180, 69, 0.55);
+            border-radius: 999px;
+            padding: 10px 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+        .cat-tab:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        .cat-tab.active {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 8px rgba(255, 220, 85, 0.8), 0 0 20px rgba(212,175,55,0.65);
+            transform: translateY(-2px);
+        }
+
+        /* FAVORITES */
+        .favorites-section { margin-top: 20px; }
+        .favorite-heart { position: absolute; top: 8px; left: 8px; z-index: 4; font-size: 1.4rem; color: rgba(255,255,255,0.55); cursor: pointer; transition: color 0.3s, transform 0.2s; }
+        .favorite-heart:hover { transform: scale(1.2); }
+        .favorite-heart.active { color: #ff3355; animation: heartBeat 0.6s; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        .game-card { 
+            position: relative;
+            background: #0a0305;
+            border: 1.5px solid rgba(255, 208, 102, 0.8);
+            border-radius: 18px;
+            height: 160px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: stretch; 
+            justify-content: flex-end;
+            transition: transform 0.25s cubic-bezier(.2,.8,.2,1);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 18px rgba(180, 120, 20, 0.15);
+            will-change: transform;
+            contain: layout style paint;
+        }
+        /* Full-bleed background image */
+        .game-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: inherit;
+            z-index: 0;
+            transition: transform 0.35s ease;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .game-card:hover .game-bg { transform: scale(1.08); }
+        /* Dark gradient overlay for text legibility */
+        .game-card-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.04) 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        /* Text overlay at card bottom */
+        .game-card-content {
+            position: relative;
+            z-index: 2;
+            padding: 8px 10px 12px;
+            text-align: center;
+            width: 100%;
+        }
+        .game-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1px solid rgba(255, 228, 140, 0.4);
+            pointer-events: none;
+            z-index: 5;
+        }
+        /* .game-card::after shine removed for performance */
+        @keyframes cardShine { 0%,100%{} }
+        .game-card:hover {
+            transform: translateY(-6px) scale(1.04);
+            border-color: rgba(255, 232, 150, 1);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 210, 80, 0.35);
+        }
+        .game-card:active {
+            transform: scale(0.97);
+            border-color: var(--gold-solid);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 9px;
+            right: 9px;
+            z-index: 4;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            letter-spacing: 0.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.4);
+            white-space: nowrap;
+        }
+        .badge.right { right: 9px; left: auto; }
+        .badge.left  { left: 9px; right: auto; }
+        .badge.hot {
+            background: linear-gradient(135deg, #ff6a3d 0%, #e01830 100%);
+            color: #fff8f0;
+            box-shadow: 0 0 10px rgba(255, 80, 50, 0.6);
+        }
+        .badge.new {
+            background: linear-gradient(135deg, #c97bff 0%, #7b3de0 100%);
+            color: #fff8f0;
+            box-shadow: 0 0 10px rgba(168, 90, 255, 0.55);
+        }
+        .badge.vip {
+            background: linear-gradient(135deg, #ffe880 0%, #d4a020 100%);
+            color: #3a1a00;
+            box-shadow: 0 0 10px rgba(255, 220, 80, 0.65);
+        }
+        /* badgePulse removed for performance */
+
+        .game-icon-wrap {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 30% 22%, rgba(255,233,182,0.26), transparent 45%),
+                linear-gradient(165deg, rgba(121, 14, 28, 0.95), rgba(70, 8, 18, 0.96) 58%, rgba(178, 128, 44, 0.95));
+            border: 3px solid rgba(255, 216, 120, 0.8);
+            box-shadow:
+                inset 0 10px 14px rgba(255,230,176,0.12),
+                inset 0 -12px 16px rgba(22,0,0,0.48),
+                0 12px 24px rgba(0,0,0,0.45),
+                0 0 22px rgba(255, 195, 72, 0.42),
+                0 0 18px rgba(188, 24, 40, 0.36);
+            transform-style: preserve-3d;
+            animation: iconFloat 3.2s ease-in-out infinite, iconGlowPulse 2.2s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            isolation: isolate;
+        }
+        .game-icon-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(140deg, rgba(255,255,255,0.28), transparent 45%, transparent 62%, rgba(255,255,255,0.1));
+            pointer-events: none;
+        }
+        .game-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 206, 86, 0.34), rgba(195, 24, 40, 0.22) 42%, transparent 65%);
+            z-index: -1;
+            filter: blur(7px);
+            pointer-events: none;
+        }
+        .game-icon-img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            transform: translateZ(10px);
+            filter: drop-shadow(0 0 10px rgba(255, 210, 98, 0.78)) drop-shadow(0 0 12px rgba(192, 24, 40, 0.45)) drop-shadow(0 7px 6px rgba(0,0,0,0.35));
+            user-select: none;
+            pointer-events: none;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        .game-card:hover .game-icon-img { transform: translateZ(14px) scale(1.1); }
+        .icon-shadow {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: -7px;
+            height: 10px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 70%);
+            filter: blur(2px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .mini-play {
+            position: absolute;
+            left: -4px;
+            bottom: -3px;
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-size: 0.75rem;
+            color: #100905;
+            background: linear-gradient(135deg, #ffd75d, #ffac2f);
+            border: 1px solid rgba(255,255,255,0.55);
+            box-shadow: 0 0 12px rgba(255, 185, 72, 0.75), 0 5px 10px rgba(0,0,0,0.38);
+            z-index: 3;
+        }
+        .game-card:hover .game-icon-wrap {
+            transform: translateY(-2px) scale(1.1) rotateX(6deg);
+            box-shadow: inset 0 2px 12px rgba(255,231,182,0.18), 0 12px 28px rgba(0,0,0,0.45), 0 0 30px rgba(255, 205, 102, 0.56), 0 0 22px rgba(199, 24, 42, 0.46);
+        }
+
+        .game-icon-wrap.vip {
+            background: radial-gradient(circle at 35% 20%, rgba(255, 243, 203, 0.34), rgba(246, 195, 92, 0.22) 45%, rgba(96, 43, 11, 0.85) 100%);
+            border-color: rgba(255, 217, 126, 0.82);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.4), 0 0 26px rgba(255, 210, 100, 0.55);
+        }
+        .game-icon-wrap.hot {
+            background: radial-gradient(circle at 35% 20%, rgba(255, 239, 214, 0.35), rgba(255, 98, 76, 0.25) 45%, rgba(78, 8, 16, 0.86) 100%);
+            border-color: rgba(255, 167, 113, 0.78);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.15), 0 10px 22px rgba(0,0,0,0.42), 0 0 24px rgba(255, 104, 84, 0.5), 0 0 18px rgba(255, 191, 98, 0.34);
+        }
+        .game-icon-wrap.new {
+            background: radial-gradient(circle at 35% 20%, rgba(255, 237, 209, 0.34), rgba(162, 98, 255, 0.28) 45%, rgba(58, 18, 92, 0.86) 100%);
+            border-color: rgba(214, 165, 255, 0.76);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.42), 0 0 22px rgba(172, 108, 255, 0.46), 0 0 16px rgba(255, 204, 100, 0.34);
+        }
+        .game-icon-wrap.slot,
+        .game-icon-wrap.luckygridslots {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.32), rgba(255, 88, 88, 0.24) 45%, rgba(43, 5, 14, 0.84) 100%);
+            border-color: rgba(255, 145, 145, 0.72);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.14), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(255, 95, 95, 0.36);
+        }
+        .game-icon-wrap.coin { border-color: rgba(255, 206, 103, 0.8); }
+        .game-icon-wrap.wheel {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.35), rgba(111, 165, 255, 0.26) 45%, rgba(10, 18, 42, 0.85) 100%);
+            border-color: rgba(129, 190, 255, 0.72);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(96, 170, 255, 0.4);
+        }
+        .game-icon-wrap.snake {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.3), rgba(84, 255, 123, 0.2) 45%, rgba(7, 38, 23, 0.85) 100%);
+            border-color: rgba(120, 255, 160, 0.7);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.14), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(98, 255, 145, 0.36);
+        }
+        .game-icon-wrap.dice {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.4), rgba(255, 255, 255, 0.16) 45%, rgba(35, 35, 45, 0.86) 100%);
+            border-color: rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.2), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(255, 255, 255, 0.26);
+        }
+        .game-icon-wrap.gem {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.35), rgba(170, 110, 255, 0.24) 45%, rgba(19, 8, 44, 0.86) 100%);
+            border-color: rgba(200, 155, 255, 0.72);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(194, 135, 255, 0.4);
+        }
+        .game-icon-wrap.treasure {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.34), rgba(140, 210, 255, 0.24) 45%, rgba(9, 18, 52, 0.86) 100%);
+            border-color: rgba(150, 218, 255, 0.76);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.16), 0 10px 22px rgba(0,0,0,0.4), 0 0 24px rgba(120, 200, 255, 0.42);
+        }
+        .game-icon-wrap.abc {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.34), rgba(255, 145, 200, 0.22) 45%, rgba(45, 9, 32, 0.85) 100%);
+            border-color: rgba(255, 170, 220, 0.72);
+        }
+        .game-icon-wrap.color {
+            background: radial-gradient(circle at 35% 20%, rgba(255,255,255,0.35), rgba(85, 255, 240, 0.22) 45%, rgba(9, 32, 44, 0.86) 100%);
+            border-color: rgba(120, 255, 246, 0.72);
+        }
+        .game-icon-wrap.beast {
+            background: radial-gradient(circle at 35% 20%, rgba(255, 248, 220, 0.38), rgba(255, 168, 66, 0.28) 38%, rgba(133, 24, 16, 0.8) 66%, rgba(29, 6, 7, 0.92) 100%);
+            border-color: rgba(255, 201, 102, 0.82);
+            box-shadow:
+                inset 0 2px 12px rgba(255,255,255,0.18),
+                0 10px 22px rgba(0,0,0,0.42),
+                0 0 28px rgba(255, 176, 74, 0.54),
+                0 0 20px rgba(255, 96, 52, 0.38);
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 0 10px rgba(0,0,0,0.22);
+        }
+        .tag.hot {
+            color: #fff6ea;
+            background: linear-gradient(135deg, #ff884d, #cf2034);
+            box-shadow: 0 0 14px rgba(255, 115, 76, 0.42), 0 0 18px rgba(201, 25, 45, 0.3);
+        }
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.94rem;
+            letter-spacing: 0.3px;
+            color: #fff8d8;
+            text-shadow:
+                0 0 12px rgba(255, 220, 100, 0.7),
+                0 0 24px rgba(255, 180, 50, 0.3),
+                0 2px 6px rgba(0, 0, 0, 0.85);
+            display: block;
+            line-height: 1.25;
+        }
+        .game-card-meta {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255, 220, 140, 0.75);
+            letter-spacing: 0.2px;
+            margin-top: 3px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+        }
+        /* iconFloat & iconGlowPulse removed — .game-icon-wrap is unused */
+
+
+        .btn-gold {
+            background: var(--gold);
+            color: black;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: var(--gold-glow);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212,175,55,0.6); }
+        .btn-gold:active { transform: scale(0.98); }
+
+        .nav-link,
+        .favorite-heart,
+        .btn-gold,
+        .game-card,
+        .cat-tab,
+        .jackpot-banner {
+            transition-timing-function: cubic-bezier(.2,.8,.2,1);
+        }
+
+        .vip-status-card {
+            position: relative;
+            margin-bottom: 18px;
+            padding: 16px 18px;
+            text-align: left;
+            border-radius: 22px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(155, 255, 190, 0.12), transparent 32%),
+                radial-gradient(circle at 85% 70%, rgba(255, 215, 110, 0.12), transparent 36%),
+                linear-gradient(145deg, rgba(5, 20, 10, 0.94), rgba(8, 10, 10, 0.96) 55%, rgba(18, 26, 18, 0.96));
+            border: 1px solid rgba(255, 214, 110, 0.42);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 245, 196, 0.12),
+                inset 0 -10px 20px rgba(0, 0, 0, 0.24),
+                0 12px 30px rgba(0, 0, 0, 0.34),
+                0 0 18px rgba(255, 214, 92, 0.16);
+        }
+        .vip-status-card::before {
+            content: '';
+            position: absolute;
+            top: -35%;
+            left: -70%;
+            width: 48%;
+            height: 180%;
+            background: linear-gradient(115deg, transparent, rgba(255,255,255,0.12), rgba(255,226,138,0.18), transparent);
+            transform: rotate(12deg);
+            animation: vipCardShine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes vipCardShine {
+            0%, 48% { left: -70%; opacity: 0; }
+            58% { opacity: 1; }
+            100% { left: 140%; opacity: 0; }
+        }
+        .vip-status-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .vip-status-icon {
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 30% 25%, rgba(255,250,220,0.36), rgba(255,213,98,0.18) 45%, rgba(86,56,5,0.96) 100%);
+            border: 2px solid rgba(255, 216, 120, 0.74);
+            box-shadow: inset 0 2px 8px rgba(255,255,255,0.16), 0 10px 18px rgba(0,0,0,0.3), 0 0 20px rgba(255, 214, 92, 0.3);
+            color: #fff2b3;
+            font-size: 1.45rem;
+            text-shadow: 0 0 10px rgba(255, 214, 92, 0.5);
+        }
+        .vip-status-title {
+            font-size: 0.78rem;
+            letter-spacing: 1.6px;
+            color: rgba(255,225,145,0.76);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .vip-status-subtext {
+            font-family: 'Cinzel', serif;
+            font-size: 1.08rem;
+            color: #fff1b7;
+            text-shadow: 0 0 10px rgba(255, 215, 90, 0.2);
+        }
+
+        nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 88px;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+            background: linear-gradient(180deg, rgba(18, 14, 10, 0.92), rgba(0, 0, 0, 0.96));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1.5px solid rgba(255, 214, 110, 0.46);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            box-shadow: 0 -12px 30px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,245,196,0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .nav-link {
+            flex: 1;
+            min-width: 0;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 18px;
+            color: rgba(255, 235, 182, 0.62);
+            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, color 0.22s ease, background 0.22s ease;
+            transform-origin: center bottom;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #ffe39b;
+        }
+        .nav-link:active {
+            transform: translateY(1px) scale(0.97);
+        }
+        .nav-link.active {
+            background: linear-gradient(145deg, rgba(255,224,130,0.16), rgba(95,55,6,0.28));
+            color: #fff0b4;
+            box-shadow: inset 0 1px 0 rgba(255,245,196,0.16), 0 0 18px rgba(255,214,92,0.22);
+            transform: translateY(-5px) scale(1.04);
+        }
+        /* activeNavPulse removed — was animating box-shadow */
+        .nav-icon-shell {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,214,92,0.08));
+            border: 1px solid rgba(255, 214, 110, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 14px rgba(0,0,0,0.24);
+            flex-shrink: 0;
+        }
+        .nav-link.active .nav-icon-shell {
+            background: radial-gradient(circle at 30% 25%, rgba(255,250,220,0.28), rgba(255,213,98,0.16) 45%, rgba(86,56,5,0.8) 100%);
+            border-color: rgba(255, 216, 120, 0.55);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 14px rgba(255,214,92,0.28), 0 10px 16px rgba(0,0,0,0.26);
+        }
+        .nav-icon-svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.1;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 6px rgba(255,214,92,0.18));
+        }
+        .nav-label {
+            max-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 0;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            transition: max-width 0.22s ease, opacity 0.18s ease;
+        }
+        .nav-link.active .nav-label {
+            max-width: 72px;
+            opacity: 1;
+        }
+
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+        .p-coin { position: absolute; color: gold; font-size: 20px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .back-btn { position: fixed; top: 20px; left: 20px; background: rgba(0,0,0,0.7); border: 1px solid #dbb445; color: white; padding: 10px 15px; border-radius: 25px; text-decoration: none; font-weight: 600; box-shadow: var(--gold-glow); z-index: 1001; transition: 0.3s; }
+        .back-btn:hover { box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+
+        .hidden { display: none; }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .games-category { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<header id="app-header" style="display: none;">
+
+    <!-- LEFT: Menu Button -->
+    <button class="menu-btn" onclick="playButtonSound(); toggleSideMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- CENTER: Balance Capsule -->
+    <div class="balance-capsule">
+        <span class="bal-coin-icon">🪙</span>
+        <span class="bal-amount walletBalance" id="bal-top">₹0</span>
+        <button class="add-funds-btn" onclick="playButtonSound(); window.location.href='wallet.html'" title="Add Funds">+</button>
+    </div>
+
+    <!-- RIGHT: VIP Level Badge -->
+    <div class="vip-level-badge">
+        <span class="vip-crown">👑</span>
+        <span class="vip-level-text-inner" id="vip-level-text">VIP 1</span>
+    </div>
+
+</header>
+
+<div class="side-menu-overlay" id="side-menu-overlay" onclick="closeSideMenu()"></div>
+<aside class="side-menu" id="side-menu" aria-hidden="true">
+    <div class="side-menu-head">
+        <div class="side-menu-title">VIP MENU</div>
+        <button class="menu-close" onclick="closeSideMenu()" aria-label="Close menu">✕</button>
+    </div>
+    <div class="menu-profile-card" onclick="openMenuLink('profile.html')" role="button" aria-label="View profile">
+        <div class="menu-profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 19c1.8-3 4.2-4.5 7-4.5s5.2 1.5 7 4.5"></path>
+            </svg>
+        </div>
+        <div class="menu-profile-meta">
+            <div class="menu-user-name" id="menu-user-name">IFTARUL</div>
+            <div class="menu-view-profile">View Profile</div>
+        </div>
+    </div>
+
+    <div class="menu-section">
+        <div class="menu-section-title">Account</div>
+        <div class="menu-actions">
+            <button class="menu-action-btn" onclick="openMenuLink('profile.html')">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 19c1.8-3 4.2-4.5 7-4.5s5.2 1.5 7 4.5"></path></svg>
+                <span>Profile</span>
+            </button>
+            <button class="menu-action-btn" onclick="openSettings()">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"></path></svg>
+                <span>Settings</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-section">
+        <div class="menu-section-title">Legal</div>
+        <div class="menu-actions">
+            <button class="menu-action-btn" onclick="openPrivacyPolicy()">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.6-7 10-3.8-1.4-7-5-7-10V6l7-3z"></path><path d="M9.5 12.5l1.8 1.8 3.4-3.4"></path></svg>
+                <span>Privacy Policy</span>
+            </button>
+            <button class="menu-action-btn" onclick="openTerms()">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"></path><path d="M15 3v5h5"></path><path d="M10 13h6M10 17h6"></path></svg>
+                <span>Terms &amp; Conditions</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-section">
+        <div class="menu-section-title">Other</div>
+        <div class="menu-actions">
+            <button class="menu-action-btn" onclick="openSupport()">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"></path><path d="M4 12v4a2 2 0 0 0 2 2h2v-6H6a2 2 0 0 0-2 2z"></path><path d="M20 12v4a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2z"></path><path d="M12 20h3"></path></svg>
+                <span>Help / Support</span>
+            </button>
+            <button class="menu-action-btn logout" onclick="logoutUser()">
+                <svg class="menu-item-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path><path d="M14 17l5-5-5-5"></path><path d="M19 12H9"></path></svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+</aside>
+
+<div id="auth-screen" class="screen" style="padding-top: 100px;">
+    <h1 class="gold-text" style="font-size: 3rem; margin: 0;">ZYROWIN</h1>
+    <h1 class="gold-text" style="font-size: 1.1rem; margin-top: 4px; letter-spacing: 6px;">PREMIUM GAMING</h1>
+    <div style="color: #dbb445; letter-spacing: 5px; margin-bottom: 40px;">REAL MONEY LOUNGE</div>
+    
+    <div class="glass-card">
+        <div style="font-size: 1.05rem; color: #fff2bf; margin-bottom: 12px; font-weight: 700;">Secure VIP Access Required</div>
+        <p style="color: rgba(255,235,180,0.82); margin: 0 0 18px; line-height: 1.5;">Login or create your premium casino account to unlock the full lounge.</p>
+        <button class="btn-gold" onclick="playButtonSound(); login()" style="width:100%; margin-bottom:12px;">🔐 LOGIN</button>
+        <button class="btn-gold" onclick="playButtonSound(); window.location.href='signup.html'" style="width:100%; background:linear-gradient(145deg,#fff1a8,#d4a83c,#7e5d19); color:#1c1200;">✨ CREATE ACCOUNT</button>
+    </div>
+</div>
+
+<div id="home-screen" class="screen" style="display: none;">
+    <div class="vip-status-card">
+        <div class="vip-status-row">
+            <div class="vip-status-icon">👑</div>
+            <div>
+                <div class="vip-status-title">ACTIVE VIP ACCOUNT</div>
+                <div id="welcome-text" class="vip-status-subtext">VIP Access Enabled</div>
+            </div>
+        </div>
+    </div>
+    <!-- JACKPOT BANNER -->
+    <div class="jackpot-banner">
+        <h2 style="margin: 0 0 10px; font-size: 1.5rem;">🔥 LIVE JACKPOT</h2>
+        <div class="jackpot-amount" id="jackpot-amount">₹1,00,000+</div>
+        <p style="margin: 10px 0 0 0; font-size: 1rem; opacity: 0.9;">100% Random & Provably Fair</p>
+    </div>
+
+    <!-- ZYROWIN LOGO SECTION -->
+    <div class="bonus-card" style="border-radius:20px; padding:14px 14px 18px; text-align:center; overflow:visible;">
+        <img class="bonus-logo-image" src="assets/zyrowin-logo.jpg" alt="ZyroWin logo" loading="lazy">
+        <div class="bonus-title">✨ SPECIAL BONUS</div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories" id="categories">
+        <div class="cat-tab active" onclick="switchCategory('all', this)">ALL</div>
+        <div class="cat-tab" onclick="switchCategory('slots', this)">SLOTS</div>
+        <div class="cat-tab" onclick="switchCategory('cards', this)">CARDS</div>
+        <div class="cat-tab" onclick="switchCategory('hot', this)">HOT 🔥</div>
+        <div class="cat-tab" onclick="switchCategory('new', this)">NEW ✨</div>
+    </div>
+
+    <!-- GAMES GRID -->
+    <div class="games-grid" id="games-grid">
+        <!-- Games populated by JS -->
+    </div>
+
+    <!-- FAVORITES SECTION -->
+    <div class="favorites-section glass-card">
+        <h4 class="gold-text" style="margin-top: 0;">❤️ FAVORITE GAMES</h4>
+        <div id="favorites-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+            <p style="color: #aaa; text-align: center;">No favorites yet!</p>
+        </div>
+    </div>
+</div>
+
+<div id="navbar-container" style="display: none;"></div>
+
+<script src="assets/auth.js"></script>
+<script src="assets/wallet.js"></script>
+<!-- sounds.js temporarily disabled to prevent potential crashes -->
+<script>
+let state = {
+    username: '',
+    phone: '',
+    vipLevel: 1,
+    winStreak: 0,
+    dailyLastClaim: 0,
+    totalWins: 0,
+    totalLosses: 0,
+    soundEnabled: true,
+    vibrateEnabled: true,
+    favorites: [],
+    currentJackpot: 100000
+};
+
+let currentCategory = 'all';
+const games = [
+    {id: 'royalslots', name: 'Royal Slots', icon: '🎰', payout: '500x', min: '10', tags: ['all', 'slots', 'hot', 'vip'], badge: 'VIP 💎'},
+    {id: 'beastslots', route: 'beastslots.html', name: 'Royal Beast Slots', icon: '🐅', payout: '6 Lines | Beast Theme', min: '₹10', tags: ['all', 'slots', 'new', 'hot'], badge: 'NEW ✨', secondaryBadge: 'HOT 🔥'},
+    {id: 'flip', name: 'ZyroWin Flip', icon: '🪙', payout: '1.95x', min: '10', tags: ['all', 'cards', 'hot'], badge: 'HOT 🔥'},
+    {id: 'zyrowinslots', route: 'zyrowin-slots.html', name: 'ZyroWin Premium Slots', icon: 'premiumslots', payout: 'Premium 3D Slot', min: '20', tags: ['all', 'slots', 'new', 'vip'], badge: 'PREMIUM ✨', description: 'Premium 3D Slot Game'},
+    {id: 'bet', name: 'ZyroWin Bet', icon: '🎰', payout: '10x max', min: '50', tags: ['all', 'slots', 'vip'], badge: 'VIP 💎'},
+    {id: 'spin', name: 'Spin Wheel', icon: '🎡', payout: 'Jackpot', min: '20', tags: ['all', 'slots', 'hot'], badge: 'JACKPOT 🎁'},
+    {id: 'colorslots', name: 'Color Slots', icon: '🌈', payout: '20x Diamond', min: '1', tags: ['all', 'slots', 'new', 'hot'], badge: 'NEW ✨'},
+    {id: 'luckygridslots', name: 'ZyroWin Grid Slots', icon: '🧩', payout: 'Grid + Special', min: '1', tags: ['all', 'slots', 'new', 'hot'], badge: 'NEW ✨'},
+    {id: 'color', name: 'Color Trading', icon: '🎨', payout: '4.5x Violet', min: '25', tags: ['all', 'new'], badge: 'NEW ✨'},
+    {id: 'abc', name: 'ABC Trading', icon: '🔤', payout: '3.5x B', min: '25', tags: ['all', 'new', 'hot'], badge: 'NEW ✨'},
+    {id: 'snake', name: 'Snake Path', icon: '🐍', payout: '2.8x Path', min: '20', tags: ['all', 'cards', 'new'], badge: 'LIVE 🐍'},
+    {id: 'dice', name: 'Dice Roll', icon: '🎲', payout: '6x', min: '15', tags: ['all', 'hot'], badge: 'HOT 🔥'},
+    {id: 'colorpatti', route: 'colorpatti.html', name: 'Color Patti', icon: '🎴', payout: '2x Quick Win', min: '10', tags: ['all', 'cards', 'new'], badge: 'NEW ✨'},
+    {id: 'treasure', name: 'Treasure Hunt', icon: '💎', payout: 'Cashout', min: '10', tags: ['all', 'cards', 'risk'], badge: 'RISK 💣'}
+];
+
+// Load state
+function loadState() {
+    LuckyAuth.hydrateState(state, 'login.html');
+}
+
+function saveState() {
+    if (typeof window.syncStateBalanceFromWallet === 'function') window.syncStateBalanceFromWallet(state);
+    LuckyAuth.persistState(state);
+}
+
+function updateUI() {
+    try {
+        // Use wallet.js for balance - this is the single source of truth
+        const walletData = window.getWallet ? window.getWallet() : { balance: 0 };
+        safeText('bal-top', `₹${Math.floor(walletData.balance).toLocaleString()}`);
+        safeText('vip-level-text', `VIP ${state.vipLevel}`);
+        safeText('jackpot-amount', `₹${state.currentJackpot.toLocaleString()}+`);
+
+        try {
+          renderGames();
+          renderFavorites();
+        } catch(e) {
+          console.warn('Render games/favorites partial fail:', e);
+        }
+    } catch (e) {
+        console.warn('UI update partial failure:', e);
+    }
+}
+
+function safeText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function animateJackpotDisplay(targetValue) {
+    const jackpotEl = document.getElementById('jackpot-amount');
+    if (!jackpotEl) return;
+
+    const currentText = jackpotEl.textContent || '';
+    const numericPart = currentText.replace(/[^\d]/g, '');
+    const currentValue = Number(numericPart || state.currentJackpot || 100000);
+    const duration = 1200;
+    const startTime = performance.now();
+
+    jackpotEl.classList.remove('bump');
+    void jackpotEl.offsetWidth;
+    jackpotEl.classList.add('bump');
+
+    const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(currentValue + (targetValue - currentValue) * eased);
+        jackpotEl.textContent = `₹${value.toLocaleString()}+`;
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        }
+    };
+
+    requestAnimationFrame(step);
+}
+
+function playButtonSound() {
+  if (navigator.vibrate) navigator.vibrate(50);
+}
+
+function login() {
+    window.location.href = 'login.html';
+}
+
+function syncHeaderUser() {
+    safeText('menu-user-name', (state.username || 'IFTARUL').toUpperCase());
+}
+
+function showHomeScreen() {
+    try {
+        safeText('welcome-text', 'VIP Access Enabled');
+        const authScreen = document.getElementById('auth-screen');
+        if (authScreen) authScreen.style.display = 'none';
+        
+        const appHeader = document.getElementById('app-header');
+        if (appHeader) appHeader.style.display = 'flex';
+        
+        const homeScreen = document.getElementById('home-screen');
+        if (homeScreen) homeScreen.style.display = 'block';
+        
+        const navbarContainer = document.getElementById('navbar-container');
+        if (navbarContainer) navbarContainer.style.display = 'block';
+        
+        syncHeaderUser();
+        updateUI();
+    } catch (e) {
+        console.warn('showHomeScreen error:', e);
+    }
+}
+
+function switchCategory(cat, tabEl) {
+    playButtonSound();
+    currentCategory = cat;
+    document.querySelectorAll('.cat-tab').forEach(tab => tab.classList.remove('active'));
+    if (tabEl) tabEl.classList.add('active');
+    renderGames();
+}
+
+function toggleFavorite(gameId) {
+    playButtonSound();
+    const index = state.favorites.indexOf(gameId);
+    if (index > -1) {
+        state.favorites.splice(index, 1);
+    } else {
+        state.favorites.push(gameId);
+    }
+    saveState();
+    renderGames();
+    renderFavorites();
+}
+
+function iconShellClass(gameId) {
+    const classes = {
+        royalslots: 'slot',
+        beastslots: 'beast',
+        flip: 'coin',
+        bet: 'slot',
+        spin: 'wheel',
+        colorslots: 'gem',
+        luckygridslots: 'luckygridslots',
+        color: 'color',
+        abc: 'abc',
+        snake: 'snake',
+        dice: 'dice',
+        colorpatti: 'cards',
+        treasure: 'treasure'
+    };
+    return classes[gameId] || 'new';
+}
+
+function premiumBadgeType(game) {
+    if (game.badge.includes('VIP')) return 'vip';
+    if (game.badge.includes('HOT') || game.badge.includes('JACKPOT') || game.tags.includes('hot')) return 'hot';
+    return 'new';
+}
+
+function premiumBadgeText(game) {
+    const type = premiumBadgeType(game);
+    if (type === 'vip') return 'VIP 💎';
+    if (type === 'hot') return 'HOT 🔥';
+    return 'NEW ✨';
+}
+
+function badgeSideClass(gameId) {
+    return gameId.length % 2 === 0 ? 'left' : 'right';
+}
+
+function gameIconUrl(gameId) {
+    const iconMap = {
+        royalslots:      'assets/royal-slots.svg',
+        beastslots:      'assets/royal-beast-slots.svg',
+        flip:            'assets/zyrowin-flip.svg',
+        zyrowinslots:    'assets/zyrowin-premium-slots.svg',
+        bet:             'assets/zyrowin-bet.svg',
+        spin:            'assets/spin-wheel.svg',
+        colorslots:      'assets/color-slots.svg',
+        luckygridslots:  'assets/zyrowin-grid-slots.svg',
+        color:           'assets/color-trading.svg',
+        abc:             'assets/abc-trading.svg',
+        snake:           'assets/snake-path.svg',
+        dice:            'assets/dice-roll.svg',
+        colorpatti:      'assets/color-patti.svg',
+        treasure:        'assets/treasure-hunt.svg'
+    };
+    return iconMap[gameId] || 'assets/zyrowin-flip.svg';
+}
+
+function renderGames() {
+    const grid = document.getElementById('games-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    games.filter(game => currentCategory === 'all' || game.tags.includes(currentCategory)).forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        const badgeToneClass = premiumBadgeType(game);
+        const badgeText = premiumBadgeText(game);
+        const badgeSide = badgeSideClass(game.id);
+        const gameSpecificClass = iconShellClass(game.id);
+        const targetHref = game.route || `${game.id}.html`;
+        card.onclick = () => playButtonSound() || (saveState(), location.href = targetHref);
+        card.innerHTML = `
+            <img class="game-bg" src="${gameIconUrl(game.id)}" alt="${game.name}" loading="lazy" decoding="async">
+            <div class="game-card-overlay"></div>
+            <div class="badge ${badgeToneClass} right">${badgeText}</div>
+            <div class="game-card-content">
+                <span class="game-title">${game.name}</span>
+                <span class="game-card-meta">${game.payout} &nbsp;·&nbsp; Min ₹${game.min}</span>
+                ${game.secondaryBadge ? `<span class="tag hot" style="margin-top:4px;">${game.secondaryBadge}</span>` : ''}
+            </div>
+            <span class="favorite-heart" onclick="event.stopPropagation(); toggleFavorite('${game.id}');" title="Favorite">♥</span>
+        `;
+        if (state.favorites.includes(game.id)) card.querySelector('.favorite-heart').classList.add('active');
+        grid.appendChild(card);
+    });
+}
+
+function renderFavorites() {
+    const grid = document.getElementById('favorites-grid');
+    if (!grid) return;
+    if (state.favorites.length === 0) {
+        grid.innerHTML = '<p style="color: #aaa; text-align: center;">No favorites yet!</p>';
+        return;
+    }
+    grid.innerHTML = '';
+    state.favorites.slice(0, 4).forEach(gameId => {
+        const game = games.find(g => g.id === gameId);
+        if (game) {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.style.height = '120px';
+            const badgeToneClass = premiumBadgeType(game);
+            const badgeText = premiumBadgeText(game);
+            const badgeSide = badgeSideClass(game.id);
+            const gameSpecificClass = iconShellClass(game.id);
+            const targetHref = game.route || `${game.id}.html`;
+            card.onclick = () => playButtonSound() || (saveState(), location.href = targetHref);
+            card.innerHTML = `
+                <img class="game-bg" src="${gameIconUrl(game.id)}" alt="${game.name}" loading="lazy" decoding="async">
+                <div class="game-card-overlay"></div>
+                <div class="badge ${badgeToneClass} right" style="font-size:0.56rem;padding:3px 8px;top:6px;">${badgeText}</div>
+                <div class="game-card-content" style="padding:5px 8px 8px;">
+                    <span class="game-title" style="font-size:0.78rem;">${game.name}</span>
+                    ${game.secondaryBadge ? `<span class="tag hot" style="margin-top:3px;font-size:0.5rem;padding:2px 7px;">${game.secondaryBadge}</span>` : ''}
+                </div>
+                <span class="favorite-heart active" onclick="event.stopPropagation(); toggleFavorite('${game.id}');">♥</span>
+            `;
+            grid.appendChild(card);
+        }
+    });
+}
+
+function toggleSideMenu() {
+    const menu = document.getElementById('side-menu');
+    const overlay = document.getElementById('side-menu-overlay');
+    if (!menu || !overlay) return;
+    const isOpen = menu.classList.contains('open');
+    menu.classList.toggle('open', !isOpen);
+    overlay.classList.toggle('open', !isOpen);
+    menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+}
+
+function closeSideMenu() {
+    const menu = document.getElementById('side-menu');
+    const overlay = document.getElementById('side-menu-overlay');
+    if (!menu || !overlay) return;
+    menu.classList.remove('open');
+    overlay.classList.remove('open');
+    menu.setAttribute('aria-hidden', 'true');
+}
+
+function openMenuLink(url) {
+    playButtonSound();
+    closeSideMenu();
+    setTimeout(() => {
+        window.location.href = url;
+    }, 110);
+}
+
+function openSettings() {
+    openMenuLink('profile.html');
+}
+
+function openPrivacyPolicy() {
+    playButtonSound();
+    closeSideMenu();
+    setTimeout(() => {
+        window.location.href = 'privacy.html';
+    }, 110);
+}
+
+function openTerms() {
+    playButtonSound();
+    closeSideMenu();
+    setTimeout(() => {
+        window.location.href = 'terms.html';
+    }, 110);
+}
+
+function openSupport() {
+    playButtonSound();
+    closeSideMenu();
+    setTimeout(() => {
+        window.location.href = 'support.html';
+    }, 110);
+}
+
+function logoutUser() {
+    playButtonSound();
+    LuckyAuth.logout('login.html');
+}
+
+async function claimBonus() {
+    playButtonSound();
+    if (state.lastBonusClaim && Date.now() - state.lastBonusClaim < 86400000) {
+        playSound('lose');
+        return alert('Bonus claimed today!');
+    }
+    const bonus = 250;
+    if (window.gameWin) await window.gameWin('daily-bonus', bonus);
+    if (typeof window.syncGameStateBalance === 'function') window.syncGameStateBalance(state);
+    state.lastBonusClaim = Date.now();
+    saveState();
+    playSound('win');
+    alert(`+₹${bonus} Bonus! Share with friends for more!`);
+    updateUI();
+}
+
+function goToGame(game) {
+    playButtonSound();
+    saveState();
+    window.location.href = `${game}.html`;
+}
+
+function initSharedNavbar(activeTab) {
+    fetch('navbar.html')
+        .then(res => res.text())
+        .then(data => {
+            const container = document.getElementById('navbar-container');
+            if (!container) return;
+            container.innerHTML = data;
+            const allTabs = container.querySelectorAll('.premium-nav-link');
+            allTabs.forEach(tab => tab.classList.remove('active'));
+            const active = container.querySelector(`[data-nav-tab="${activeTab}"]`);
+            if (active) active.classList.add('active');
+        })
+        .catch((error) => {
+            console.warn('Navbar load failed:', error);
+        });
+}
+
+// Animate jackpot (DOM safe)
+setInterval(() => {
+    state.currentJackpot = Math.floor(state.currentJackpot + Math.random() * 1000 + 100);
+    if (state.currentJackpot > 500000) state.currentJackpot = 100000;
+    saveState();
+    animateJackpotDisplay(state.currentJackpot);
+}, 5000);
+
+// Global error handler - prevent crashes
+window.onerror = (msg, url, line) => {
+  console.warn('Non-fatal error:', msg);
+  return true; // Prevent default handling
+};
+
+// Init
+document.addEventListener("DOMContentLoaded", () => {
+  loadState();
+        initSharedNavbar('games');
+    const authUser = LuckyAuth.getCurrentUser();
+    if (!authUser) {
+        window.location.href = 'login.html';
+        return;
+    }
+    state.username = authUser.username || authUser.name.toUpperCase();
+    state.phone = authUser.phone || '';
+    updateUI();
+    showHomeScreen();
+});
+
+</script>
+</body>
+</html>
+
